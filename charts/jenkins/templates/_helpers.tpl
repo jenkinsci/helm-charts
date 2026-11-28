@@ -134,6 +134,41 @@ Returns the Jenkins URL
 {{- end -}}
 
 {{/*
+Removes keys with a null value from a map and from the maps nested in it, in place
+*/}}
+{{- define "jenkins.omitNullValues" -}}
+{{- range $key, $value := . }}
+{{- if kindIs "invalid" $value }}
+{{- $_ := unset $ $key }}
+{{- else if kindIs "map" $value }}
+{{- include "jenkins.omitNullValues" $value }}
+{{- end }}
+{{- end }}
+{{- end -}}
+
+{{/*
+Removes, in place, the empty values (false, 0, "" or []) of the first map of a list where the second map has a map,
+and the empty values other than [] where the second map has a list, also in the maps nested in them,
+so an empty value cannot replace a whole inherited section or list ([] still clears an inherited list)
+*/}}
+{{- define "jenkins.omitEmptyValuesOverMaps" -}}
+{{- $values := index . 0 }}
+{{- $inherited := index . 1 }}
+{{- range $key, $value := $values }}
+{{- $old := get $inherited $key }}
+{{- if kindIs "map" $old }}
+{{- if kindIs "map" $value }}
+{{- include "jenkins.omitEmptyValuesOverMaps" (list $value $old) }}
+{{- else if empty $value }}
+{{- $_ := unset $values $key }}
+{{- end }}
+{{- else if and (kindIs "slice" $old) (not (kindIs "slice" $value)) (empty $value) }}
+{{- $_ := unset $values $key }}
+{{- end }}
+{{- end }}
+{{- end -}}
+
+{{/*
 Returns configuration as code default config
 */}}
 {{- define "jenkins.casc.defaults" -}}
@@ -280,16 +315,20 @@ jenkins:
       {{- if .additionalAgentsOverride }}
       {{- $_ := set $newRoot.Values "additionalAgents" list}}
       {{- end}}
-      {{- /* merge retains non-empty inherited lists; allow an explicit empty cloudTraits override */}}
-      {{- if and (hasKey $additionalCloud "controller") (hasKey $additionalCloud.controller "cloudTraits") }}
+      {{- /* a cloud can clear the inherited cloudTraits and kubernetesServerCertificate with any value, null included */}}
+      {{- if and (kindIs "map" $additionalCloud.controller) (hasKey $additionalCloud.controller "cloudTraits") }}
       {{- $_ := set $newRoot.Values.controller "cloudTraits" $additionalCloud.controller.cloudTraits }}
       {{- end }}
-      {{- /* allow an explicit empty kubernetesServerCertificate to clear the inherited one */}}
       {{- if hasKey $additionalCloud "kubernetesServerCertificate" }}
       {{- $_ := set $newRoot.Values "kubernetesServerCertificate" $additionalCloud.kubernetesServerCertificate }}
       {{- end }}
-      {{- $newValues := merge $additionalCloud $newRoot.Values }}
-      {{- $_ := set $newRoot "Values" $newValues }}
+      {{- /* lay the cloud's values over the inherited ones; unlike merge, mergeOverwrite also applies values set to false, 0, "" or [] */}}
+      {{- /* other null values are dropped first, so a key left empty (for example agent: with every line commented out) still inherits */}}
+      {{- $cloudValues := deepCopy $additionalCloud }}
+      {{- $_ := include "jenkins.omitNullValues" $cloudValues }}
+      {{- /* an empty value where the inherited value is a whole section, such as agent.garbageCollection: false, still inherits that section */}}
+      {{- $_ := include "jenkins.omitEmptyValuesOverMaps" (list $cloudValues $newRoot.Values) }}
+      {{- $_ := mergeOverwrite $newRoot.Values $cloudValues }}
       {{- /* clear additionalClouds from the copy */}}
       {{- $_ := set $newRoot.Values "additionalClouds" list }}
       {{- with $newRoot}}

@@ -12,6 +12,10 @@ Use the following links to reference issues, PRs, and commits prior to v2.6.0.
 The changelog until v1.5.7 was auto-generated based on git commits.
 Those entries include a reference to the git commit to be able to get more details.
 
+## 5.14.4
+
+Let additional clouds override inherited values with `false`, `0`, `""` or `[]`. Before, a cloud that set for example `agent.skipTlsVerify: false`, `agent.websocket: false`, `credentialsId: ""` or `agent.envVars: []` silently kept the value of the default cloud. If your additional clouds already set such values, check them before upgrading, because they now take effect. An empty value other than `[]` where a whole section or list is inherited, such as `agent.nodeSelector: false`, still keeps it. Keys left empty (`null`) behave as before.
+
 ## 5.14.3
 
 Quote the values of `agent.envVars` in the agent pod template. A value such as `*.svc,localhost` or `key: value` no longer breaks the Configuration as Code YAML, and a value such as `-Dfoo=bar #baz` is no longer cut off at the `#`. If you added quotes inside a value to work around this, remove them, because they are now kept as part of the value.
