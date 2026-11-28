@@ -12,6 +12,10 @@ Use the following links to reference issues, PRs, and commits prior to v2.6.0.
 The changelog until v1.5.7 was auto-generated based on git commits.
 Those entries include a reference to the git commit to be able to get more details.
 
+## 5.14.3
+
+Quote the values of `agent.envVars` in the agent pod template. A value such as `*.svc,localhost` or `key: value` no longer breaks the Configuration as Code YAML, and a value such as `-Dfoo=bar #baz` is no longer cut off at the `#`. If you added quotes inside a value to work around this, remove them, because they are now kept as part of the value.
+
 ## 5.14.2
 
 Join line breaks in `controller.javaOpts` and `controller.jenkinsOpts` into spaces, so multi-line values (for example a `|` block) no longer break the rendering of the controller StatefulSet. The descriptions of both values now say that system properties (`-D...`) belong in `controller.javaOpts`, because Jenkins rejects them as command line arguments in `JENKINS_OPTS`.
