@@ -12,9 +12,13 @@ Use the following links to reference issues, PRs, and commits prior to v2.6.0.
 The changelog until v1.5.7 was auto-generated based on git commits.
 Those entries include a reference to the git commit to be able to get more details.
 
-## 5.14.2
+## 5.14.3
 
 Document why `helm upgrade` can leave plugins at their old versions, and how to upgrade them with `PLUGINS_FORCE_UPGRADE`, `TRY_UPGRADE_IF_NO_MARKER` or `controller.overwritePlugins`.
+
+## 5.14.2
+
+Join line breaks in `controller.javaOpts` and `controller.jenkinsOpts` into spaces, so multi-line values (for example a `|` block) no longer break the rendering of the controller StatefulSet. The descriptions of both values now say that system properties (`-D...`) belong in `controller.javaOpts`, because Jenkins rejects them as command line arguments in `JENKINS_OPTS`.
 
 ## 5.14.1
 
