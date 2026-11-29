@@ -12,6 +12,10 @@ Use the following links to reference issues, PRs, and commits prior to v2.6.0.
 The changelog until v1.5.7 was auto-generated based on git commits.
 Those entries include a reference to the git commit to be able to get more details.
 
+## 5.14.6
+
+Fix the `additionalAgents` that an additional cloud inherits: they now use the `agent` values of that cloud, as its default pod template does. Before, they kept the values of the default cloud's `agent`, such as its image and `runAsUser`, because the default cloud merged those values into `additionalAgents` itself. An inherited agent that sets only part of a nested value, such as only `image.repository`, now takes the rest, such as `image.tag`, from that cloud's `agent`; set the full value (for example both `image.repository` and `image.tag`) on the additional agent to keep the previous result.
+
 ## 5.14.5
 
 Fix agent `additionalContainers` that set only `resources.requests` or only `resources.limits`, or leave out `args`. The chart failed to render with `nil pointer evaluating interface {}.cpu` or `invalid value; expected string`. A missing `limits` or `requests` map now renders empty, like a missing field in one, and a missing `args` renders as empty args.
