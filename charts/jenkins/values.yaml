@@ -1233,7 +1233,7 @@ agent:
   # -- Annotations to apply to the pod
   annotations: {}
 
-  # Containers specified here are added to all agents. Set key empty to remove container from additional agents.
+  # Containers specified here are added to all agents. Set key empty to remove container from additional agents. A container without resources uses those of the agent it is added to; a missing limits or requests map stays empty.
   # -- Add additional containers to the agents
   additionalContainers: []
   #  - sideContainerName: dind
