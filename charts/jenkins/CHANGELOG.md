@@ -12,9 +12,13 @@ Use the following links to reference issues, PRs, and commits prior to v2.6.0.
 The changelog until v1.5.7 was auto-generated based on git commits.
 Those entries include a reference to the git commit to be able to get more details.
 
-## 5.14.3
+## 5.14.4
 
 Document why `helm upgrade` can leave plugins at their old versions, and how to upgrade them with `PLUGINS_FORCE_UPGRADE`, `TRY_UPGRADE_IF_NO_MARKER` or `controller.overwritePlugins`.
+
+## 5.14.3
+
+Quote the values of `agent.envVars` in the agent pod template. A value such as `*.svc,localhost` or `key: value` no longer breaks the Configuration as Code YAML, and a value such as `-Dfoo=bar #baz` is no longer cut off at the `#`. If you added quotes inside a value to work around this, remove them, because they are now kept as part of the value.
 
 ## 5.14.2
 
