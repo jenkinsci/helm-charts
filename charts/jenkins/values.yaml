@@ -810,15 +810,15 @@ controller:
     #   hosts:
     #     - jenkins-external.example.com
 
-  # If you're running on GKE and need to configure a backendconfig
-  # to finish ingress setup, use the following values.
+  # If you're running on GKE and need to configure a backendconfig to finish ingress setup, use the following values,
+  # and set controller.serviceAnnotations."cloud.google.com/backend-config" to '{"default": "<backendconfig name>"}'.
   # Docs: https://cloud.google.com/kubernetes-engine/docs/concepts/backendconfig
   backendconfig:
     # -- Enables backendconfig
     enabled: false
     # -- backendconfig API version
-    apiVersion: "extensions/v1beta1"
-    # -- backendconfig name
+    apiVersion: "cloud.google.com/v1"
+    # -- backendconfig name, the name of the controller Service when empty
     name:
     # -- backendconfig labels
     labels: {}

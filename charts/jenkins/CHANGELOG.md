@@ -12,6 +12,10 @@ Use the following links to reference issues, PRs, and commits prior to v2.6.0.
 The changelog until v1.5.7 was auto-generated based on git commits.
 Those entries include a reference to the git commit to be able to get more details.
 
+## 5.14.9
+
+Make the controller BackendConfig usable with the default values. `controller.backendconfig.apiVersion` now defaults to `cloud.google.com/v1`, the API group of the GKE BackendConfig resource, instead of `extensions/v1beta1`, and an empty `controller.backendconfig.name` now uses the name of the controller Service. To use the BackendConfig, the controller Service still needs the annotation `cloud.google.com/backend-config: '{"default": "<backendconfig name>"}'` in `controller.serviceAnnotations`. If your values set `controller.backendconfig.apiVersion: extensions/v1beta1`, remove that line or set `cloud.google.com/v1`, because Kubernetes has no BackendConfig in `extensions/v1beta1`. Before, `controller.backendconfig.enabled: true` alone rendered a BackendConfig with `apiVersion: extensions/v1beta1` and an empty `metadata.name`, which Kubernetes rejects.
+
 ## 5.14.8
 
 Update `configuration-as-code` to version `2153.v419360f1db_66`
