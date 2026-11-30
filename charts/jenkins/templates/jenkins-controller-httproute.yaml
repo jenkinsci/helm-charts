@@ -29,7 +29,18 @@ spec:
   {{- end }}
   hostnames:
   {{- range $hostnames }}
-    - {{ . | quote }}
+  {{- /* like the Ingress, render templates such as {{ .Release.Name }} in the hostnames */}}
+  {{- if or (kindIs "map" .) (kindIs "slice" .) }}
+  {{- fail (printf "controller.httpRoute: a hostname must be a string, not a %s" (kindOf .)) }}
+  {{- end }}
+  {{- $hostname := "" }}
+  {{- if not (kindIs "invalid" .) }}
+  {{- $hostname = tpl (toString .) $root | trim }}
+  {{- end }}
+  {{- if not $hostname }}
+  {{- fail "controller.httpRoute: a hostname is empty after rendering its template" }}
+  {{- end }}
+    - {{ $hostname | quote }}
   {{- end }}
   rules:
 {{- if .Values.controller.httpRoute.extraRules }}

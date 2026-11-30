@@ -12,6 +12,10 @@ Use the following links to reference issues, PRs, and commits prior to v2.6.0.
 The changelog until v1.5.7 was auto-generated based on git commits.
 Those entries include a reference to the git commit to be able to get more details.
 
+## 5.14.11
+
+Render templates in the hostnames of the controller HTTPRoute, as the Ingress already does. With `controller.httpRoute.reuseIngressConfiguration: true` and for example `controller.ingress.hostName: "{{ .Release.Name }}.example.com"`, the HTTPRoute got the literal text `{{ .Release.Name }}.example.com` as its hostname, while the Ingress got the release name. `controller.httpRoute.hostnames` can now use templates too. A hostname that is empty after rendering now fails with a clear message, because an HTTPRoute without hostnames would match every hostname of its Gateway.
+
 ## 5.14.10
 
 Fix the controller losing its home volume when an entry of `persistence.volumes` only mentions `jenkins-home`, such as a backup claim named `jenkins-home-backup`. The chart now leaves out its own `jenkins-home` volume and claim only when a volume with exactly that name is given.
