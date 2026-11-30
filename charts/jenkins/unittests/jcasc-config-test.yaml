@@ -1107,6 +1107,106 @@ tests:
           pattern: ^jenkins-
       - matchSnapshot:
           path: data["jcasc-default-config.yaml"]
+  - it: inherited additional agents use the agent values of their additional cloud
+    set:
+      agent:
+        image:
+          repository: root-image
+          tag: "1"
+        runAsUser: 1000
+        privileged: true
+      additionalAgents:
+        maven:
+          podName: maven
+          customJenkinsLabels: maven
+          privileged: false
+      additionalClouds:
+        remote-cloud-1:
+          kubernetesURL: https://api.remote-cloud.com
+          agent:
+            image:
+              repository: cloud-image
+              tag: "2"
+            runAsUser: 2000
+    release:
+      namespace: default
+    asserts:
+      - isKind:
+          of: ConfigMap
+      # the default cloud keeps the values of the default agent
+      - matchRegex:
+          path: data["jcasc-default-config.yaml"]
+          pattern: 'name: "maven"[\s\S]*image: "root-image:1"[\s\S]*name: "remote-cloud-1"'
+      # the additional cloud uses its own agent values for the maven agent it inherits, as for its default agent
+      - matchRegex:
+          path: data["jcasc-default-config.yaml"]
+          pattern: 'name: "remote-cloud-1"[\s\S]*name: "maven"[\s\S]*image: "cloud-image:2"'
+      - notMatchRegex:
+          path: data["jcasc-default-config.yaml"]
+          pattern: 'name: "remote-cloud-1"[\s\S]*(image: "root-image:1"|runAsUser: 1000)'
+      # a value the inherited agent sets to false itself is kept
+      - matchRegex:
+          path: data["jcasc-default-config.yaml"]
+          pattern: 'name: "remote-cloud-1"[\s\S]*name: "maven"[\s\S]*privileged: "false"'
+  - it: an inherited additional agent that sets only part of its image takes the rest from the agent of its cloud
+    set:
+      agent:
+        image:
+          repository: root-image
+          tag: "1"
+      additionalAgents:
+        maven:
+          podName: maven
+          customJenkinsLabels: maven
+          image:
+            repository: maven-image
+      additionalClouds:
+        remote-cloud-1:
+          kubernetesURL: https://api.remote-cloud.com
+          agent:
+            image:
+              repository: cloud-image
+              tag: "2"
+    release:
+      namespace: default
+    asserts:
+      - isKind:
+          of: ConfigMap
+      - matchRegex:
+          path: data["jcasc-default-config.yaml"]
+          pattern: 'name: "maven"[\s\S]*image: "maven-image:1"[\s\S]*name: "remote-cloud-1"[\s\S]*name: "maven"[\s\S]*image: "maven-image:2"'
+  - it: an additional agent that an additional cloud also defines uses the agent values of that cloud
+    set:
+      agent:
+        image:
+          repository: root-image
+          tag: "1"
+      additionalAgents:
+        maven:
+          podName: maven
+          customJenkinsLabels: maven
+      additionalClouds:
+        remote-cloud-1:
+          kubernetesURL: https://api.remote-cloud.com
+          agent:
+            image:
+              repository: cloud-image
+              tag: "2"
+          additionalAgents:
+            maven:
+              customJenkinsLabels: cloud-maven
+    release:
+      namespace: default
+    asserts:
+      - isKind:
+          of: ConfigMap
+      # the cloud's own maven entry is merged with the inherited one and takes the image of the cloud's agent
+      - matchRegex:
+          path: data["jcasc-default-config.yaml"]
+          pattern: 'name: "remote-cloud-1"[\s\S]*name: "maven"[\s\S]*image: "cloud-image:2"[\s\S]*label: "[^"]*cloud-maven"'
+      - notMatchRegex:
+          path: data["jcasc-default-config.yaml"]
+          pattern: 'name: "remote-cloud-1"[\s\S]*image: "root-image:1"'
   - it: additional clouds overriding additional agents
     set:
       additionalAgents:

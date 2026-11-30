@@ -287,8 +287,9 @@ jenkins:
         {{- $_ := set $explicitEmptyValues $key $value }}
         {{- end }}
         {{- end }}
-        {{- /* merge original .Values.agent into additional agent to ensure it at least has the default values */}}
-        {{- $additionalAgent := merge $additionalAgent $agent }}
+        {{- /* merge original .Values.agent into a copy of the additional agent to ensure it at least has the default values;
+               merging into .Values.additionalAgents itself would give additional clouds that inherit it the values of this agent instead of their own */}}
+        {{- $additionalAgent := merge (deepCopy $additionalAgent) $agent }}
         {{- /* restore the explicitly empty values, e.g. privileged: false or runAsUser: 0 */}}
         {{- range $key, $value := $explicitEmptyValues }}
         {{- $_ := set $additionalAgent $key $value }}
@@ -410,8 +411,8 @@ jenkins:
          {{- $_ := set $explicitEmptyValues $key $value }}
          {{- end }}
          {{- end }}
-         {{- /* merge original .Values.agent into additional agent to ensure it at least has the default values */}}
-         {{- $additionalAgent := merge $additionalAgent $agent }}
+         {{- /* merge the agent of this cloud into a copy of the additional agent to ensure it at least has the default values, without changing the values the agent came from */}}
+         {{- $additionalAgent := merge (deepCopy $additionalAgent) $agent }}
          {{- /* restore the explicitly empty values, e.g. privileged: false or runAsUser: 0 */}}
          {{- range $key, $value := $explicitEmptyValues }}
          {{- $_ := set $additionalAgent $key $value }}
