@@ -1386,9 +1386,9 @@ networkPolicy:
   internalAgents:
     # -- Allow internal agents (from the same cluster) to connect to controller. Agent pods will be filtered based on PodLabels
     allowed: true
-    # -- A map of labels (keys/values) that agent pods must have to be able to connect to controller
+    # -- A map of labels (keys/values) that agent pods must have to be able to connect to controller. Quote values such as `010`, `1.10` or `yes`
     podLabels: {}
-    # -- A map of labels (keys/values) that agents namespaces must have to be able to connect to controller
+    # -- A map of labels (keys/values) that agents namespaces must have to be able to connect to controller. Quote values such as `010`, `1.10` or `yes`
     namespaceLabels:
       {}
       # project: myproject
