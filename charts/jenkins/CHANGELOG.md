@@ -12,9 +12,13 @@ Use the following links to reference issues, PRs, and commits prior to v2.6.0.
 The changelog until v1.5.7 was auto-generated based on git commits.
 Those entries include a reference to the git commit to be able to get more details.
 
-## 5.14.5
+## 5.14.6
 
 Document why `helm upgrade` can leave plugins at their old versions, and how to upgrade them with `PLUGINS_FORCE_UPGRADE`, `TRY_UPGRADE_IF_NO_MARKER` or `controller.overwritePlugins`.
+
+## 5.14.5
+
+Fix agent `additionalContainers` that set only `resources.requests` or only `resources.limits`, or leave out `args`. The chart failed to render with `nil pointer evaluating interface {}.cpu` or `invalid value; expected string`. A missing `limits` or `requests` map now renders empty, like a missing field in one, and a missing `args` renders as empty args.
 
 ## 5.14.4
 
