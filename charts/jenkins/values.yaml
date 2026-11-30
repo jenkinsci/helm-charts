@@ -1304,11 +1304,11 @@ additionalAgents: {}
 
 # Here you can add additional clouds
 # They inherit all values from the default cloud (including the main agent), so
-# you only need to specify values which differ. If you want to override
-# default additionalAgents with the additionalClouds.additionalAgents set
-# additionalAgentsOverride to `true`.
-# To override inherited cloud traits, set controller.cloudTraits for that cloud (use [] to clear them).
-# To override the inherited server certificate, set kubernetesServerCertificate for that cloud (use "" to clear it).
+# you only need to specify values which differ, including false, 0, "" or [] (for example
+# agent.websocket: false). If you want to override default additionalAgents with the
+# additionalClouds.additionalAgents set additionalAgentsOverride to `true`.
+# To override inherited cloud traits, set controller.cloudTraits for that cloud (any empty value, such as [] or null, clears them).
+# To override the inherited server certificate, set kubernetesServerCertificate for that cloud (any empty value, such as "" or null, clears it). An empty value other than [] where a whole section or list is inherited, such as agent.nodeSelector: false, keeps it.
 additionalClouds: {}
 #  remote-cloud-1:
 #    kubernetesURL: https://api.remote-cloud.com

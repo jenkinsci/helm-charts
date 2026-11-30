@@ -79,7 +79,7 @@ For a summary of all configurable options, see [VALUES.md](https://github.com/je
 
 ### Configure Kubernetes Cloud Traits
 
-Set `controller.cloudTraits` to add traits to the chart-generated Kubernetes cloud. Additional clouds inherit this list; set `additionalClouds.<name>.controller.cloudTraits` to override it (including with `[]` to disable inherited traits).
+Set `controller.cloudTraits` to add traits to the chart-generated Kubernetes cloud. Additional clouds inherit this list; set `additionalClouds.<name>.controller.cloudTraits` to override it (including with `[]` or `null` to disable inherited traits).
 
 ```yaml
 controller:
