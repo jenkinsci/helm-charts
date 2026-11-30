@@ -631,6 +631,103 @@ tests:
     asserts:
       - matchSnapshot:
           path: data["jcasc-default-config.yaml"]
+  - it: render an additional container that sets only some resources or no args
+    release:
+      namespace: default
+    set:
+      agent:
+        additionalContainers:
+          - sideContainerName: requests-only
+            image:
+              repository: docker
+              tag: dind
+            args: ""
+            resources:
+              requests:
+                cpu: 500m
+                memory: 1Gi
+          - sideContainerName: limits-only
+            image:
+              repository: docker
+              tag: dind
+            args: ""
+            resources:
+              limits:
+                cpu: "2"
+          - sideContainerName: no-args
+            image:
+              repository: busybox
+              tag: latest
+          - sideContainerName: empty-resources
+            image:
+              repository: busybox
+              tag: latest
+            args: ""
+            resources: {}
+          - sideContainerName: full-resources
+            image:
+              repository: busybox
+              tag: latest
+            args: ""
+            resources:
+              limits:
+                cpu: "2"
+                memory: 2Gi
+              requests:
+                cpu: "1"
+                memory: 1Gi
+    asserts:
+      - isKind:
+          of: ConfigMap
+      # a missing limits or requests map renders empty, like a missing field in one
+      - matchRegex:
+          path: data["jcasc-default-config.yaml"]
+          pattern: 'name: "requests-only"\n(?:[ ]+(?:\w|- envVar:)[^\n]*\n)*?[ ]+resourceLimitCpu: \n[ ]+resourceLimitMemory: \n[ ]+resourceRequestCpu: 500m\n[ ]+resourceRequestMemory: 1Gi\n'
+      - matchRegex:
+          path: data["jcasc-default-config.yaml"]
+          pattern: 'name: "limits-only"\n(?:[ ]+(?:\w|- envVar:)[^\n]*\n)*?[ ]+resourceLimitCpu: 2\n[ ]+resourceLimitMemory: \n[ ]+resourceRequestCpu: \n[ ]+resourceRequestMemory: \n'
+      # without args, the container gets empty args and the resources of the agent
+      - matchRegex:
+          path: data["jcasc-default-config.yaml"]
+          pattern: 'name: "no-args"\n[ ]+alwaysPullImage: false\n[ ]+args: ""\n(?:[ ]+(?:\w|- envVar:)[^\n]*\n)*?[ ]+resourceLimitCpu: 512m\n[ ]+resourceLimitMemory: 512Mi\n[ ]+resourceRequestCpu: 512m\n[ ]+resourceRequestMemory: 512Mi\n'
+      # an empty resources map is the same as none: the resources of the agent
+      - matchRegex:
+          path: data["jcasc-default-config.yaml"]
+          pattern: 'name: "empty-resources"\n(?:[ ]+(?:\w|- envVar:)[^\n]*\n)*?[ ]+resourceLimitCpu: 512m\n[ ]+resourceLimitMemory: 512Mi\n[ ]+resourceRequestCpu: 512m\n[ ]+resourceRequestMemory: 512Mi\n'
+      - matchRegex:
+          path: data["jcasc-default-config.yaml"]
+          pattern: 'name: "full-resources"\n(?:[ ]+(?:\w|- envVar:)[^\n]*\n)*?[ ]+resourceLimitCpu: 2\n[ ]+resourceLimitMemory: 2Gi\n[ ]+resourceRequestCpu: 1\n[ ]+resourceRequestMemory: 1Gi\n'
+  - it: render an additional container with partial resources in an additional agent
+    release:
+      namespace: default
+    set:
+      additionalAgents:
+        maven:
+          podName: maven
+          customJenkinsLabels: maven
+          resources:
+            limits:
+              cpu: "3"
+          additionalContainers:
+            - sideContainerName: maven-sidecar
+              image:
+                repository: busybox
+                tag: latest
+              resources:
+                requests:
+                  cpu: 250m
+            - sideContainerName: maven-inherited
+              image:
+                repository: busybox
+                tag: latest
+    asserts:
+      # a container without resources uses those of the additional agent it is added to
+      - matchRegex:
+          path: data["jcasc-default-config.yaml"]
+          pattern: 'name: "maven-inherited"\n(?:[ ]+(?:\w|- envVar:)[^\n]*\n)*?[ ]+resourceLimitCpu: 3\n'
+      - matchRegex:
+          path: data["jcasc-default-config.yaml"]
+          pattern: 'name: "maven-sidecar"\n(?:[ ]+(?:\w|- envVar:)[^\n]*\n)*?[ ]+resourceLimitCpu: \n[ ]+resourceLimitMemory: \n[ ]+resourceRequestCpu: 250m\n[ ]+resourceRequestMemory: \n'
   - it: preserve zero user and group IDs for the default agent
     set:
       agent:

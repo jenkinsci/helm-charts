@@ -543,7 +543,7 @@ Returns kubernetes pod template configuration as code
 {{- range $additionalContainers := .Values.agent.additionalContainers }}
   - name: "{{ $additionalContainers.sideContainerName }}"
     alwaysPullImage: {{ $additionalContainers.alwaysPullImage | default $.Values.agent.alwaysPullImage }}
-    args: "{{ $additionalContainers.args | replace "$" "^$" }}"
+    args: "{{ $additionalContainers.args | default "" | replace "$" "^$" }}"
     {{- with $additionalContainers.command }}
     command: {{ . }}
     {{- end }}
@@ -566,10 +566,17 @@ Returns kubernetes pod template configuration as code
       timeoutSeconds: {{$additionalContainers.livenessProbe.timeoutSeconds}}
     {{- end }}
     privileged: "{{- if $additionalContainers.privileged }}true{{- else }}false{{- end }}"
-    resourceLimitCpu: {{ if $additionalContainers.resources }}{{ $additionalContainers.resources.limits.cpu }}{{ else }}{{ $.Values.agent.resources.limits.cpu }}{{ end }}
-    resourceLimitMemory: {{ if $additionalContainers.resources }}{{ $additionalContainers.resources.limits.memory }}{{ else }}{{ $.Values.agent.resources.limits.memory }}{{ end }}
-    resourceRequestCpu: {{ if $additionalContainers.resources }}{{ $additionalContainers.resources.requests.cpu }}{{ else }}{{ $.Values.agent.resources.requests.cpu }}{{ end }}
-    resourceRequestMemory: {{ if $additionalContainers.resources }}{{ $additionalContainers.resources.requests.memory }}{{ else }}{{ $.Values.agent.resources.requests.memory }}{{ end }}
+    {{- /* a container without resources uses those of the agent it is added to; a missing limits or requests map renders empty, like a missing field in it */}}
+    {{- $limits := $.Values.agent.resources.limits }}
+    {{- $requests := $.Values.agent.resources.requests }}
+    {{- with $additionalContainers.resources }}
+    {{- $limits = .limits | default dict }}
+    {{- $requests = .requests | default dict }}
+    {{- end }}
+    resourceLimitCpu: {{ $limits.cpu }}
+    resourceLimitMemory: {{ $limits.memory }}
+    resourceRequestCpu: {{ $requests.cpu }}
+    resourceRequestMemory: {{ $requests.memory }}
     {{- if not (kindIs "invalid" $additionalContainers.runAsUser) }}
     runAsUser: {{ $additionalContainers.runAsUser }}
     {{- else if not (kindIs "invalid" $.Values.agent.runAsUser) }}
