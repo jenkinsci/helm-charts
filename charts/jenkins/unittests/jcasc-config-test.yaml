@@ -1166,6 +1166,168 @@ tests:
           pattern: ^jenkins-
       - matchSnapshot:
           path: data["jcasc-default-config.yaml"]
+  - it: allow additional clouds to override inherited settings with false, 0, an empty string or an empty list
+    set:
+      credentialsId: main
+      agent:
+        skipTlsVerify: true
+        websocket: true
+        usageRestricted: true
+        containerCap: 10
+        garbageCollection:
+          enabled: true
+        envVars:
+          - name: INHERITED_VAR
+            value: x
+      additionalClouds:
+        remote:
+          kubernetesURL: https://remote.example.com
+          credentialsId: ""
+          agent:
+            skipTlsVerify: false
+            websocket: false
+            usageRestricted: false
+            containerCap: 0
+            garbageCollection:
+              enabled: false
+            envVars: []
+    release:
+      namespace: default
+    asserts:
+      - isKind:
+          of: ConfigMap
+      # the default cloud keeps its values
+      - matchRegex:
+          path: data["jcasc-default-config.yaml"]
+          pattern: 'containerCapStr: "10"\n\s+garbageCollection:'
+      - matchRegex:
+          path: data["jcasc-default-config.yaml"]
+          pattern: 'webSocket: true\n\s+skipTlsVerify: true\n\s+usageRestricted: true\n(?:.*\n)*?\s+name: "kubernetes"\n(?:.*\n)*?\s+credentialsId: "main"'
+      # the additional cloud uses its own false, 0 and "" values
+      - matchRegex:
+          path: data["jcasc-default-config.yaml"]
+          pattern: 'containerCapStr: "0"\n(?:.*\n)*?\s+skipTlsVerify: false\n\s+usageRestricted: false\n(?:.*\n)*?\s+name: "remote"\n(?:.*\n)*?\s+credentialsId: ""'
+      - notMatchRegex:
+          path: data["jcasc-default-config.yaml"]
+          pattern: 'containerCapStr: "0"\n\s+garbageCollection:'
+      - notMatchRegex:
+          path: data["jcasc-default-config.yaml"]
+          pattern: 'containerCapStr: "0"\n(?:.*\n)*?\s+webSocket: true\n(?:.*\n)*?\s+name: "remote"'
+      - matchRegex:
+          path: data["jcasc-default-config.yaml"]
+          pattern: 'INHERITED_VAR[\s\S]*name: "remote"'
+      - notMatchRegex:
+          path: data["jcasc-default-config.yaml"]
+          pattern: 'name: "remote"[\s\S]*INHERITED_VAR'
+  - it: allow the additional agents of an additional cloud to override inherited settings with false
+    set:
+      additionalAgents:
+        python:
+          podName: python
+          customJenkinsLabels: python
+          privileged: true
+      additionalClouds:
+        remote:
+          kubernetesURL: https://remote.example.com
+          additionalAgents:
+            python:
+              privileged: false
+    release:
+      namespace: default
+    asserts:
+      - isKind:
+          of: ConfigMap
+      - matchRegex:
+          path: data["jcasc-default-config.yaml"]
+          pattern: 'name: "kubernetes"[\s\S]*privileged: "true"[\s\S]*name: "remote"'
+      - notMatchRegex:
+          path: data["jcasc-default-config.yaml"]
+          pattern: 'name: "remote"[\s\S]*privileged: "true"'
+  - it: keep the inherited section when an additional cloud sets it to false or an empty string
+    set:
+      agent:
+        garbageCollection:
+          enabled: true
+        envVars:
+          - name: INHERITED_VAR
+            value: x
+        customJenkinsLabels:
+          - inherited-label
+      additionalAgents:
+        python:
+          podName: python
+          customJenkinsLabels: python
+      additionalClouds:
+        c:
+          kubernetesURL: https://c.example.com
+          agent:
+            garbageCollection: false
+          additionalAgents:
+            python: false
+        d:
+          kubernetesURL: https://d.example.com
+          agent: ""
+        e:
+          kubernetesURL: https://e.example.com
+          agent:
+            envVars: false
+            customJenkinsLabels: ""
+    release:
+      namespace: default
+    asserts:
+      - isKind:
+          of: ConfigMap
+      # an empty value cannot replace a whole section, so both clouds inherit garbageCollection and the python agent
+      - matchRegex:
+          path: data["jcasc-default-config.yaml"]
+          pattern: 'name: "kubernetes"[\s\S]*garbageCollection:[\s\S]*name: "c"[\s\S]*name: "python"[\s\S]*garbageCollection:[\s\S]*name: "d"[\s\S]*name: "python"'
+      # an empty value other than [] cannot replace an inherited list either
+      - matchRegex:
+          path: data["jcasc-default-config.yaml"]
+          pattern: 'name: "e"[\s\S]*key: INHERITED_VAR[\s\S]*label: "RELEASE-NAME-jenkins-agent inherited-label"'
+  - it: handle the values that an additional cloud leaves empty (null)
+    set:
+      kubernetesServerCertificate: CERTDATA
+      controller:
+        cloudTraits:
+          - ephemeralContainer
+      agent:
+        websocket: true
+        containerCap: 10
+        garbageCollection:
+          enabled: true
+      additionalClouds:
+        remote:
+          kubernetesURL: https://remote.example.com
+          controller: null
+          agent:
+            websocket: null
+            garbageCollection: null
+        remote2:
+          kubernetesURL: https://remote2.example.com
+          kubernetesServerCertificate: null
+          controller:
+            cloudTraits: null
+          agent: null
+    release:
+      namespace: default
+    asserts:
+      - isKind:
+          of: ConfigMap
+      # null values inherit
+      - matchRegex:
+          path: data["jcasc-default-config.yaml"]
+          pattern: 'containerCapStr: "10"\n[ ]+garbageCollection:\n(?:[ ]+\w[^\n]*\n)*?[ ]+webSocket: true\n(?:[ ]+\w[^\n]*\n)*?[ ]+name: "remote"\n[ ]+traits:\n[ ]+- ephemeralContainer\n(?:[ ]+\w[^\n]*\n)*?[ ]+serverCertificate: \|-\n[ ]+CERTDATA\n'
+      - matchRegex:
+          path: data["jcasc-default-config.yaml"]
+          pattern: 'containerCapStr: "10"\n[ ]+garbageCollection:\n(?:[ ]+\w[^\n]*\n)*?[ ]+webSocket: true\n(?:[ ]+\w[^\n]*\n)*?[ ]+name: "remote2"\n'
+      # except cloudTraits and kubernetesServerCertificate, which null clears
+      - notMatchRegex:
+          path: data["jcasc-default-config.yaml"]
+          pattern: 'name: "remote2"\n[ ]+traits:'
+      - notMatchRegex:
+          path: data["jcasc-default-config.yaml"]
+          pattern: 'name: "remote2"[\s\S]*serverCertificate'
   - it: securityRealm and authorizationStrategy without defaultConfig
     set:
       controller:
