@@ -848,3 +848,26 @@ Create the HTTP port for interacting with the controller
 {{- end -}}
 {{- .Values.controller.replicas -}}
 {{- end -}}
+
+{{- /*
+Render a label value as a quoted string. Numbers and booleans use their JSON
+form, because quote would write a number such as 20240101 from a values file as
+2.0240101e+07. A number that cannot be written exactly that way fails, and
+values whose exact text matters, such as 010 or 1.10, have to be quoted in the
+values.
+*/}}
+{{- define "jenkins.labelValue" -}}
+{{- if kindIs "string" . -}}
+{{- . | quote -}}
+{{- else if kindIs "float64" . -}}
+{{- $json := toJson . -}}
+{{- if or (contains "e" $json) (ge . 9007199254740992.0) (le . -9007199254740992.0) -}}
+{{- fail (printf "the label value %s cannot be written exactly as a number, quote it in the values" $json) -}}
+{{- end -}}
+{{- $json | quote -}}
+{{- else if or (kindIs "bool" .) (kindIs "int" .) (kindIs "int64" .) -}}
+{{- toJson . | quote -}}
+{{- else -}}
+{{- fail (printf "a label value must be a string, a number or a boolean, not a %s: %v" (kindOf .) .) -}}
+{{- end -}}
+{{- end -}}

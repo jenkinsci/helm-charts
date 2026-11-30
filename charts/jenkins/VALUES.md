@@ -320,8 +320,8 @@ The following tables list the configurable parameters of the Jenkins chart and t
 | [networkPolicy.externalAgents.except](./values.yaml#L1399) | list | A list of IP sub-ranges to be excluded from the allowlisted IP range | `[]` |
 | [networkPolicy.externalAgents.ipCIDR](./values.yaml#L1397) | string | The IP range from which external agents are allowed to connect to controller, i.e., 172.17.0.0/16 | `nil` |
 | [networkPolicy.internalAgents.allowed](./values.yaml#L1388) | bool | Allow internal agents (from the same cluster) to connect to controller. Agent pods will be filtered based on PodLabels | `true` |
-| [networkPolicy.internalAgents.namespaceLabels](./values.yaml#L1392) | object | A map of labels (keys/values) that agents namespaces must have to be able to connect to controller | `{}` |
-| [networkPolicy.internalAgents.podLabels](./values.yaml#L1390) | object | A map of labels (keys/values) that agent pods must have to be able to connect to controller | `{}` |
+| [networkPolicy.internalAgents.namespaceLabels](./values.yaml#L1392) | object | A map of labels (keys/values) that agents namespaces must have to be able to connect to controller. Quote values such as `010`, `1.10` or `yes` | `{}` |
+| [networkPolicy.internalAgents.podLabels](./values.yaml#L1390) | object | A map of labels (keys/values) that agent pods must have to be able to connect to controller. Quote values such as `010`, `1.10` or `yes` | `{}` |
 | [persistence.accessMode](./values.yaml#L1354) | string | The PVC access mode | `"ReadWriteOnce"` |
 | [persistence.annotations](./values.yaml#L1350) | object | Annotations for the PVC | `{}` |
 | [persistence.dataSource](./values.yaml#L1360) | object | Existing data source to clone PVC from | `{}` |
