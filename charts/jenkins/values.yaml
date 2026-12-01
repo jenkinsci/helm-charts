@@ -850,7 +850,7 @@ controller:
     #   namespace: envoy-gateway-system
     # Reuse ingress host information if true; set to false to manage hostnames below
     reuseIngressConfiguration: false
-    # Hostnames to use for the http route, only used if reuseIngressConfiguration is false.
+    # -- Hostnames to use for the http route, only used if reuseIngressConfiguration is false. They can use templates, such as `{{ .Release.Name }}`.
     hostnames: []
     # Extra HTTPRoute rules that will be appended before the default backend
     extraRules: []
