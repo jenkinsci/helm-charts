@@ -14,7 +14,7 @@ export HELM_UNITTEST_VERSION=v1.3.0
 export JENKINS_JX_VERSION=v2.10.8
 
 # renovate: datasource=github-releases depName=norwoodj/helm-docs
-export HELM_DOCS_VERSION=1.15.0
+export HELM_DOCS_VERSION=1.15.1
 
 apt update
 
