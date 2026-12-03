@@ -12,6 +12,10 @@ Use the following links to reference issues, PRs, and commits prior to v2.6.0.
 The changelog until v1.5.7 was auto-generated based on git commits.
 Those entries include a reference to the git commit to be able to get more details.
 
+## 5.14.9
+
+Fix the controller losing its home volume when an entry of `persistence.volumes` only mentions `jenkins-home`, such as a backup claim named `jenkins-home-backup`. The chart now leaves out its own `jenkins-home` volume and claim only when a volume with exactly that name is given.
+
 ## 5.14.8
 
 Update `configuration-as-code` to version `2153.v419360f1db_66`

@@ -1069,3 +1069,18 @@ tests:
           value:
             drop:
               - ALL
+  - it: keeps the home volume when another volume only mentions jenkins-home
+    template: jenkins-controller-statefulset.yaml
+    set:
+      persistence:
+        volumes:
+          - name: backup
+            persistentVolumeClaim:
+              claimName: jenkins-home-backup
+    asserts:
+      - contains:
+          path: spec.template.spec.volumes
+          content:
+            name: jenkins-home
+            persistentVolumeClaim:
+              claimName: my-release-jenkins

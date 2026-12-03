@@ -113,6 +113,15 @@ https://github.com/helm/charts/issues/5167#issuecomment-619137759
 {{- end -}}
 
 {{/*
+Returns "true" if persistence.volumes brings its own volume called jenkins-home
+*/}}
+{{- define "jenkins.hasCustomHomeVolume" -}}
+{{- range tpl (toYaml .Values.persistence.volumes) . | fromYamlArray -}}
+{{- if eq .name "jenkins-home" -}}true{{- end -}}
+{{- end -}}
+{{- end -}}
+
+{{/*
 Returns the Jenkins URL
 */}}
 {{- define "jenkins.url" -}}
