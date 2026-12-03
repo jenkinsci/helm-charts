@@ -108,3 +108,27 @@ tests:
       - equal:
           path: spec.dataSource.kind
           value: PersistentVolumeClaim
+
+  - it: no claim when persistence.volumes brings its own jenkins-home volume
+    set:
+      persistence:
+        volumes:
+          - name: jenkins-home
+            emptyDir: {}
+    asserts:
+      - hasDocuments:
+          count: 0
+
+  - it: keeps the claim when another volume only mentions jenkins-home
+    set:
+      persistence:
+        volumes:
+          - name: backup
+            persistentVolumeClaim:
+              claimName: jenkins-home-backup
+    asserts:
+      - isKind:
+          of: PersistentVolumeClaim
+      - equal:
+          path: metadata.name
+          value: my-release-jenkins
