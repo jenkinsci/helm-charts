@@ -107,10 +107,10 @@ The following tables list the configurable parameters of the Jenkins chart and t
 | [controller.agentListenerServiceAnnotations](./values.yaml#L382) | object | Annotations for the agentListener service | `{}` |
 | [controller.agentListenerServiceType](./values.yaml#L379) | string | Defines how to expose the agentListener service | `"ClusterIP"` |
 | [controller.backendconfig.annotations](./values.yaml#L826) | object | backendconfig annotations | `{}` |
-| [controller.backendconfig.apiVersion](./values.yaml#L820) | string | backendconfig API version | `"extensions/v1beta1"` |
+| [controller.backendconfig.apiVersion](./values.yaml#L820) | string | backendconfig API version | `"cloud.google.com/v1"` |
 | [controller.backendconfig.enabled](./values.yaml#L818) | bool | Enables backendconfig | `false` |
 | [controller.backendconfig.labels](./values.yaml#L824) | object | backendconfig labels | `{}` |
-| [controller.backendconfig.name](./values.yaml#L822) | string | backendconfig name | `nil` |
+| [controller.backendconfig.name](./values.yaml#L822) | string | backendconfig name, the name of the controller Service when empty | `nil` |
 | [controller.backendconfig.spec](./values.yaml#L828) | object | backendconfig spec | `{}` |
 | [controller.cloudName](./values.yaml#L516) | string | Name of default cloud configuration. | `"kubernetes"` |
 | [controller.cloudTraits](./values.yaml#L518) | list | Traits for the chart-generated Kubernetes cloud (for example, `ephemeralContainer`). Additional clouds inherit these unless overridden by `additionalClouds.<name>.controller.cloudTraits`. | `[]` |

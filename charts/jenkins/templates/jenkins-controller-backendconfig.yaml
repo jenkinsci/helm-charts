@@ -1,8 +1,8 @@
 {{- if .Values.controller.backendconfig.enabled }}
-apiVersion: {{ .Values.controller.backendconfig.apiVersion }}
+apiVersion: {{ .Values.controller.backendconfig.apiVersion | default "cloud.google.com/v1" }}
 kind: BackendConfig
 metadata:
-  name: {{ .Values.controller.backendconfig.name }}
+  name: {{ .Values.controller.backendconfig.name | default (include "jenkins.fullname" .) | toString | quote }}
   namespace: {{ template "jenkins.namespace" . }}
   labels:
     {{- include "jenkins.labels" . | nindent 4 }}

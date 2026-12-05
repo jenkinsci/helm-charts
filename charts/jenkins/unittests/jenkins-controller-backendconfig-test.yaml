@@ -1,0 +1,90 @@
+suite: Controller BackendConfig
+release:
+  name: my-release
+  namespace: my-namespace
+templates:
+  - jenkins-controller-backendconfig.yaml
+tests:
+  - it: is not rendered by default
+    asserts:
+      - hasDocuments:
+          count: 0
+  - it: renders a valid BackendConfig with the default values
+    set:
+      controller.backendconfig.enabled: true
+    asserts:
+      - hasDocuments:
+          count: 1
+      - isKind:
+          of: BackendConfig
+      - equal:
+          path: apiVersion
+          value: cloud.google.com/v1
+      - equal:
+          path: metadata.name
+          value: my-release-jenkins
+      - equal:
+          path: metadata.namespace
+          value: my-namespace
+  - it: uses the configured name, API version and spec
+    set:
+      controller:
+        backendconfig:
+          enabled: true
+          apiVersion: cloud.google.com/v1beta1
+          name: jenkins-backendconfig
+          spec:
+            timeoutSec: 120
+    asserts:
+      - equal:
+          path: apiVersion
+          value: cloud.google.com/v1beta1
+      - equal:
+          path: metadata.name
+          value: jenkins-backendconfig
+      - equal:
+          path: spec
+          value:
+            timeoutSec: 120
+  - it: uses the name of the controller Service when the name is empty
+    set:
+      fullnameOverride: ci-jenkins
+      controller:
+        backendconfig:
+          enabled: true
+          name: ""
+          apiVersion: ""
+    asserts:
+      - equal:
+          path: metadata.name
+          value: ci-jenkins
+      - equal:
+          path: apiVersion
+          value: cloud.google.com/v1
+  - it: renders a name made of digits as a string
+    set:
+      controller:
+        backendconfig:
+          enabled: true
+          name: 12345
+    asserts:
+      - equal:
+          path: metadata.name
+          value: "12345"
+  - it: renders labels and annotations
+    set:
+      controller:
+        backendconfig:
+          enabled: true
+          labels:
+            team: platform
+          annotations:
+            example.com/owner: jenkins
+    asserts:
+      - equal:
+          path: metadata.labels.team
+          value: platform
+      - equal:
+          path: metadata.annotations
+          value:
+            example.com/owner: jenkins
