@@ -395,7 +395,7 @@ spec:
       {{- end }}
       - name: jenkins-cache
         emptyDir: {}
-      {{- if not (contains "jenkins-home" (quote .Values.persistence.volumes)) }}
+      {{- if not (include "jenkins.hasCustomHomeVolume" .) }}
       - name: jenkins-home
       {{- if .Values.persistence.enabled }}
         persistentVolumeClaim:

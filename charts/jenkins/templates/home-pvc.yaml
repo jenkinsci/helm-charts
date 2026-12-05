@@ -1,4 +1,4 @@
-{{- if not (contains "jenkins-home" (quote .Values.persistence.volumes)) }}
+{{- if not (include "jenkins.hasCustomHomeVolume" .) }}
 {{- if and .Values.persistence.enabled (not .Values.persistence.existingClaim) -}}
 kind: PersistentVolumeClaim
 apiVersion: v1
