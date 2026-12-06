@@ -69,6 +69,102 @@ tests:
           value:
             - jenkins.example.com
             - root.jenkins.example.com
+  - it: renders templates in the reused ingress hostnames like the ingress does
+    set:
+      controller:
+        ingress:
+          hostName: "{{ .Release.Name }}.example.com"
+          resourceRootUrl: "{{ .Release.Name }}-assets.example.com"
+        httpRoute:
+          enabled: true
+          reuseIngressConfiguration: true
+    asserts:
+      - equal:
+          path: spec.hostnames
+          value:
+            - my-release.example.com
+            - my-release-assets.example.com
+  - it: renders templates in explicit hostnames
+    set:
+      controller:
+        httpRoute:
+          enabled: true
+          hostnames:
+            - "{{ .Release.Name }}.example.com"
+            - static.example.com
+    asserts:
+      - equal:
+          path: spec.hostnames
+          value:
+            - my-release.example.com
+            - static.example.com
+  - it: renders hostnames that are not strings
+    set:
+      controller:
+        httpRoute:
+          enabled: true
+          hostnames:
+            - 123
+            - jenkins.example.com
+    asserts:
+      - equal:
+          path: spec.hostnames
+          value:
+            - "123"
+            - jenkins.example.com
+  - it: trims the rendered hostnames
+    set:
+      controller:
+        httpRoute:
+          enabled: true
+          hostnames:
+            - "{{ .Release.Name }}.example.com "
+    asserts:
+      - equal:
+          path: spec.hostnames
+          value:
+            - my-release.example.com
+  - it: fails for a hostname that is a map
+    set:
+      controller:
+        httpRoute:
+          enabled: true
+          hostnames:
+            - name: jenkins.example.com
+    asserts:
+      - failedTemplate:
+          errorMessage: "controller.httpRoute: a hostname must be a string, not a map"
+  - it: fails for an explicit hostname that is empty
+    set:
+      controller:
+        httpRoute:
+          enabled: true
+          hostnames:
+            - ~
+    asserts:
+      - failedTemplate:
+          errorMessage: "controller.httpRoute: a hostname is empty after rendering its template"
+  - it: fails for an explicit hostname that is only spaces
+    set:
+      controller:
+        httpRoute:
+          enabled: true
+          hostnames:
+            - "  "
+    asserts:
+      - failedTemplate:
+          errorMessage: "controller.httpRoute: a hostname is empty after rendering its template"
+  - it: fails for a reused hostname that renders empty, instead of matching every hostname
+    set:
+      controller:
+        ingress:
+          hostName: "{{ .Values.notSet }}"
+        httpRoute:
+          enabled: true
+          reuseIngressConfiguration: true
+    asserts:
+      - failedTemplate:
+          errorMessage: "controller.httpRoute: a hostname is empty after rendering its template"
   - it: uses explicit hostnames when reuse is disabled
     set:
       controller:

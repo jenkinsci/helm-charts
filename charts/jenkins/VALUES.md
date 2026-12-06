@@ -144,7 +144,7 @@ The following tables list the configurable parameters of the Jenkins chart and t
 | [controller.httpRoute.enabled](./values.yaml#L844) | bool |  | `false` |
 | [controller.httpRoute.extraRules](./values.yaml#L856) | list |  | `[]` |
 | [controller.httpRoute.filters](./values.yaml#L860) | list | Filters applied to the default HTTPRoute rule | `[]` |
-| [controller.httpRoute.hostnames](./values.yaml#L854) | list |  | `[]` |
+| [controller.httpRoute.hostnames](./values.yaml#L854) | list | Hostnames to use for the http route, only used if reuseIngressConfiguration is false. They can use templates, such as `{{ .Release.Name }}`. | `[]` |
 | [controller.httpRoute.kind](./values.yaml#L846) | string |  | `"HTTPRoute"` |
 | [controller.httpRoute.parentRefs](./values.yaml#L848) | list |  | `[]` |
 | [controller.httpRoute.reuseIngressConfiguration](./values.yaml#L852) | bool |  | `false` |
