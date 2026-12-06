@@ -12,6 +12,10 @@ Use the following links to reference issues, PRs, and commits prior to v2.6.0.
 The changelog until v1.5.7 was auto-generated based on git commits.
 Those entries include a reference to the git commit to be able to get more details.
 
+## 5.14.13
+
+Render `controller.revisionHistoryLimit: 0`. The value was dropped because `0` counts as empty in the template, so the StatefulSet kept the Kubernetes default of 10 old revisions instead of none. Leaving the value unset still leaves the field out.
+
 ## 5.14.12
 
 Quote the keys and values of `networkPolicy.internalAgents.podLabels` and `networkPolicy.internalAgents.namespaceLabels` in the controller NetworkPolicy. A value such as `"true"` or `1` was rendered as a boolean or a number, and a value left empty as null, which makes the NetworkPolicy invalid, because Kubernetes label values must be strings. Numbers such as `20240101` keep their digits, and a label left empty (`null`) is left out. If no namespace label has a value, the namespace selector is left out too, as with an empty `namespaceLabels`, because an empty selector would match every namespace. Quote any value whose exact text matters, such as `010`, `0x1F`, `1.10` or `yes`, because YAML reads it as a different number or as a boolean. A map or a list as a value, or a number that cannot be written exactly, such as `1e21`, now fails with a clear message.
