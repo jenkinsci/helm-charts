@@ -4,6 +4,59 @@ entries:
   - annotations:
       artifacthub.io/category: integration-delivery
       artifacthub.io/changes: |
+        - Fix the controller losing its home volume when an entry of `persistence.volumes` only mentions `jenkins-home`, such as a backup claim named `jenkins-home-backup`. The chart now leaves out its own `jenkins-home` volume and claim only when a volume with exactly that name is given.
+      artifacthub.io/images: |
+        - name: jenkins
+          image: docker.io/jenkins/jenkins:2.580.3-jdk25
+        - name: k8s-sidecar
+          image: docker.io/kiwigrid/k8s-sidecar:2.14.3
+        - name: inbound-agent
+          image: jenkins/inbound-agent:3396.ve02b_5cde31b_2-5-jdk25
+      artifacthub.io/license: Apache-2.0
+      artifacthub.io/links: |
+        - name: Chart Source
+          url: https://github.com/jenkinsci/helm-charts/tree/main/charts/jenkins
+        - name: Jenkins
+          url: https://www.jenkins.io/
+        - name: support
+          url: https://github.com/jenkinsci/helm-charts/issues
+    apiVersion: v2
+    appVersion: 2.580.3
+    created: "2026-12-06T09:07:09.476581338Z"
+    description: 'Jenkins - Build great things at any scale! As the leading open source
+      automation server, Jenkins provides over 2000 plugins to support building, deploying
+      and automating any project. '
+    digest: 20165bf89898d2fe989749d9db387761779911e65abb08eef78bf277e629fdef
+    home: https://www.jenkins.io/
+    icon: https://get.jenkins.io/art/jenkins-logo/logo.svg
+    keywords:
+    - jenkins
+    - ci
+    - devops
+    maintainers:
+    - email: maor.friedman@redhat.com
+      name: maorfr
+    - email: mail@torstenwalter.de
+      name: torstenwalter
+    - email: garridomota@gmail.com
+      name: mogaal
+    - email: wmcdona89@gmail.com
+      name: wmcdona89
+    - email: timjacomb1@gmail.com
+      name: timja
+    name: jenkins
+    sources:
+    - https://github.com/jenkinsci/jenkins
+    - https://github.com/jenkinsci/docker-agent
+    - https://github.com/maorfr/kube-tasks
+    - https://github.com/jenkinsci/configuration-as-code-plugin
+    type: application
+    urls:
+    - https://github.com/jenkinsci/helm-charts/releases/download/jenkins-5.14.10/jenkins-5.14.10.tgz
+    version: 5.14.10
+  - annotations:
+      artifacthub.io/category: integration-delivery
+      artifacthub.io/changes: |
         - Make the controller BackendConfig usable with the default values. `controller.backendconfig.apiVersion` now defaults to `cloud.google.com/v1`, the API group of the GKE BackendConfig resource, instead of `extensions/v1beta1`, and an empty `controller.backendconfig.name` now uses the name of the controller Service. To use the BackendConfig, the controller Service still needs the annotation `cloud.google.com/backend-config: '{"default": "<backendconfig name>"}'` in `controller.serviceAnnotations`. If your values set `controller.backendconfig.apiVersion: extensions/v1beta1`, remove that line or set `cloud.google.com/v1`, because Kubernetes has no BackendConfig in `extensions/v1beta1`. Before, `controller.backendconfig.enabled: true` alone rendered a BackendConfig with `apiVersion: extensions/v1beta1` and an empty `metadata.name`, which Kubernetes rejects.
       artifacthub.io/images: |
         - name: jenkins
@@ -38072,4 +38125,4 @@ entries:
     urls:
     - https://charts.jenkins.io/jenkins-0.1.0.tgz
     version: 0.1.0
-generated: "2026-12-05T15:10:07.502617337Z"
+generated: "2026-12-06T09:07:09.4787625Z"
