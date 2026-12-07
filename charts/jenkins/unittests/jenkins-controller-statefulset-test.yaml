@@ -805,6 +805,35 @@ tests:
                 - key: jenkins-jks-file
                   path: some-file-name
 
+  - it: renders a keystore password that looks like a number as a string
+    template: jenkins-controller-statefulset.yaml
+    set:
+      controller:
+        httpsKeyStore:
+          enable: true
+          disableSecretMount: true
+          password: "123456"
+    asserts:
+      - contains:
+          path: spec.template.spec.containers[0].env
+          content:
+            name: "JENKINS_HTTPS_KEYSTORE_PASSWORD"
+            value: "123456"
+  - it: keeps the whole keystore password when it contains " #"
+    template: jenkins-controller-statefulset.yaml
+    set:
+      controller:
+        httpsKeyStore:
+          enable: true
+          disableSecretMount: true
+          password: "secret #1"
+    asserts:
+      - contains:
+          path: spec.template.spec.containers[0].env
+          content:
+            name: "JENKINS_HTTPS_KEYSTORE_PASSWORD"
+            value: "secret #1"
+
   - it: test not disableSecretMount
     template: jenkins-controller-statefulset.yaml
     set:

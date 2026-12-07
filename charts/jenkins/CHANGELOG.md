@@ -12,6 +12,10 @@ Use the following links to reference issues, PRs, and commits prior to v2.6.0.
 The changelog until v1.5.7 was auto-generated based on git commits.
 Those entries include a reference to the git commit to be able to get more details.
 
+## 5.14.16
+
+Quote `controller.httpsKeyStore.password` when `controller.httpsKeyStore.disableSecretMount` is set, so the keystore password goes to the controller as the exact string from the values. Before, it was rendered without quotes: a password such as `"123456"` became a number, which makes the StatefulSet invalid, and a password containing a space followed by `#` was cut off at the `#`.
+
 ## 5.14.15
 
 Create the agent NetworkPolicy in `agent.namespace`. With `networkPolicy.enabled` and agents in another namespace, the policy that denies ingress to agent pods was created in the controller's namespace, where it selects no pods, so it did not apply to the agents. Without `agent.namespace` the policy stays in the release namespace as before.
