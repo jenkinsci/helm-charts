@@ -4,6 +4,59 @@ entries:
   - annotations:
       artifacthub.io/category: integration-delivery
       artifacthub.io/changes: |
+        - Render `controller.revisionHistoryLimit: 0`. The value was dropped because `0` counts as empty in the template, so the StatefulSet kept the Kubernetes default of 10 old revisions instead of none. Leaving the value unset still leaves the field out.
+      artifacthub.io/images: |
+        - name: jenkins
+          image: docker.io/jenkins/jenkins:2.580.3-jdk25
+        - name: k8s-sidecar
+          image: docker.io/kiwigrid/k8s-sidecar:2.14.3
+        - name: inbound-agent
+          image: jenkins/inbound-agent:3396.ve02b_5cde31b_2-5-jdk25
+      artifacthub.io/license: Apache-2.0
+      artifacthub.io/links: |
+        - name: Chart Source
+          url: https://github.com/jenkinsci/helm-charts/tree/main/charts/jenkins
+        - name: Jenkins
+          url: https://www.jenkins.io/
+        - name: support
+          url: https://github.com/jenkinsci/helm-charts/issues
+    apiVersion: v2
+    appVersion: 2.580.3
+    created: "2026-12-07T10:18:16.546783182Z"
+    description: 'Jenkins - Build great things at any scale! As the leading open source
+      automation server, Jenkins provides over 2000 plugins to support building, deploying
+      and automating any project. '
+    digest: ec9c91828455f56f45b70843d712805170975de5b56a50b156c240ba6031d1a8
+    home: https://www.jenkins.io/
+    icon: https://get.jenkins.io/art/jenkins-logo/logo.svg
+    keywords:
+    - jenkins
+    - ci
+    - devops
+    maintainers:
+    - email: maor.friedman@redhat.com
+      name: maorfr
+    - email: mail@torstenwalter.de
+      name: torstenwalter
+    - email: garridomota@gmail.com
+      name: mogaal
+    - email: wmcdona89@gmail.com
+      name: wmcdona89
+    - email: timjacomb1@gmail.com
+      name: timja
+    name: jenkins
+    sources:
+    - https://github.com/jenkinsci/jenkins
+    - https://github.com/jenkinsci/docker-agent
+    - https://github.com/maorfr/kube-tasks
+    - https://github.com/jenkinsci/configuration-as-code-plugin
+    type: application
+    urls:
+    - https://github.com/jenkinsci/helm-charts/releases/download/jenkins-5.14.13/jenkins-5.14.13.tgz
+    version: 5.14.13
+  - annotations:
+      artifacthub.io/category: integration-delivery
+      artifacthub.io/changes: |
         - Quote the keys and values of `networkPolicy.internalAgents.podLabels` and `networkPolicy.internalAgents.namespaceLabels` in the controller NetworkPolicy. A value such as `"true"` or `1` was rendered as a boolean or a number, and a value left empty as null, which makes the NetworkPolicy invalid, because Kubernetes label values must be strings. Numbers such as `20240101` keep their digits, and a label left empty (`null`) is left out. If no namespace label has a value, the namespace selector is left out too, as with an empty `namespaceLabels`, because an empty selector would match every namespace. Quote any value whose exact text matters, such as `010`, `0x1F`, `1.10` or `yes`, because YAML reads it as a different number or as a boolean. A map or a list as a value, or a number that cannot be written exactly, such as `1e21`, now fails with a clear message.
       artifacthub.io/images: |
         - name: jenkins
@@ -38231,4 +38284,4 @@ entries:
     urls:
     - https://charts.jenkins.io/jenkins-0.1.0.tgz
     version: 0.1.0
-generated: "2026-12-07T09:47:06.825294467Z"
+generated: "2026-12-07T10:18:16.547902031Z"
