@@ -1,0 +1,35 @@
+suite: Configuration as Code additional container jenkinsUrl
+templates:
+  - jcasc-config.yaml
+tests:
+  - it: renders a templated jenkinsUrl of an additional container with the chart context
+    set:
+      agent:
+        additionalContainers:
+          - sideContainerName: dind
+            image:
+              repository: docker
+              tag: dind
+            jenkinsUrl: "http://{{ .Release.Name }}-jenkins:8080"
+    release:
+      name: my-release
+      namespace: default
+    asserts:
+      - matchRegex:
+          path: data["jcasc-default-config.yaml"]
+          pattern: 'key: "JENKINS_URL"\n\s+value: "http://my-release-jenkins:8080"\n'
+  - it: keeps the default JENKINS_URL of an additional container without jenkinsUrl
+    set:
+      agent:
+        additionalContainers:
+          - sideContainerName: dind
+            image:
+              repository: docker
+              tag: dind
+    release:
+      name: my-release
+      namespace: default
+    asserts:
+      - matchRegex:
+          path: data["jcasc-default-config.yaml"]
+          pattern: 'key: "JENKINS_URL"\n\s+value: "http://my-release-jenkins\.default\.svc\.cluster\.local:8080/"\n'
