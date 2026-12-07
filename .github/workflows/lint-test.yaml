@@ -30,7 +30,7 @@ jobs:
         uses: azure/setup-helm@v5.1.0
         with:
           # renovate: datasource=github-tags depName=helm/helm
-          version: v4.3.2
+          version: v4.3.3
 
       - name: Set up Python
         uses: actions/setup-python@v7.1.0
