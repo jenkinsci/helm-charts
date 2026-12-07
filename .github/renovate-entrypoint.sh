@@ -5,7 +5,7 @@ set -euox pipefail
 export YQ_VERSION=v4.54.3
 
 # renovate: datasource=github-tags depName=helm/helm
-export HELM_VERSION=v4.3.2
+export HELM_VERSION=v4.3.3
 
 # renovate: datasource=github-tags depName=helm-unittest/helm-unittest
 export HELM_UNITTEST_VERSION=v1.3.0
