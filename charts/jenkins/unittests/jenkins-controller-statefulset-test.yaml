@@ -168,6 +168,19 @@ tests:
       - equal:
           path: spec.revisionHistoryLimit
           value: 5
+  - it: keeps a revisionHistoryLimit of 0
+    template: jenkins-controller-statefulset.yaml
+    set:
+      controller.revisionHistoryLimit: 0
+    asserts:
+      - equal:
+          path: spec.revisionHistoryLimit
+          value: 0
+  - it: leaves revisionHistoryLimit out when it is not set
+    template: jenkins-controller-statefulset.yaml
+    asserts:
+      - notExists:
+          path: spec.revisionHistoryLimit
   - it: configure image tag
     template: jenkins-controller-statefulset.yaml
     set:
