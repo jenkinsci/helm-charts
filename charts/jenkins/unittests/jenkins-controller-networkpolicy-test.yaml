@@ -92,3 +92,128 @@ tests:
                 app.kubernetes.io/component: jenkins-controller
                 app.kubernetes.io/instance: my-release
         documentIndex: 0
+  - it: renders pod and namespace label values as strings
+    set:
+      networkPolicy:
+        enabled: true
+        internalAgents:
+          podLabels:
+            agent: "true"
+            tier: 1
+          namespaceLabels:
+            jenkins-agents: "true"
+            enabled: true
+            team: platform
+    asserts:
+      - equal:
+          path: spec.ingress[1].from[0].podSelector.matchLabels
+          value:
+            jenkins/my-release-jenkins-agent: "true"
+            agent: "true"
+            tier: "1"
+        documentIndex: 0
+      - equal:
+          path: spec.ingress[1].from[0].namespaceSelector.matchLabels
+          value:
+            jenkins-agents: "true"
+            enabled: "true"
+            team: platform
+        documentIndex: 0
+  - it: renders large numbers and keys such as true as strings, and leaves out labels without a value
+    set:
+      networkPolicy:
+        enabled: true
+        internalAgents:
+          podLabels:
+            build: 20240101
+            empty:
+            "true": "yes"
+          namespaceLabels:
+            build: 20240101
+            empty:
+    asserts:
+      - equal:
+          path: spec.ingress[1].from[0].podSelector.matchLabels
+          value:
+            jenkins/my-release-jenkins-agent: "true"
+            build: "20240101"
+            "true": "yes"
+        documentIndex: 0
+      - equal:
+          path: spec.ingress[1].from[0].namespaceSelector.matchLabels
+          value:
+            build: "20240101"
+        documentIndex: 0
+  - it: leaves out the namespace selector when no namespace label has a value
+    set:
+      networkPolicy:
+        enabled: true
+        internalAgents:
+          namespaceLabels:
+            team:
+            empty:
+    asserts:
+      - equal:
+          path: spec.ingress[1].from[0].podSelector.matchLabels
+          value:
+            jenkins/my-release-jenkins-agent: "true"
+        documentIndex: 0
+      - notExists:
+          path: spec.ingress[1].from[0].namespaceSelector
+        documentIndex: 0
+  - it: fails for a label value that is a map
+    set:
+      networkPolicy:
+        enabled: true
+        internalAgents:
+          podLabels:
+            nested:
+              a: b
+    asserts:
+      - failedTemplate:
+          errorPattern: "a label value must be a string, a number or a boolean, not a map"
+  - it: renders a decimal number as a string
+    set:
+      networkPolicy:
+        enabled: true
+        internalAgents:
+          podLabels:
+            ratio: 1.5
+    asserts:
+      - equal:
+          path: spec.ingress[1].from[0].podSelector.matchLabels.ratio
+          value: "1.5"
+        documentIndex: 0
+  - it: renders a small number in exponent form as a string
+    set:
+      networkPolicy:
+        enabled: true
+        internalAgents:
+          podLabels:
+            tiny: 1e-7
+    asserts:
+      - equal:
+          path: spec.ingress[1].from[0].podSelector.matchLabels.tiny
+          value: "1e-7"
+        documentIndex: 0
+  - it: fails for a label value that is a list
+    set:
+      networkPolicy:
+        enabled: true
+        internalAgents:
+          namespaceLabels:
+            items:
+              - a
+    asserts:
+      - failedTemplate:
+          errorPattern: "a label value must be a string, a number or a boolean, not a slice"
+  - it: fails for a number that cannot be written exactly
+    set:
+      networkPolicy:
+        enabled: true
+        internalAgents:
+          podLabels:
+            big: 1e21
+    asserts:
+      - failedTemplate:
+          errorPattern: "cannot be written exactly as a number, quote it in the values"

@@ -23,13 +23,22 @@ spec:
           matchLabels:
             "jenkins/{{ .Release.Name }}-{{ .Values.agent.componentName }}": "true"
             {{- range $k,$v:= .Values.networkPolicy.internalAgents.podLabels }}
-            {{ $k }}: {{ $v }}
+            {{- if not (kindIs "invalid" $v) }}
+            {{ $k | quote }}: {{ include "jenkins.labelValue" $v }}
             {{- end }}
-        {{- if .Values.networkPolicy.internalAgents.namespaceLabels }}
+            {{- end }}
+        {{- /* Leave out the namespace selector when no label has a value, as an empty one selects every namespace */}}
+        {{- $namespaceLabels := dict }}
+        {{- range $k,$v:= .Values.networkPolicy.internalAgents.namespaceLabels }}
+        {{- if not (kindIs "invalid" $v) }}
+        {{- $_ := set $namespaceLabels $k $v }}
+        {{- end }}
+        {{- end }}
+        {{- if $namespaceLabels }}
         namespaceSelector:
           matchLabels:
-            {{- range $k,$v:= .Values.networkPolicy.internalAgents.namespaceLabels }}
-            {{ $k }}: {{ $v }}
+            {{- range $k,$v:= $namespaceLabels }}
+            {{ $k | quote }}: {{ include "jenkins.labelValue" $v }}
             {{- end }}
         {{- end }}
       {{- end }}
