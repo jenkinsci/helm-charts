@@ -1,0 +1,57 @@
+suite: Configuration as Code additional container booleans
+templates:
+  - jcasc-config.yaml
+tests:
+  - it: lets an additional container turn off alwaysPullImage and TTYEnabled
+    set:
+      agent:
+        alwaysPullImage: true
+        TTYEnabled: true
+        additionalContainers:
+          - sideContainerName: dind
+            image:
+              repository: docker
+              tag: dind
+            alwaysPullImage: false
+            TTYEnabled: false
+    asserts:
+      - matchRegex:
+          path: data["jcasc-default-config.yaml"]
+          pattern: 'name: "dind"\n\s+alwaysPullImage: false\n'
+      - matchRegex:
+          path: data["jcasc-default-config.yaml"]
+          pattern: 'name: "dind"\n(\s+.*\n)*?\s+ttyEnabled: false\n'
+  - it: inherits alwaysPullImage and TTYEnabled from the agent when the container does not set them
+    set:
+      agent:
+        alwaysPullImage: true
+        TTYEnabled: true
+        additionalContainers:
+          - sideContainerName: dind
+            image:
+              repository: docker
+              tag: dind
+    asserts:
+      - matchRegex:
+          path: data["jcasc-default-config.yaml"]
+          pattern: 'name: "dind"\n\s+alwaysPullImage: true\n'
+      - matchRegex:
+          path: data["jcasc-default-config.yaml"]
+          pattern: 'name: "dind"\n(\s+.*\n)*?\s+ttyEnabled: true\n'
+  - it: lets an additional container turn on alwaysPullImage and TTYEnabled
+    set:
+      agent:
+        additionalContainers:
+          - sideContainerName: dind
+            image:
+              repository: docker
+              tag: dind
+            alwaysPullImage: true
+            TTYEnabled: true
+    asserts:
+      - matchRegex:
+          path: data["jcasc-default-config.yaml"]
+          pattern: 'name: "dind"\n\s+alwaysPullImage: true\n'
+      - matchRegex:
+          path: data["jcasc-default-config.yaml"]
+          pattern: 'name: "dind"\n(\s+.*\n)*?\s+ttyEnabled: true\n'
