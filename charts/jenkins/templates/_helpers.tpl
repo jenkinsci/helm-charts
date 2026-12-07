@@ -561,7 +561,8 @@ Returns kubernetes pod template configuration as code
       - envVar:
           key: "JENKINS_URL"
           {{- if $additionalContainers.jenkinsUrl }}
-          value: {{ tpl ($additionalContainers.jenkinsUrl) . }}
+          {{- /* render templates with the chart context, as for the agent's own jenkinsUrl */}}
+          value: {{ tpl $additionalContainers.jenkinsUrl $ | quote }}
           {{- else }}
           value: "http://{{ template "jenkins.fullname" $ }}.{{ template "jenkins.namespace" $ }}.svc.{{ $.Values.clusterZone }}:{{ $.Values.controller.servicePort }}{{ default "/" $.Values.controller.jenkinsUriPrefix }}"
           {{- end }}
