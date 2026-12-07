@@ -1,0 +1,54 @@
+suite: Network Policy agent namespace
+release:
+  name: my-release
+  namespace: my-namespace
+templates:
+  - jenkins-controller-networkpolicy.yaml
+tests:
+  - it: creates the agent policy in the agent namespace
+    set:
+      networkPolicy.enabled: true
+      agent.namespace: agent-namespace
+    asserts:
+      - equal:
+          path: metadata.namespace
+          value: my-namespace
+        documentIndex: 0
+      - equal:
+          path: metadata.name
+          value: my-release-jenkins-agent
+        documentIndex: 1
+      - equal:
+          path: metadata.namespace
+          value: agent-namespace
+        documentIndex: 1
+  - it: renders a templated agent namespace
+    set:
+      networkPolicy.enabled: true
+      agent.namespace: "{{ .Release.Name }}-agents"
+    asserts:
+      - equal:
+          path: metadata.namespace
+          value: my-release-agents
+        documentIndex: 1
+  - it: keeps the agent policy in the release namespace without agent.namespace
+    set:
+      networkPolicy.enabled: true
+    asserts:
+      - equal:
+          path: metadata.namespace
+          value: my-namespace
+        documentIndex: 1
+  - it: follows namespaceOverride without agent.namespace
+    set:
+      networkPolicy.enabled: true
+      namespaceOverride: override-namespace
+    asserts:
+      - equal:
+          path: metadata.namespace
+          value: override-namespace
+        documentIndex: 0
+      - equal:
+          path: metadata.namespace
+          value: override-namespace
+        documentIndex: 1

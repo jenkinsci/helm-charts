@@ -12,6 +12,10 @@ Use the following links to reference issues, PRs, and commits prior to v2.6.0.
 The changelog until v1.5.7 was auto-generated based on git commits.
 Those entries include a reference to the git commit to be able to get more details.
 
+## 5.14.15
+
+Create the agent NetworkPolicy in `agent.namespace`. With `networkPolicy.enabled` and agents in another namespace, the policy that denies ingress to agent pods was created in the controller's namespace, where it selects no pods, so it did not apply to the agents. Without `agent.namespace` the policy stays in the release namespace as before.
+
 ## 5.14.14
 
 Render templates in the `jenkinsUrl` of `agent.additionalContainers` with the chart context. A value such as `http://{{ .Release.Name }}-jenkins:8080` made the chart fail with a nil pointer error, because the template was rendered with the container as its context. The URL is now also quoted, like the default `JENKINS_URL`.
