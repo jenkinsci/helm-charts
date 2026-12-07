@@ -552,7 +552,8 @@ Returns kubernetes pod template configuration as code
     workingDir: {{ .Values.agent.workingDir }}
 {{- range $additionalContainers := .Values.agent.additionalContainers }}
   - name: "{{ $additionalContainers.sideContainerName }}"
-    alwaysPullImage: {{ $additionalContainers.alwaysPullImage | default $.Values.agent.alwaysPullImage }}
+    {{- /* default would also replace false, so inherit the agent's value only when the container does not set one */}}
+    alwaysPullImage: {{ ternary $.Values.agent.alwaysPullImage $additionalContainers.alwaysPullImage (kindIs "invalid" $additionalContainers.alwaysPullImage) }}
     args: "{{ $additionalContainers.args | default "" | replace "$" "^$" }}"
     {{- with $additionalContainers.command }}
     command: {{ . }}
@@ -598,7 +599,7 @@ Returns kubernetes pod template configuration as code
     {{- else if not (kindIs "invalid" $.Values.agent.runAsGroup) }}
     runAsGroup: {{ $.Values.agent.runAsGroup }}
     {{- end }}
-    ttyEnabled: {{ $additionalContainers.TTYEnabled | default $.Values.agent.TTYEnabled }}
+    ttyEnabled: {{ ternary $.Values.agent.TTYEnabled $additionalContainers.TTYEnabled (kindIs "invalid" $additionalContainers.TTYEnabled) }}
     workingDir: {{ $additionalContainers.workingDir | default $.Values.agent.workingDir }}
 {{- end }}
 {{- if or .Values.agent.envVars .Values.agent.secretEnvVars }}
