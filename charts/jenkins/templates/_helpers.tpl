@@ -607,7 +607,16 @@ Returns kubernetes pod template configuration as code
   {{- range $index, $var := .Values.agent.envVars }}
     - envVar:
         key: {{ $var.name }}
+        {{- /* tpl only takes a string; numbers and booleans keep their JSON form, so 20240101 stays 20240101 */}}
+        {{- if or (kindIs "bool" $var.value) (kindIs "float64" $var.value) (kindIs "int64" $var.value) (kindIs "int" $var.value) }}
+        {{- /* from 2^53 on, a float64 no longer holds every integer: 9007199254740993 is read as 9007199254740992, so the digits cannot be trusted */}}
+        {{- if and (kindIs "float64" $var.value) (or (ge $var.value 9007199254740992.0) (le $var.value -9007199254740992.0)) }}
+        {{- fail (printf "agent.envVars: the value of %s cannot be written exactly as a number, quote it in the values" $var.name) }}
+        {{- end }}
+        value: {{ toJson $var.value | quote }}
+        {{- else }}
         value: {{ tpl $var.value $ | quote }}
+        {{- end }}
   {{- end }}
   {{- range $index, $var := .Values.agent.secretEnvVars }}
     - secretEnvVar:

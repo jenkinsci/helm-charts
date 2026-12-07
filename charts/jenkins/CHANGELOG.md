@@ -12,6 +12,10 @@ Use the following links to reference issues, PRs, and commits prior to v2.6.0.
 The changelog until v1.5.7 was auto-generated based on git commits.
 Those entries include a reference to the git commit to be able to get more details.
 
+## 5.14.18
+
+Render `agent.envVars` values that are numbers or booleans. A value such as `20240101` or `false` made the whole chart fail with `wrong type for value; expected string`, because the value went through `tpl`, which only takes text. Numbers and booleans are now written as strings, and numbers keep their digits. A number too large to keep its digits, such as `18446744073709551615`, fails with a message asking to quote it.
+
 ## 5.14.17
 
 Let `agent.additionalContainers` set `alwaysPullImage` and `TTYEnabled` to `false` when the agent sets them to `true`. Before, a `false` on the container was replaced by the agent's value. A container that does not set them still takes the agent's values.

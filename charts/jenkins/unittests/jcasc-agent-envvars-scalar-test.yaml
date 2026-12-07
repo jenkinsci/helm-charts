@@ -1,0 +1,55 @@
+suite: Configuration as Code agent envVars values that are not strings
+templates:
+  - jcasc-config.yaml
+tests:
+  - it: renders numbers and booleans in agent envVars as strings
+    set:
+      agent:
+        envVars:
+          - name: BUILD_DATE
+            value: 20240101
+          - name: RATIO
+            value: 1.5
+          - name: DEBUG
+            value: false
+          - name: VERBOSE
+            value: true
+          - name: NAME
+            value: "{{ .Release.Name }}-agent"
+    release:
+      name: my-release
+      namespace: default
+    asserts:
+      - matchRegex:
+          path: data["jcasc-default-config.yaml"]
+          pattern: 'key: BUILD_DATE\n\s+value: "20240101"\n'
+      - matchRegex:
+          path: data["jcasc-default-config.yaml"]
+          pattern: 'key: RATIO\n\s+value: "1.5"\n'
+      - matchRegex:
+          path: data["jcasc-default-config.yaml"]
+          pattern: 'key: DEBUG\n\s+value: "false"\n'
+      - matchRegex:
+          path: data["jcasc-default-config.yaml"]
+          pattern: 'key: VERBOSE\n\s+value: "true"\n'
+      - matchRegex:
+          path: data["jcasc-default-config.yaml"]
+          pattern: 'key: NAME\n\s+value: "my-release-agent"\n'
+  - it: fails for a number too large to keep its digits
+    set:
+      agent:
+        envVars:
+          - name: BIG
+            value: 18446744073709551615
+    asserts:
+      - failedTemplate:
+          errorPattern: "agent.envVars: the value of BIG cannot be written exactly as a number, quote it in the values"
+  - it: fails for a number at 2^53, because 2^53 + 1 is read as the same value
+    set:
+      agent:
+        envVars:
+          - name: BIG
+            value: 9007199254740993
+    asserts:
+      - failedTemplate:
+          errorPattern: "agent.envVars: the value of BIG cannot be written exactly as a number, quote it in the values"
