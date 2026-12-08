@@ -12,6 +12,10 @@ Use the following links to reference issues, PRs, and commits prior to v2.6.0.
 The changelog until v1.5.7 was auto-generated based on git commits.
 Those entries include a reference to the git commit to be able to get more details.
 
+## 5.14.20
+
+Update `jenkins/inbound-agent` to version `3396.ve02b_5cde31b_2-6-jdk25`
+
 ## 5.14.19
 
 Quote `agent.args` and the `args` of `agent.additionalContainers` in the generated JCasC configuration. A value containing a double quote, such as `echo "hello"`, made the configuration invalid YAML, and a backslash was read as a YAML escape. Values are now passed through as written, so if you escaped quotes or backslashes in these values yourself to work around this, remove that escaping.

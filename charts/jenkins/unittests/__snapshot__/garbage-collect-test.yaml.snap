@@ -50,7 +50,7 @@ namespaces:
             templates:
               - name: "default"
                 namespace: "my-namespace"
-                id: 71d60ad81e9ce3a72e5a89c7f61338643b1f11e59da31a316608d1bd4d452d5f
+                id: ff96f6d571c71c315460f4f6e483cbcdc5729b8c6d6c30aa7c7a5cee13ca29eb
                 containers:
                 - name: "jnlp"
                   alwaysPullImage: false
@@ -59,7 +59,7 @@ namespaces:
                     - envVar:
                         key: "JENKINS_URL"
                         value: "http://my-release-jenkins.my-namespace.svc.cluster.local:8080/"
-                  image: "jenkins/inbound-agent:3396.ve02b_5cde31b_2-5-jdk25"
+                  image: "jenkins/inbound-agent:3396.ve02b_5cde31b_2-6-jdk25"
                   privileged: "false"
                   resourceLimitCpu: 512m
                   resourceLimitMemory: 512Mi
@@ -135,7 +135,7 @@ one cloud:
             templates:
               - name: "default"
                 namespace: "my-namespace"
-                id: 36ed12f011de33b3a194f6a619a531cd42886b12f079049672715d0a2f8db6f1
+                id: 4f53ffba21c154d98931293990849dbe3790ea8c15e98483d91896ae3bacb678
                 containers:
                 - name: "jnlp"
                   alwaysPullImage: false
@@ -144,7 +144,7 @@ one cloud:
                     - envVar:
                         key: "JENKINS_URL"
                         value: "http://my-release-jenkins.my-namespace.svc.cluster.local:8080/"
-                  image: "jenkins/inbound-agent:3396.ve02b_5cde31b_2-5-jdk25"
+                  image: "jenkins/inbound-agent:3396.ve02b_5cde31b_2-6-jdk25"
                   privileged: "false"
                   resourceLimitCpu: 512m
                   resourceLimitMemory: 512Mi
@@ -220,7 +220,7 @@ second cloud:
             templates:
               - name: "default"
                 namespace: "my-namespace"
-                id: 36ed12f011de33b3a194f6a619a531cd42886b12f079049672715d0a2f8db6f1
+                id: 4f53ffba21c154d98931293990849dbe3790ea8c15e98483d91896ae3bacb678
                 containers:
                 - name: "jnlp"
                   alwaysPullImage: false
@@ -229,7 +229,7 @@ second cloud:
                     - envVar:
                         key: "JENKINS_URL"
                         value: "http://my-release-jenkins.my-namespace.svc.cluster.local:8080/"
-                  image: "jenkins/inbound-agent:3396.ve02b_5cde31b_2-5-jdk25"
+                  image: "jenkins/inbound-agent:3396.ve02b_5cde31b_2-6-jdk25"
                   privileged: "false"
                   resourceLimitCpu: 512m
                   resourceLimitMemory: 512Mi
@@ -272,7 +272,7 @@ second cloud:
             templates:
               - name: "default"
                 namespace: "my-namespace"
-                id: 7affb39ce55c866774781fd6d7182cfa43b79c46bb694c40a3d3b9e09bf47f08
+                id: f96648519c3fdc158a5fc94a91ce9ffb224c1b2e49faa369a54ae9db59b80b5d
                 containers:
                 - name: "jnlp"
                   alwaysPullImage: false
@@ -281,7 +281,7 @@ second cloud:
                     - envVar:
                         key: "JENKINS_URL"
                         value: "http://my-release-jenkins.my-namespace.svc.cluster.local:8080/"
-                  image: "jenkins/inbound-agent:3396.ve02b_5cde31b_2-5-jdk25"
+                  image: "jenkins/inbound-agent:3396.ve02b_5cde31b_2-6-jdk25"
                   privileged: "false"
                   resourceLimitCpu: 512m
                   resourceLimitMemory: 512Mi
