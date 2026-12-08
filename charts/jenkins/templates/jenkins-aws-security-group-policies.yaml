@@ -1,5 +1,6 @@
-{{- if .Values.awsSecurityGroupPolicies.enabled -}}
-{{- range .Values.awsSecurityGroupPolicies.policies -}}
+{{- if .Values.awsSecurityGroupPolicies.enabled }}
+{{- range .Values.awsSecurityGroupPolicies.policies }}
+---
 apiVersion: vpcresources.k8s.aws/v1beta1
 kind: SecurityGroupPolicy
 metadata:
@@ -13,6 +14,5 @@ spec:
   securityGroups:
     groupIds: 
     {{- toYaml .securityGroupIds | nindent 6}}
----
-{{- end -}}
-{{- end -}}
+{{- end }}
+{{- end }}

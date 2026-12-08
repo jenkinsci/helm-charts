@@ -1,0 +1,120 @@
+suite: test awsSecurityGroupPolicies
+release:
+  name: my-release
+  namespace: my-namespace
+templates:
+  - jenkins-aws-security-group-policies.yaml
+tests:
+  - it: should not render when disabled
+    set:
+      awsSecurityGroupPolicies.enabled: false
+    asserts:
+      - hasDocuments:
+          count: 0
+
+  - it: should not render when policies list is empty
+    set:
+      awsSecurityGroupPolicies.enabled: true
+      awsSecurityGroupPolicies.policies: []
+    asserts:
+      - hasDocuments:
+          count: 0
+
+  - it: should render a single SecurityGroupPolicy
+    set:
+      awsSecurityGroupPolicies:
+        enabled: true
+        policies:
+          - name: policy-one
+            podSelector:
+              matchLabels:
+                app: controller
+            securityGroupIds:
+              - sg-11111111
+    asserts:
+      - hasDocuments:
+          count: 1
+      - isAPIVersion:
+          of: vpcresources.k8s.aws/v1beta1
+      - isKind:
+          of: SecurityGroupPolicy
+      - equal:
+          path: metadata.name
+          value: policy-one
+      - equal:
+          path: metadata.namespace
+          value: my-namespace
+      - equal:
+          path: spec.podSelector.matchLabels.app
+          value: controller
+      - equal:
+          path: spec.securityGroups.groupIds
+          value:
+            - sg-11111111
+
+  - it: should render multiple SecurityGroupPolicy documents
+    set:
+      awsSecurityGroupPolicies:
+        enabled: true
+        policies:
+          - name: policy-one
+            podSelector:
+              matchLabels:
+                app: controller
+            securityGroupIds:
+              - sg-11111111
+          - name: policy-two
+            podSelector:
+              matchLabels:
+                app: agent
+            securityGroupIds:
+              - sg-22222222
+    asserts:
+      - hasDocuments:
+          count: 2
+      - isAPIVersion:
+          of: vpcresources.k8s.aws/v1beta1
+        documentIndex: 0
+      - isKind:
+          of: SecurityGroupPolicy
+        documentIndex: 0
+      - equal:
+          path: metadata.name
+          value: policy-one
+        documentIndex: 0
+      - equal:
+          path: metadata.namespace
+          value: my-namespace
+        documentIndex: 0
+      - equal:
+          path: spec.podSelector.matchLabels.app
+          value: controller
+        documentIndex: 0
+      - equal:
+          path: spec.securityGroups.groupIds
+          value:
+            - sg-11111111
+        documentIndex: 0
+      - isAPIVersion:
+          of: vpcresources.k8s.aws/v1beta1
+        documentIndex: 1
+      - isKind:
+          of: SecurityGroupPolicy
+        documentIndex: 1
+      - equal:
+          path: metadata.name
+          value: policy-two
+        documentIndex: 1
+      - equal:
+          path: metadata.namespace
+          value: my-namespace
+        documentIndex: 1
+      - equal:
+          path: spec.podSelector.matchLabels.app
+          value: agent
+        documentIndex: 1
+      - equal:
+          path: spec.securityGroups.groupIds
+          value:
+            - sg-22222222
+        documentIndex: 1
