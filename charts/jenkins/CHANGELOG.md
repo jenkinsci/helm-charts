@@ -12,6 +12,10 @@ Use the following links to reference issues, PRs, and commits prior to v2.6.0.
 The changelog until v1.5.7 was auto-generated based on git commits.
 Those entries include a reference to the git commit to be able to get more details.
 
+## 5.14.22
+
+Update `configuration-as-code` to version `2154.v69dc2305a_a_4a_`
+
 ## 5.14.21
 
 Update `jenkins/inbound-agent` to version `3398.v6017b_7079644-1-jdk25`
