@@ -45,7 +45,7 @@ default-cap:
             templates:
               - name: "default"
                 namespace: "my-namespace"
-                id: ca4bc244d06dd38955f7dda78111862918f7a5016d86c4b5d2d62f11778c5b9b
+                id: dfa985ef6a8e1d8c77bef27970abfe0c9e0592edd5c7b9f71a1b55b627f240c7
                 containers:
                 - name: "jnlp"
                   alwaysPullImage: false
@@ -54,7 +54,7 @@ default-cap:
                     - envVar:
                         key: "JENKINS_URL"
                         value: "http://my-release-jenkins.my-namespace.svc.cluster.local:8080/"
-                  image: "jenkins/inbound-agent:3396.ve02b_5cde31b_2-6-jdk25"
+                  image: "jenkins/inbound-agent:3398.v6017b_7079644-1-jdk25"
                   privileged: "false"
                   resourceLimitCpu: 512m
                   resourceLimitMemory: 512Mi
@@ -128,7 +128,7 @@ limited-cap:
             templates:
               - name: "default"
                 namespace: "my-namespace"
-                id: d92d629e854a7c2c99882b600f719350b2a1c51d8eb0a9bdd2cac61a6d22fcad
+                id: 4c5bc821375b2806f92e02caa927b35d4f582a8e61569a527cc7560e9095757e
                 containers:
                 - name: "jnlp"
                   alwaysPullImage: false
@@ -137,7 +137,7 @@ limited-cap:
                     - envVar:
                         key: "JENKINS_URL"
                         value: "http://my-release-jenkins.my-namespace.svc.cluster.local:8080/"
-                  image: "jenkins/inbound-agent:3396.ve02b_5cde31b_2-6-jdk25"
+                  image: "jenkins/inbound-agent:3398.v6017b_7079644-1-jdk25"
                   privileged: "false"
                   resourceLimitCpu: 512m
                   resourceLimitMemory: 512Mi
