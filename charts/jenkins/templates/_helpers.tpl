@@ -496,7 +496,7 @@ Returns kubernetes pod template configuration as code
   containers:
   - name: "{{ .Values.agent.sideContainerName }}"
     alwaysPullImage: {{ .Values.agent.alwaysPullImage }}
-    args: "{{ .Values.agent.args | replace "$" "^$" }}"
+    args: {{ .Values.agent.args | replace "$" "^$" | quote }}
     {{- with .Values.agent.command }}
     command: {{ . }}
     {{- end }}
@@ -554,7 +554,7 @@ Returns kubernetes pod template configuration as code
   - name: "{{ $additionalContainers.sideContainerName }}"
     {{- /* default would also replace false, so inherit the agent's value only when the container does not set one */}}
     alwaysPullImage: {{ ternary $.Values.agent.alwaysPullImage $additionalContainers.alwaysPullImage (kindIs "invalid" $additionalContainers.alwaysPullImage) }}
-    args: "{{ $additionalContainers.args | default "" | replace "$" "^$" }}"
+    args: {{ $additionalContainers.args | default "" | replace "$" "^$" | quote }}
     {{- with $additionalContainers.command }}
     command: {{ . }}
     {{- end }}

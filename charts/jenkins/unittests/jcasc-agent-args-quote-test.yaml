@@ -1,0 +1,53 @@
+suite: Configuration as Code agent args with quotes and backslashes
+templates:
+  - jcasc-config.yaml
+release:
+  name: my-release
+  namespace: default
+tests:
+  - it: keeps the default args
+    asserts:
+      - matchRegex:
+          path: data["jcasc-default-config.yaml"]
+          pattern: 'args: "\^\$\{computer\.jnlpmac\} \^\$\{computer\.name\}"\n'
+  - it: escapes double quotes in agent.args
+    set:
+      agent:
+        args: echo "hello"
+    asserts:
+      - matchRegex:
+          path: data["jcasc-default-config.yaml"]
+          pattern: 'args: "echo \\"hello\\""\n'
+  - it: escapes backslashes in agent.args
+    set:
+      agent:
+        args: C:\tools\agent.exe
+    asserts:
+      - matchRegex:
+          path: data["jcasc-default-config.yaml"]
+          pattern: 'args: "C:\\\\tools\\\\agent\.exe"\n'
+  - it: escapes double quotes in the args of an additional container
+    set:
+      agent:
+        additionalContainers:
+          - sideContainerName: shell
+            image:
+              repository: busybox
+              tag: latest
+            command: sh
+            args: -c "sleep 99d"
+    asserts:
+      - matchRegex:
+          path: data["jcasc-default-config.yaml"]
+          pattern: 'args: "-c \\"sleep 99d\\""\n'
+  - it: escapes double quotes in the args of an additional agent
+    set:
+      additionalAgents:
+        quoted:
+          podName: quoted
+          customJenkinsLabels: quoted
+          args: echo "hello"
+    asserts:
+      - matchRegex:
+          path: data["jcasc-default-config.yaml"]
+          pattern: 'name: "quoted"[\s\S]*args: "echo \\"hello\\""\n'
