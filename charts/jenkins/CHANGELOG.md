@@ -12,6 +12,10 @@ Use the following links to reference issues, PRs, and commits prior to v2.6.0.
 The changelog until v1.5.7 was auto-generated based on git commits.
 Those entries include a reference to the git commit to be able to get more details.
 
+## 5.14.24
+
+Update `configuration-as-code` to version `2156.v7733a_d4c8366`
+
 ## 5.14.23
 
 Fix `awsSecurityGroupPolicies` rendering an invalid YAML document separator (`---apiVersion:`) when more than one policy is configured. Each `SecurityGroupPolicy` manifest now starts with its own `---` separator on a new line.
