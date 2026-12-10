@@ -12,9 +12,13 @@ Use the following links to reference issues, PRs, and commits prior to v2.6.0.
 The changelog until v1.5.7 was auto-generated based on git commits.
 Those entries include a reference to the git commit to be able to get more details.
 
-## 5.14.29
+## 5.14.30
 
 Add `extraLabels` to the `securityrealm` and `authorizationstrategy` JCasC ConfigMaps, which are created when `controller.JCasC.defaultConfig` is `false`. These two ConfigMaps now get the same labels as the other resources of the chart, so their `helm.sh/chart` label also follows `nameOverride`.
+
+## 5.14.29
+
+Accept a numeric `controller.admin.password` or `controller.admin.username`. Before, `--set controller.admin.password=1234` failed with `wrong type for value; expected string; got int64`.
 
 ## 5.14.28
 
