@@ -653,7 +653,7 @@ Returns kubernetes pod template configuration as code
   {{- $local := dict "first" true }}
   {{- range $key, $value := .Values.agent.nodeSelector }}
     {{- if $local.first }} {{ else }},{{ end }}
-    {{- $key }}={{ tpl $value $ }}
+    {{- $key }}={{ tpl ($value | toString) $ }}
     {{- $_ := set $local "first" false }}
   {{- end }}
 {{- end }}

@@ -9,7 +9,9 @@ metadata:
 spec:
   {{- if .Values.controller.nodeSelector }}
   nodeSelector:
-{{ toYaml .Values.controller.nodeSelector | indent 4 }}
+    {{- range $key, $value := .Values.controller.nodeSelector }}
+    {{ $key | quote }}: {{ $value | toString | quote }}
+    {{- end }}
   {{- end }}
   {{- if .Values.controller.tolerations }}
   tolerations:

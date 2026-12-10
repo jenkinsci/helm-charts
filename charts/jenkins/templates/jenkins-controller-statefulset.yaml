@@ -51,7 +51,9 @@ spec:
       {{- end }}
       {{- if .Values.controller.nodeSelector }}
       nodeSelector:
-{{ toYaml .Values.controller.nodeSelector | indent 8 }}
+        {{- range $key, $value := .Values.controller.nodeSelector }}
+        {{ $key | quote }}: {{ $value | toString | quote }}
+        {{- end }}
       {{- end }}
       {{- if .Values.controller.tolerations }}
       tolerations:

@@ -1,0 +1,42 @@
+suite: Node selectors with non-string values
+release:
+  name: my-release
+tests:
+  - it: renders boolean and numeric controller.nodeSelector values as strings
+    template: jenkins-controller-statefulset.yaml
+    set:
+      controller:
+        nodeSelector:
+          workload: true
+          zone: 1
+          disktype: ssd
+    asserts:
+      - equal:
+          path: spec.template.spec.nodeSelector
+          value:
+            workload: "true"
+            zone: "1"
+            disktype: ssd
+  - it: renders boolean controller.nodeSelector values as strings in the test pod
+    template: tests/jenkins-test.yaml
+    set:
+      controller:
+        nodeSelector:
+          workload: true
+    asserts:
+      - equal:
+          path: spec.nodeSelector
+          value:
+            workload: "true"
+  - it: renders boolean agent.nodeSelector values instead of failing
+    template: jcasc-config.yaml
+    set:
+      agent:
+        nodeSelector:
+          gpu: true
+          disktype: ssd
+    asserts:
+      - notFailedTemplate: {}
+      - matchRegex:
+          path: data["jcasc-default-config.yaml"]
+          pattern: '\n\s+nodeSelector: disktype=ssd,gpu=true\n'
