@@ -4,6 +4,59 @@ entries:
   - annotations:
       artifacthub.io/category: integration-delivery
       artifacthub.io/changes: |
+        - Render `resources.limits.ephemeralStorage` and `resources.requests.ephemeralStorage` for `agent.additionalContainers`. Before, these values were ignored for additional containers. A container without its own `resources` now also inherits the agent's ephemeral storage, as it already did for CPU and memory.
+      artifacthub.io/images: |
+        - name: jenkins
+          image: docker.io/jenkins/jenkins:2.580.3-jdk25
+        - name: k8s-sidecar
+          image: docker.io/kiwigrid/k8s-sidecar:2.14.3
+        - name: inbound-agent
+          image: jenkins/inbound-agent:3398.v6017b_7079644-1-jdk25
+      artifacthub.io/license: Apache-2.0
+      artifacthub.io/links: |
+        - name: Chart Source
+          url: https://github.com/jenkinsci/helm-charts/tree/main/charts/jenkins
+        - name: Jenkins
+          url: https://www.jenkins.io/
+        - name: support
+          url: https://github.com/jenkinsci/helm-charts/issues
+    apiVersion: v2
+    appVersion: 2.580.3
+    created: "2026-12-10T11:44:10.219533886Z"
+    description: 'Jenkins - Build great things at any scale! As the leading open source
+      automation server, Jenkins provides over 2000 plugins to support building, deploying
+      and automating any project. '
+    digest: b9f848694c4d0a4f8ce54f88ecc317a61ebe82b65395daf4634997ae7c1fffa9
+    home: https://www.jenkins.io/
+    icon: https://get.jenkins.io/art/jenkins-logo/logo.svg
+    keywords:
+    - jenkins
+    - ci
+    - devops
+    maintainers:
+    - email: maor.friedman@redhat.com
+      name: maorfr
+    - email: mail@torstenwalter.de
+      name: torstenwalter
+    - email: garridomota@gmail.com
+      name: mogaal
+    - email: wmcdona89@gmail.com
+      name: wmcdona89
+    - email: timjacomb1@gmail.com
+      name: timja
+    name: jenkins
+    sources:
+    - https://github.com/jenkinsci/jenkins
+    - https://github.com/jenkinsci/docker-agent
+    - https://github.com/maorfr/kube-tasks
+    - https://github.com/jenkinsci/configuration-as-code-plugin
+    type: application
+    urls:
+    - https://github.com/jenkinsci/helm-charts/releases/download/jenkins-5.14.28/jenkins-5.14.28.tgz
+    version: 5.14.28
+  - annotations:
+      artifacthub.io/category: integration-delivery
+      artifacthub.io/changes: |
         - Allow `agent.resources`, `agent.resources.limits` or `agent.resources.requests` to be set to `null` to drop the chart defaults. Before, the chart failed with `nil pointer evaluating interface {}.cpu`.
       artifacthub.io/images: |
         - name: jenkins
@@ -39026,4 +39079,4 @@ entries:
     urls:
     - https://charts.jenkins.io/jenkins-0.1.0.tgz
     version: 0.1.0
-generated: "2026-12-10T11:31:35.832428277Z"
+generated: "2026-12-10T11:44:10.221068538Z"
