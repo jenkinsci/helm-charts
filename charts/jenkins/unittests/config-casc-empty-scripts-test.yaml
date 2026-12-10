@@ -1,0 +1,87 @@
+suite: ConfigMap with empty configScripts and without config auto-reload
+templates:
+  - config.yaml
+tests:
+  - it: skips a configScripts entry set to null
+    set:
+      controller:
+        sidecars:
+          configAutoReload:
+            enabled: false
+        JCasC:
+          configScripts:
+            removed: null
+            welcome-message: |
+              jenkins:
+                systemMessage: Welcome
+    asserts:
+      - notExists:
+          path: data["removed.yaml"]
+      - equal:
+          path: data["welcome-message.yaml"]
+          value: |-
+            jenkins:
+              systemMessage: Welcome
+  - it: skips a configScripts entry set to an empty string
+    set:
+      controller:
+        sidecars:
+          configAutoReload:
+            enabled: false
+        JCasC:
+          configScripts:
+            empty: ""
+    asserts:
+      - notExists:
+          path: data["empty.yaml"]
+      - exists:
+          path: data["jcasc-default-config.yaml"]
+  - it: does not copy JCasC files when the default config is disabled and every configScripts entry is empty
+    set:
+      controller:
+        sidecars:
+          configAutoReload:
+            enabled: false
+        JCasC:
+          defaultConfig: false
+          configScripts:
+            empty: ""
+            removed: null
+    asserts:
+      - notExists:
+          path: data["empty.yaml"]
+      - notMatchRegex:
+          path: data["apply_config.sh"]
+          pattern: cp -v /var/jenkins_config/\*\.yaml
+  - it: copies JCasC files when the default config is disabled and a configScripts entry has content
+    set:
+      controller:
+        sidecars:
+          configAutoReload:
+            enabled: false
+        JCasC:
+          defaultConfig: false
+          configScripts:
+            empty: ""
+            welcome-message: |
+              jenkins:
+                systemMessage: Welcome
+    asserts:
+      - exists:
+          path: data["welcome-message.yaml"]
+      - matchRegex:
+          path: data["apply_config.sh"]
+          pattern: cp -v /var/jenkins_config/\*\.yaml /var/jenkins_home/casc_configs
+  - it: renders when configScripts is null and the default config is disabled
+    set:
+      controller:
+        sidecars:
+          configAutoReload:
+            enabled: false
+        JCasC:
+          defaultConfig: false
+          configScripts: null
+    asserts:
+      - notMatchRegex:
+          path: data["apply_config.sh"]
+          pattern: cp -v /var/jenkins_config/\*\.yaml

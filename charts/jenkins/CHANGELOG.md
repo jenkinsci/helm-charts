@@ -12,6 +12,10 @@ Use the following links to reference issues, PRs, and commits prior to v2.6.0.
 The changelog until v1.5.7 was auto-generated based on git commits.
 Those entries include a reference to the git commit to be able to get more details.
 
+## 5.14.29
+
+Skip `controller.JCasC.configScripts` entries set to `null` or `""` when `controller.sidecars.configAutoReload.enabled` is `false`, as the chart already does when auto-reload is enabled. Before, a `null` entry, for example one that removes a script defined in another values file, failed with `wrong type for value; expected string; got interface {}`, and an `""` entry was written as an empty JCasC file.
+
 ## 5.14.28
 
 Render `resources.limits.ephemeralStorage` and `resources.requests.ephemeralStorage` for `agent.additionalContainers`. Before, these values were ignored for additional containers. A container without its own `resources` now also inherits the agent's ephemeral storage, as it already did for CPU and memory.
