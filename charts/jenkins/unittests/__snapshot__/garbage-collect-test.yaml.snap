@@ -50,7 +50,7 @@ namespaces:
             templates:
               - name: "default"
                 namespace: "my-namespace"
-                id: 5d099b646b5026340b9e0361d433540d074c2504d79d11645bf483962effc339
+                id: 15b84708221b894a1512ddb32114cb02013646b824e959cdd1aada4eb6573b3c
                 containers:
                 - name: "jnlp"
                   alwaysPullImage: false
@@ -135,7 +135,7 @@ one cloud:
             templates:
               - name: "default"
                 namespace: "my-namespace"
-                id: a60dc46769458c2f74c35a3aa0a9d371bcb0a0e7b0aa1ac559782f8b31419865
+                id: b04276c756c7d0ae1f076444086e40489af041b60367102204f51148840f1afc
                 containers:
                 - name: "jnlp"
                   alwaysPullImage: false
@@ -220,7 +220,7 @@ second cloud:
             templates:
               - name: "default"
                 namespace: "my-namespace"
-                id: a60dc46769458c2f74c35a3aa0a9d371bcb0a0e7b0aa1ac559782f8b31419865
+                id: b04276c756c7d0ae1f076444086e40489af041b60367102204f51148840f1afc
                 containers:
                 - name: "jnlp"
                   alwaysPullImage: false
@@ -272,7 +272,7 @@ second cloud:
             templates:
               - name: "default"
                 namespace: "my-namespace"
-                id: 8bc7802c417c6ef632bdde7cc885a42d62933cdf3856d42dbf21abdb4b5e7419
+                id: 08a3076023c8dbc715667eb103030a2c0220b48e15e0a9990bfe654cf5881e37
                 containers:
                 - name: "jnlp"
                   alwaysPullImage: false

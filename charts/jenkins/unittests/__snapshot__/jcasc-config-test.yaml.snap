@@ -45,7 +45,7 @@ additional clouds:
             templates:
               - name: "default"
                 namespace: "default"
-                id: dfa985ef6a8e1d8c77bef27970abfe0c9e0592edd5c7b9f71a1b55b627f240c7
+                id: d29b1fee1291029fd0e4bf4af74911d8049f1f0d9eea848a07be612bef2d6f58
                 containers:
                 - name: "jnlp"
                   alwaysPullImage: false
@@ -95,7 +95,7 @@ additional clouds:
             templates:
               - name: "default"
                 namespace: "default"
-                id: dfa985ef6a8e1d8c77bef27970abfe0c9e0592edd5c7b9f71a1b55b627f240c7
+                id: d29b1fee1291029fd0e4bf4af74911d8049f1f0d9eea848a07be612bef2d6f58
                 containers:
                 - name: "jnlp"
                   alwaysPullImage: false
@@ -178,7 +178,7 @@ additional clouds inheriting additional agents:
             templates:
               - name: "default"
                 namespace: "default"
-                id: dfa985ef6a8e1d8c77bef27970abfe0c9e0592edd5c7b9f71a1b55b627f240c7
+                id: d29b1fee1291029fd0e4bf4af74911d8049f1f0d9eea848a07be612bef2d6f58
                 containers:
                 - name: "jnlp"
                   alwaysPullImage: false
@@ -207,7 +207,7 @@ additional clouds inheriting additional agents:
                 inheritYamlMergeStrategy: false
               - name: "maven"
                 namespace: "maven"
-                id: ac16a84b973f3877f19c3cb2eca05b061eccfbb3b6f038cbeebbde203da2d8ee
+                id: f85d3b808ac3e65a7276d98f501b07bab8f702f8ef4d08ad4ca0722fd247fdb2
                 containers:
                 - name: "jnlp"
                   alwaysPullImage: false
@@ -257,7 +257,7 @@ additional clouds inheriting additional agents:
             templates:
               - name: "default"
                 namespace: "default"
-                id: dfa985ef6a8e1d8c77bef27970abfe0c9e0592edd5c7b9f71a1b55b627f240c7
+                id: d29b1fee1291029fd0e4bf4af74911d8049f1f0d9eea848a07be612bef2d6f58
                 containers:
                 - name: "jnlp"
                   alwaysPullImage: false
@@ -286,7 +286,7 @@ additional clouds inheriting additional agents:
                 inheritYamlMergeStrategy: false
               - name: "maven"
                 namespace: "maven"
-                id: ac16a84b973f3877f19c3cb2eca05b061eccfbb3b6f038cbeebbde203da2d8ee
+                id: f85d3b808ac3e65a7276d98f501b07bab8f702f8ef4d08ad4ca0722fd247fdb2
                 containers:
                 - name: "jnlp"
                   alwaysPullImage: false
@@ -369,7 +369,7 @@ additional clouds overriding additional agents:
             templates:
               - name: "default"
                 namespace: "default"
-                id: dfa985ef6a8e1d8c77bef27970abfe0c9e0592edd5c7b9f71a1b55b627f240c7
+                id: d29b1fee1291029fd0e4bf4af74911d8049f1f0d9eea848a07be612bef2d6f58
                 containers:
                 - name: "jnlp"
                   alwaysPullImage: false
@@ -398,7 +398,7 @@ additional clouds overriding additional agents:
                 inheritYamlMergeStrategy: false
               - name: "maven"
                 namespace: "maven"
-                id: ac16a84b973f3877f19c3cb2eca05b061eccfbb3b6f038cbeebbde203da2d8ee
+                id: f85d3b808ac3e65a7276d98f501b07bab8f702f8ef4d08ad4ca0722fd247fdb2
                 containers:
                 - name: "jnlp"
                   alwaysPullImage: false
@@ -448,7 +448,7 @@ additional clouds overriding additional agents:
             templates:
               - name: "default"
                 namespace: "default"
-                id: dfa985ef6a8e1d8c77bef27970abfe0c9e0592edd5c7b9f71a1b55b627f240c7
+                id: d29b1fee1291029fd0e4bf4af74911d8049f1f0d9eea848a07be612bef2d6f58
                 containers:
                 - name: "jnlp"
                   alwaysPullImage: false
@@ -531,7 +531,7 @@ additional clouds set skipTlsVerify:
             templates:
               - name: "default"
                 namespace: "default"
-                id: dfa985ef6a8e1d8c77bef27970abfe0c9e0592edd5c7b9f71a1b55b627f240c7
+                id: d29b1fee1291029fd0e4bf4af74911d8049f1f0d9eea848a07be612bef2d6f58
                 containers:
                 - name: "jnlp"
                   alwaysPullImage: false
@@ -581,7 +581,7 @@ additional clouds set skipTlsVerify:
             templates:
               - name: "default"
                 namespace: "default"
-                id: ad42b2fba40b90ca14463def90b9ffc6ba41d319208b8b826f06990e9f0c0dac
+                id: d75a7c8ac581d5d4f5dc4084ac5fc438d325c1cb9cbd9bc0144cd84de45fdb9d
                 containers:
                 - name: "jnlp"
                   alwaysPullImage: false
@@ -664,7 +664,7 @@ additional clouds set usageRestricted:
             templates:
               - name: "default"
                 namespace: "default"
-                id: dfa985ef6a8e1d8c77bef27970abfe0c9e0592edd5c7b9f71a1b55b627f240c7
+                id: d29b1fee1291029fd0e4bf4af74911d8049f1f0d9eea848a07be612bef2d6f58
                 containers:
                 - name: "jnlp"
                   alwaysPullImage: false
@@ -714,7 +714,7 @@ additional clouds set usageRestricted:
             templates:
               - name: "default"
                 namespace: "default"
-                id: d2d5eee6685336acb53f407a00ff2bc7ca1cece18a09a636258568521613faf1
+                id: 58ea87f67b84252711c4eab94114dfa2abaef60718770e5de25351fedde9ffd6
                 containers:
                 - name: "jnlp"
                   alwaysPullImage: false
@@ -801,7 +801,7 @@ adds custom labels on agent pods:
             templates:
               - name: "default"
                 namespace: "NAMESPACE"
-                id: baa53224ab3b5fe66f03e8d45a45d071ff7a8cf89b1945df0322bdafd4b3303f
+                id: b25468444764357fcf7de1b0667370960a660b935963c4896f5cb0dcf60b8405
                 containers:
                 - name: "jnlp"
                   alwaysPullImage: false
@@ -884,7 +884,7 @@ agent namespace and templates:
             templates:
               - name: "default"
                 namespace: "jenkins-agents"
-                id: 511f125525920b4e6415984e62ef8be3b5d0107646b255330f933ffdec9147e1
+                id: b54cc2362e54744d6393d608b5e398b093b35063f2096dcf6ee18fa88c6d74ee
                 containers:
                 - name: "jnlp"
                   alwaysPullImage: false
@@ -913,7 +913,7 @@ agent namespace and templates:
                 inheritYamlMergeStrategy: false
               - name: "maven"
                 namespace: "maven"
-                id: 0d4a6d368e85839fa384943efc1fb211dfe78437fcd07900df237b0eb3a2b7b3
+                id: 857726bf1b0d8df0b2ba83d511fc506ba46e88ed39470d08b3f8b3f9ad56b080
                 containers:
                 - name: "jnlp"
                   alwaysPullImage: false
@@ -942,7 +942,7 @@ agent namespace and templates:
                 inheritYamlMergeStrategy: false
               - name: "python"
                 namespace: "jenkins-agents"
-                id: c49a0c10b8d2a88726554938edd6bc37c680dab2041db5662851057df91cc184
+                id: 2e0c85ddb5f1b82e733d322aa123bd2bda1401feea55579b2eaab64eb2c1fb65
                 containers:
                 - name: "python"
                   alwaysPullImage: false
@@ -1042,7 +1042,7 @@ agent with liveness probe:
             templates:
               - name: "default"
                 namespace: "default"
-                id: 8cc6f8a42e06b9d6ac65a0e53e14202de78264fc1589d6f22bca1bd4e71435a4
+                id: 14c99754e8679f157329d8f1894438270add8033690cb80868afadc419d082ca
                 containers:
                 - name: "jnlp"
                   alwaysPullImage: false
@@ -1132,7 +1132,7 @@ agents with liveness probe:
             templates:
               - name: "default"
                 namespace: "default"
-                id: 475de73f46bee3bac3ff6227cf0e4b38056c0121e5b06d632c459c9d0157a9ed
+                id: 709c2c9330b85c0beaba1895f1fb07fdddea07e2c17613132eab786a60b855aa
                 containers:
                 - name: "jnlp"
                   alwaysPullImage: false
@@ -1237,7 +1237,7 @@ configure hostnetworking to agent:
             templates:
               - name: "default"
                 namespace: "default"
-                id: ca60b8f4ac87ae4778a0119138bf65e37f0ca5ca4838685010592aad30d1c5f9
+                id: 6e308a30e42e1a973f3ae19112d61fc7525c4982addbc4c00b99b73e0c71e17e
                 containers:
                 - name: "jnlp"
                   alwaysPullImage: false
@@ -1321,7 +1321,7 @@ custom dynamic pvc workspace volume:
             templates:
               - name: "default"
                 namespace: "default"
-                id: 38400e29ec21d8a63ed6281a36eb25e9adb40885dd6989b68d699f31e0814fca
+                id: 5a59060c6ccd5f22b822b6c4f48007013156d75cea46a255d23bf0029ea3b3c4
                 containers:
                 - name: "jnlp"
                   alwaysPullImage: false
@@ -1409,7 +1409,7 @@ custom emptyDir workspace volume:
             templates:
               - name: "default"
                 namespace: "default"
-                id: 21266fb948846d549126663e9ea7cba47df2d0b3a86b38bc39cb19935262fb2f
+                id: 4aa40b22e68432a0003c5cf88cd5bd31a8a18d054cb02a57a8b975a2f1af2dd5
                 containers:
                 - name: "jnlp"
                   alwaysPullImage: false
@@ -1495,7 +1495,7 @@ custom hostPath workspace volume:
             templates:
               - name: "default"
                 namespace: "default"
-                id: 75335e66e44b188805a3d1a44d04ead5cd014966676bc08722da5ebaec256c06
+                id: b34d9dc1e15ee6f46d4e39ee1844cfa924472cb6d51e6df6f2657e692602fd46
                 containers:
                 - name: "jnlp"
                   alwaysPullImage: false
@@ -1581,7 +1581,7 @@ custom jenkins label:
             templates:
               - name: "default"
                 namespace: "default"
-                id: dfa985ef6a8e1d8c77bef27970abfe0c9e0592edd5c7b9f71a1b55b627f240c7
+                id: d29b1fee1291029fd0e4bf4af74911d8049f1f0d9eea848a07be612bef2d6f58
                 containers:
                 - name: "jnlp"
                   alwaysPullImage: false
@@ -1664,7 +1664,7 @@ custom nfs workspace volume:
             templates:
               - name: "default"
                 namespace: "default"
-                id: 8df981a9b81f9a6f8a0de31946cfe16a6a7371b8c654c06e77adefe8609e2965
+                id: 7f2e320f7be4093a940ca6ca9563af48ce5efea847ffa2e65f183fa19cc9fcef
                 containers:
                 - name: "jnlp"
                   alwaysPullImage: false
@@ -1752,7 +1752,7 @@ custom other workspace volume:
             templates:
               - name: "default"
                 namespace: "default"
-                id: 8723066fd91fa6f64f4997b82cfeb27cf8d5129dcfad29c64e3223ec6c901100
+                id: 6d7e7296b1c209969e82968780ccd92b2b160b0b7836fc1e6c83dd83e20a7cf7
                 containers:
                 - name: "jnlp"
                   alwaysPullImage: false
@@ -1839,7 +1839,7 @@ custom pvc workspace volume:
             templates:
               - name: "default"
                 namespace: "default"
-                id: a78b81815c8231affb90edb2d7f4fdeac2c354395d974df726d17e0704a00cd1
+                id: 3ecca1a91fc8fcc2a3f440a68b37505d8bc2142e61fdb098faaa85ade18fb569
                 containers:
                 - name: "jnlp"
                   alwaysPullImage: false
@@ -1926,7 +1926,7 @@ customized config:
                 annotations:
                 - key: ci.jenkins-agent/test
                   value: "custom"
-                id: b3fbe91735511e72b4aff9b75d46efaff72d8d0bf5564a54d359db60783981d5
+                id: c5e5bda95784897c2bc33247c121c8251986a59d1c6bfb8bd80bb4d5a02e9ecb
                 containers:
                 - name: "sideContainer"
                   alwaysPullImage: true
@@ -2058,7 +2058,7 @@ default config:
             templates:
               - name: "default"
                 namespace: "default"
-                id: dfa985ef6a8e1d8c77bef27970abfe0c9e0592edd5c7b9f71a1b55b627f240c7
+                id: d29b1fee1291029fd0e4bf4af74911d8049f1f0d9eea848a07be612bef2d6f58
                 containers:
                 - name: "jnlp"
                   alwaysPullImage: false
@@ -2191,7 +2191,7 @@ disable useDefaultServiceAccount:
             templates:
               - name: "default"
                 namespace: "NAMESPACE"
-                id: dc99433f19e14345762800130d1f91124b9ed920d40c45bc622a9bf7e5dcae4a
+                id: 494e6ecb000d4aa34eb897392e19cefd879bc579a0589d512a2dcd667e4130b7
                 containers:
                 - name: "jnlp"
                   alwaysPullImage: false
@@ -2272,7 +2272,7 @@ empty projectNamingStrategy:
             templates:
               - name: "default"
                 namespace: "default"
-                id: dfa985ef6a8e1d8c77bef27970abfe0c9e0592edd5c7b9f71a1b55b627f240c7
+                id: d29b1fee1291029fd0e4bf4af74911d8049f1f0d9eea848a07be612bef2d6f58
                 containers:
                 - name: "jnlp"
                   alwaysPullImage: false
@@ -2355,7 +2355,7 @@ legacyRemotingSecurityEnabled = false:
             templates:
               - name: "default"
                 namespace: "default"
-                id: dfa985ef6a8e1d8c77bef27970abfe0c9e0592edd5c7b9f71a1b55b627f240c7
+                id: d29b1fee1291029fd0e4bf4af74911d8049f1f0d9eea848a07be612bef2d6f58
                 containers:
                 - name: "jnlp"
                   alwaysPullImage: false
@@ -2440,7 +2440,7 @@ legacyRemotingSecurityEnabled = true:
             templates:
               - name: "default"
                 namespace: "default"
-                id: dfa985ef6a8e1d8c77bef27970abfe0c9e0592edd5c7b9f71a1b55b627f240c7
+                id: d29b1fee1291029fd0e4bf4af74911d8049f1f0d9eea848a07be612bef2d6f58
                 containers:
                 - name: "jnlp"
                   alwaysPullImage: false
@@ -2526,7 +2526,7 @@ non-string projectNamingStrategy:
             templates:
               - name: "default"
                 namespace: "default"
-                id: dfa985ef6a8e1d8c77bef27970abfe0c9e0592edd5c7b9f71a1b55b627f240c7
+                id: d29b1fee1291029fd0e4bf4af74911d8049f1f0d9eea848a07be612bef2d6f58
                 containers:
                 - name: "jnlp"
                   alwaysPullImage: false
@@ -2609,7 +2609,7 @@ none lts version:
             templates:
               - name: "default"
                 namespace: "default"
-                id: dfa985ef6a8e1d8c77bef27970abfe0c9e0592edd5c7b9f71a1b55b627f240c7
+                id: d29b1fee1291029fd0e4bf4af74911d8049f1f0d9eea848a07be612bef2d6f58
                 containers:
                 - name: "jnlp"
                   alwaysPullImage: false
@@ -2692,7 +2692,7 @@ set agent.serviceAccount:
             templates:
               - name: "default"
                 namespace: "NAMESPACE"
-                id: 070e765df8204c6ccc29b8b113a956563daf0b9120183539e3e842c8d70ed947
+                id: df251cce11154c9a08691d7b53ef76044924184c01562ed64ce0021bd81e32df
                 containers:
                 - name: "jnlp"
                   alwaysPullImage: false
@@ -2774,7 +2774,7 @@ set directConnection:
             templates:
               - name: "default"
                 namespace: "default"
-                id: d4e15e3caedf2fa5ec710de9aa7727e35b5c6e5e5efb2fda711a2973e4afb8e7
+                id: 9c2ffd253a665dcec7a65e0d87ef4b84aaddc7f1ad07906ceab7672989b472f2
                 containers:
                 - name: "jnlp"
                   alwaysPullImage: false
@@ -2857,7 +2857,7 @@ set restrictedPssSecurityContext:
             templates:
               - name: "default"
                 namespace: "default"
-                id: 449c274acee47150e8b024f8bd5eca2d3e245062f7c814524ecdcb94e7c2f033
+                id: cc2b4228476ed267fb347f082d8a3b84911c8926ee66f201500ab014d76b6820
                 containers:
                 - name: "jnlp"
                   alwaysPullImage: false
@@ -2940,7 +2940,7 @@ set secretEnvVars:
             templates:
               - name: "default"
                 namespace: "default"
-                id: 75e454aeb0571938bb1eaf8e83f29f0e3fc1738f4350a0f57073557dd803478b
+                id: 1ccbd68c46a7042f7f824d0765240afed71501af0aacdad12ed87a78918320cf
                 containers:
                 - name: "jnlp"
                   alwaysPullImage: false
@@ -3032,7 +3032,7 @@ specify additional container:
             templates:
               - name: "default"
                 namespace: "default"
-                id: 94f298775e74d11db45d2b9ef49cab942ba1bef89e2b8eb65287e2b40482f69e
+                id: cdd6b2ac8d7ae30d343cacc0bf75f52983f55b304c83bc6e0fa35337ab2bd793
                 containers:
                 - name: "jnlp"
                   alwaysPullImage: false
@@ -3131,7 +3131,7 @@ specify additional container and clear in additional agent:
             templates:
               - name: "default"
                 namespace: "default"
-                id: 94f298775e74d11db45d2b9ef49cab942ba1bef89e2b8eb65287e2b40482f69e
+                id: cdd6b2ac8d7ae30d343cacc0bf75f52983f55b304c83bc6e0fa35337ab2bd793
                 containers:
                 - name: "jnlp"
                   alwaysPullImage: false
@@ -3176,7 +3176,7 @@ specify additional container and clear in additional agent:
                 inheritYamlMergeStrategy: false
               - name: "additional-agent"
                 namespace: "default"
-                id: 9362147a82654bb26d368d3f6e13d92855b79758378e6f0fbd7ee7b7b0dbdc9f
+                id: 9e6b12dbf2a997eb9daf468faad978a34b0b0718ffdef6567cc1d04b8d73af0b
                 containers:
                 - name: "jnlp"
                   alwaysPullImage: false
@@ -3259,7 +3259,7 @@ specify additional container and overwrite in additional agent:
             templates:
               - name: "default"
                 namespace: "default"
-                id: 94f298775e74d11db45d2b9ef49cab942ba1bef89e2b8eb65287e2b40482f69e
+                id: cdd6b2ac8d7ae30d343cacc0bf75f52983f55b304c83bc6e0fa35337ab2bd793
                 containers:
                 - name: "jnlp"
                   alwaysPullImage: false
@@ -3304,7 +3304,7 @@ specify additional container and overwrite in additional agent:
                 inheritYamlMergeStrategy: false
               - name: "additional-agent"
                 namespace: "default"
-                id: d7e4d3e84460916a28b5b31b929e9d161af22a061e2def6046f72077dc264ed4
+                id: 5047bdd497c3e8cd7ecbeb6202ce54144be8675e371a0e8b5e5aec3c063d6118
                 containers:
                 - name: "jnlp"
                   alwaysPullImage: false
@@ -3403,7 +3403,7 @@ specify security settings with apiToken override:
             templates:
               - name: "default"
                 namespace: "default"
-                id: dfa985ef6a8e1d8c77bef27970abfe0c9e0592edd5c7b9f71a1b55b627f240c7
+                id: d29b1fee1291029fd0e4bf4af74911d8049f1f0d9eea848a07be612bef2d6f58
                 containers:
                 - name: "jnlp"
                   alwaysPullImage: false
@@ -3483,7 +3483,7 @@ specify security settings without apiToken override:
             templates:
               - name: "default"
                 namespace: "default"
-                id: dfa985ef6a8e1d8c77bef27970abfe0c9e0592edd5c7b9f71a1b55b627f240c7
+                id: d29b1fee1291029fd0e4bf4af74911d8049f1f0d9eea848a07be612bef2d6f58
                 containers:
                 - name: "jnlp"
                   alwaysPullImage: false
