@@ -94,8 +94,10 @@ Returns the admin password
 https://github.com/helm/charts/issues/5167#issuecomment-619137759
 */}}
 {{- define "jenkins.password" -}}
-  {{- if .Values.controller.admin.password -}}
-    {{- .Values.controller.admin.password | b64enc | quote }}
+  {{- $password := .Values.controller.admin.password -}}
+  {{- /* a numeric password such as 0 is falsy, so check for an unset or empty value instead */}}
+  {{- if and (not (kindIs "invalid" $password)) (ne (toString $password) "") -}}
+    {{- $password | toString | b64enc | quote }}
   {{- else -}}
     {{- $secret := (lookup "v1" "Secret" (include "jenkins.namespace" .) (include "jenkins.fullname" .)).data -}}
     {{- if $secret -}}
@@ -538,14 +540,18 @@ Returns kubernetes pod template configuration as code
       timeoutSeconds: {{.Values.agent.livenessProbe.timeoutSeconds}}
     {{- end }}
     privileged: "{{- if .Values.agent.privileged }}true{{- else }}false{{- end }}"
-    resourceLimitCpu: {{.Values.agent.resources.limits.cpu}}
-    resourceLimitMemory: {{.Values.agent.resources.limits.memory}}
-    {{- with .Values.agent.resources.limits.ephemeralStorage }}
+    {{- /* setting resources, limits or requests to null removes the chart defaults, so read each map with an empty default */}}
+    {{- $agentResources := .Values.agent.resources | default dict }}
+    {{- $agentLimits := $agentResources.limits | default dict }}
+    {{- $agentRequests := $agentResources.requests | default dict }}
+    resourceLimitCpu: {{ $agentLimits.cpu }}
+    resourceLimitMemory: {{ $agentLimits.memory }}
+    {{- with $agentLimits.ephemeralStorage }}
     resourceLimitEphemeralStorage: {{.}}
     {{- end }}
-    resourceRequestCpu: {{.Values.agent.resources.requests.cpu}}
-    resourceRequestMemory: {{.Values.agent.resources.requests.memory}}
-    {{- with .Values.agent.resources.requests.ephemeralStorage }}
+    resourceRequestCpu: {{ $agentRequests.cpu }}
+    resourceRequestMemory: {{ $agentRequests.memory }}
+    {{- with $agentRequests.ephemeralStorage }}
     resourceRequestEphemeralStorage: {{.}}
     {{- end }}
     {{- if not (kindIs "invalid" .Values.agent.runAsUser) }}
@@ -585,16 +591,22 @@ Returns kubernetes pod template configuration as code
     {{- end }}
     privileged: "{{- if $additionalContainers.privileged }}true{{- else }}false{{- end }}"
     {{- /* a container without resources uses those of the agent it is added to; a missing limits or requests map renders empty, like a missing field in it */}}
-    {{- $limits := $.Values.agent.resources.limits }}
-    {{- $requests := $.Values.agent.resources.requests }}
+    {{- $limits := $agentLimits }}
+    {{- $requests := $agentRequests }}
     {{- with $additionalContainers.resources }}
     {{- $limits = .limits | default dict }}
     {{- $requests = .requests | default dict }}
     {{- end }}
     resourceLimitCpu: {{ $limits.cpu }}
     resourceLimitMemory: {{ $limits.memory }}
+    {{- with $limits.ephemeralStorage }}
+    resourceLimitEphemeralStorage: {{.}}
+    {{- end }}
     resourceRequestCpu: {{ $requests.cpu }}
     resourceRequestMemory: {{ $requests.memory }}
+    {{- with $requests.ephemeralStorage }}
+    resourceRequestEphemeralStorage: {{.}}
+    {{- end }}
     {{- if not (kindIs "invalid" $additionalContainers.runAsUser) }}
     runAsUser: {{ $additionalContainers.runAsUser }}
     {{- else if not (kindIs "invalid" $.Values.agent.runAsUser) }}
