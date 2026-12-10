@@ -94,8 +94,10 @@ Returns the admin password
 https://github.com/helm/charts/issues/5167#issuecomment-619137759
 */}}
 {{- define "jenkins.password" -}}
-  {{- if .Values.controller.admin.password -}}
-    {{- .Values.controller.admin.password | b64enc | quote }}
+  {{- $password := .Values.controller.admin.password -}}
+  {{- /* a numeric password such as 0 is falsy, so check for an unset or empty value instead */}}
+  {{- if and (not (kindIs "invalid" $password)) (ne (toString $password) "") -}}
+    {{- $password | toString | b64enc | quote }}
   {{- else -}}
     {{- $secret := (lookup "v1" "Secret" (include "jenkins.namespace" .) (include "jenkins.fullname" .)).data -}}
     {{- if $secret -}}
