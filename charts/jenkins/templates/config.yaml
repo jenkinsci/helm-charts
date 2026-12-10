@@ -50,7 +50,8 @@ data:
     echo "copy configuration as code files"
     mkdir -p {{ .Values.controller.jenkinsHome }}/casc_configs;
     rm -rf {{ .Values.controller.jenkinsHome }}/casc_configs/*
-    {{- if or .Values.controller.JCasC.defaultConfig .Values.controller.JCasC.configScripts }}
+    {{- /* empty configScripts entries are not rendered below, so they do not count as files to copy */}}
+    {{- if or .Values.controller.JCasC.defaultConfig (compact (values (.Values.controller.JCasC.configScripts | default dict))) }}
     cp -v /var/jenkins_config/*.yaml {{ .Values.controller.jenkinsHome }}/casc_configs
     {{- end }}
   {{- end }}
@@ -65,8 +66,11 @@ data:
     {{- include "jenkins.casc.defaults" . |nindent 4}}
 {{- end }}
 {{- range $key, $val := .Values.controller.JCasC.configScripts }}
+{{- /* skip entries set to null or "", as jcasc-config.yaml does with auto-reload */}}
+{{- if $val }}
   {{ $key }}.yaml: |-
 {{ tpl $val $| indent 4 }}
+{{- end }}
 {{- end }}
 {{- end }}
   plugins.txt: |-
