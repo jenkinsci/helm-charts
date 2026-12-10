@@ -1,0 +1,48 @@
+suite: Configuration as Code agent resources set to null
+templates:
+  - jcasc-config.yaml
+tests:
+  - it: renders without limits when agent.resources.limits is null
+    set:
+      agent:
+        resources:
+          limits: null
+    asserts:
+      - notFailedTemplate: {}
+      - matchRegex:
+          path: data["jcasc-default-config.yaml"]
+          pattern: '\n\s+resourceLimitCpu: \n\s+resourceLimitMemory: \n\s+resourceRequestCpu: 512m\n\s+resourceRequestMemory: 512Mi\n'
+  - it: renders without requests when agent.resources.requests is null
+    set:
+      agent:
+        resources:
+          requests: null
+    asserts:
+      - notFailedTemplate: {}
+      - matchRegex:
+          path: data["jcasc-default-config.yaml"]
+          pattern: '\n\s+resourceLimitCpu: 512m\n\s+resourceLimitMemory: 512Mi\n\s+resourceRequestCpu: \n\s+resourceRequestMemory: \n'
+  - it: renders without resources when agent.resources is null
+    set:
+      agent:
+        resources: null
+    asserts:
+      - notFailedTemplate: {}
+      - matchRegex:
+          path: data["jcasc-default-config.yaml"]
+          pattern: '\n\s+resourceLimitCpu: \n\s+resourceLimitMemory: \n\s+resourceRequestCpu: \n\s+resourceRequestMemory: \n'
+  - it: lets an additional container without resources inherit null agent limits
+    set:
+      agent:
+        resources:
+          limits: null
+        additionalContainers:
+          - sideContainerName: dind
+            image:
+              repository: docker
+              tag: dind
+    asserts:
+      - notFailedTemplate: {}
+      - matchRegex:
+          path: data["jcasc-default-config.yaml"]
+          pattern: 'name: "dind"\n(\s+.*\n)*?\s+resourceLimitCpu: \n\s+resourceLimitMemory: \n\s+resourceRequestCpu: 512m\n'
