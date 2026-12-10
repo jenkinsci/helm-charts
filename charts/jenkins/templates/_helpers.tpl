@@ -591,8 +591,14 @@ Returns kubernetes pod template configuration as code
     {{- end }}
     resourceLimitCpu: {{ $limits.cpu }}
     resourceLimitMemory: {{ $limits.memory }}
+    {{- with $limits.ephemeralStorage }}
+    resourceLimitEphemeralStorage: {{.}}
+    {{- end }}
     resourceRequestCpu: {{ $requests.cpu }}
     resourceRequestMemory: {{ $requests.memory }}
+    {{- with $requests.ephemeralStorage }}
+    resourceRequestEphemeralStorage: {{.}}
+    {{- end }}
     {{- if not (kindIs "invalid" $additionalContainers.runAsUser) }}
     runAsUser: {{ $additionalContainers.runAsUser }}
     {{- else if not (kindIs "invalid" $.Values.agent.runAsUser) }}

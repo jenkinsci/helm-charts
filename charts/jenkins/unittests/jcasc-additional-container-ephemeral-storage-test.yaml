@@ -1,0 +1,62 @@
+suite: Configuration as Code additional container ephemeral storage
+templates:
+  - jcasc-config.yaml
+tests:
+  - it: renders the ephemeral storage limit and request of an additional container
+    set:
+      agent:
+        resources:
+          requests:
+            ephemeralStorage: 3Gi
+          limits:
+            ephemeralStorage: 4Gi
+        additionalContainers:
+          - sideContainerName: dind
+            image:
+              repository: docker
+              tag: dind
+            resources:
+              requests:
+                cpu: 500m
+                memory: 1Gi
+                ephemeralStorage: 1Gi
+              limits:
+                cpu: 1
+                memory: 2Gi
+                ephemeralStorage: 2Gi
+    asserts:
+      - matchRegex:
+          path: data["jcasc-default-config.yaml"]
+          pattern: 'name: "dind"\n(\s+.*\n)*?\s+resourceLimitMemory: 2Gi\n\s+resourceLimitEphemeralStorage: 2Gi\n\s+resourceRequestCpu: 500m\n\s+resourceRequestMemory: 1Gi\n\s+resourceRequestEphemeralStorage: 1Gi\n'
+  - it: inherits the agent's ephemeral storage when the container sets no resources
+    set:
+      agent:
+        resources:
+          requests:
+            ephemeralStorage: 3Gi
+          limits:
+            ephemeralStorage: 4Gi
+        additionalContainers:
+          - sideContainerName: dind
+            image:
+              repository: docker
+              tag: dind
+    asserts:
+      - matchRegex:
+          path: data["jcasc-default-config.yaml"]
+          pattern: 'name: "dind"\n(\s+.*\n)*?\s+resourceLimitEphemeralStorage: 4Gi\n(\s+.*\n)*?\s+resourceRequestEphemeralStorage: 3Gi\n'
+  - it: omits ephemeral storage when neither the container nor the agent sets it
+    set:
+      agent:
+        additionalContainers:
+          - sideContainerName: dind
+            image:
+              repository: docker
+              tag: dind
+            resources:
+              limits:
+                cpu: 1
+    asserts:
+      - notMatchRegex:
+          path: data["jcasc-default-config.yaml"]
+          pattern: 'EphemeralStorage'
