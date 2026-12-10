@@ -12,6 +12,10 @@ Use the following links to reference issues, PRs, and commits prior to v2.6.0.
 The changelog until v1.5.7 was auto-generated based on git commits.
 Those entries include a reference to the git commit to be able to get more details.
 
+## 5.14.29
+
+Add `extraLabels` to the `securityrealm` and `authorizationstrategy` JCasC ConfigMaps, which are created when `controller.JCasC.defaultConfig` is `false`. These two ConfigMaps now get the same labels as the other resources of the chart, so their `helm.sh/chart` label also follows `nameOverride`.
+
 ## 5.14.28
 
 Render `resources.limits.ephemeralStorage` and `resources.requests.ephemeralStorage` for `agent.additionalContainers`. Before, these values were ignored for additional containers. A container without its own `resources` now also inherits the agent's ephemeral storage, as it already did for CPU and memory.
