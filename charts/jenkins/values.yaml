@@ -1018,6 +1018,8 @@ agent:
   agentInjection: false
   # -- Connect to the Kubernetes API through the proxy configured in Jenkins (Manage Jenkins > System > HTTP Proxy). This flag corresponds to the "Use Jenkins Proxy" flag in kubernetes plugin UI
   useJenkinsProxy: false
+  # -- Switch `container` steps (on Linux nodes) to use an active listener over the Remoting channel instead of WebSocket exec via the Kubernetes API server. This flag corresponds to the "Use active containers" flag in kubernetes plugin UI
+  activeContainers: false
   # -- The connection timeout in seconds for connections to Kubernetes API. The minimum value is 5
   kubernetesConnectTimeout: 5
   # -- The read timeout in seconds for connections to Kubernetes API. The minimum value is 15

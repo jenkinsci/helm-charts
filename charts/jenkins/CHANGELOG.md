@@ -12,6 +12,10 @@ Use the following links to reference issues, PRs, and commits prior to v2.6.0.
 The changelog until v1.5.7 was auto-generated based on git commits.
 Those entries include a reference to the git commit to be able to get more details.
 
+## 5.15.0
+
+Add `agent.activeContainers` to enable active container mode (`activeContainers`) on the Kubernetes cloud so `container` steps on Linux nodes run via the Remoting channel instead of WebSocket exec through the Kubernetes API server.
+
 ## 5.14.26
 
 Update `git` to version `5.11.1`
