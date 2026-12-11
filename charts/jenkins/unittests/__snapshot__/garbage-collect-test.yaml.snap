@@ -269,6 +269,7 @@ second cloud:
             namespace: "my-namespace"
             restrictedPssSecurityContext: false
             serverUrl: "https://kubernetes.default"
+            addMasterProxyEnvVars: false
             credentialsId: ""
             podLabels:
             - key: "jenkins/my-release-jenkins-agent"

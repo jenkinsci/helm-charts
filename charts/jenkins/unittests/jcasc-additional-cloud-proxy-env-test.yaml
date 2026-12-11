@@ -1,0 +1,40 @@
+suite: Configuration as Code additional cloud proxy environment variables
+templates:
+  - jcasc-config.yaml
+tests:
+  - it: passes addMasterProxyEnvVars on to additional clouds
+    set:
+      agent:
+        addMasterProxyEnvVars: true
+      additionalClouds:
+        remote:
+          kubernetesURL: https://api.remote.example
+    asserts:
+      - matchRegex:
+          path: data["jcasc-default-config.yaml"]
+          pattern: '\n\s+serverUrl: "https://api.remote.example"\n\s+addMasterProxyEnvVars: true\n'
+      - notMatchRegex:
+          path: data["jcasc-default-config.yaml"]
+          pattern: 'addMasterProxyEnvVars: false'
+  - it: lets an additional cloud turn addMasterProxyEnvVars off
+    set:
+      agent:
+        addMasterProxyEnvVars: true
+      additionalClouds:
+        remote:
+          kubernetesURL: https://api.remote.example
+          agent:
+            addMasterProxyEnvVars: false
+    asserts:
+      - matchRegex:
+          path: data["jcasc-default-config.yaml"]
+          pattern: '\n\s+serverUrl: "https://api.remote.example"\n\s+addMasterProxyEnvVars: false\n'
+  - it: defaults addMasterProxyEnvVars to false on additional clouds
+    set:
+      additionalClouds:
+        remote:
+          kubernetesURL: https://api.remote.example
+    asserts:
+      - matchRegex:
+          path: data["jcasc-default-config.yaml"]
+          pattern: '\n\s+serverUrl: "https://api.remote.example"\n\s+addMasterProxyEnvVars: false\n'

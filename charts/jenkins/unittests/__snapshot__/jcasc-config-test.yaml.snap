@@ -90,6 +90,7 @@ additional clouds:
             namespace: "default"
             restrictedPssSecurityContext: false
             serverUrl: "https://api.remote-cloud.com"
+            addMasterProxyEnvVars: false
             credentialsId: "remote-cloud-token"
             podLabels:
             - key: "jenkins/RELEASE-NAME-jenkins-agent"
@@ -254,6 +255,7 @@ additional clouds inheriting additional agents:
             namespace: "default"
             restrictedPssSecurityContext: false
             serverUrl: "https://api.remote-cloud.com"
+            addMasterProxyEnvVars: false
             credentialsId: "remote-cloud-token"
             podLabels:
             - key: "jenkins/RELEASE-NAME-jenkins-agent"
@@ -447,6 +449,7 @@ additional clouds overriding additional agents:
             namespace: "default"
             restrictedPssSecurityContext: false
             serverUrl: "https://api.remote-cloud.com"
+            addMasterProxyEnvVars: false
             credentialsId: "remote-cloud-token"
             podLabels:
             - key: "jenkins/RELEASE-NAME-jenkins-agent"
@@ -582,6 +585,7 @@ additional clouds set skipTlsVerify:
             namespace: "default"
             restrictedPssSecurityContext: false
             serverUrl: "https://api.remote-cloud.com"
+            addMasterProxyEnvVars: false
             credentialsId: "remote-cloud-token"
             podLabels:
             - key: "jenkins/RELEASE-NAME-jenkins-agent"
@@ -717,6 +721,7 @@ additional clouds set usageRestricted:
             namespace: "default"
             restrictedPssSecurityContext: false
             serverUrl: "https://api.remote-cloud.com"
+            addMasterProxyEnvVars: false
             credentialsId: "remote-cloud-token"
             podLabels:
             - key: "jenkins/RELEASE-NAME-jenkins-agent"

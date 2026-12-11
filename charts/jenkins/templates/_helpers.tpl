@@ -423,6 +423,7 @@ jenkins:
       serverCertificate: |-
         {{- . | trim | nindent 8 }}
       {{- end }}
+      addMasterProxyEnvVars: {{ .Values.agent.addMasterProxyEnvVars | default false }}
       credentialsId: "{{ .Values.credentialsId }}"
       {{- if .Values.agent.enabled }}
       podLabels:

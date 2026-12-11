@@ -12,6 +12,10 @@ Use the following links to reference issues, PRs, and commits prior to v2.6.0.
 The changelog until v1.5.7 was auto-generated based on git commits.
 Those entries include a reference to the git commit to be able to get more details.
 
+## 5.15.5
+
+Pass `agent.addMasterProxyEnvVars` on to the clouds in `additionalClouds`. Before, only the default cloud rendered it, so agents on additional clouds never got the controller proxy environment variables.
+
 ## 5.15.4
 
 Lowercase the `controller.JCasC.configScripts` key in the generated ConfigMap name. Before, a camelCase key such as `unclassifiedCasc` gave a ConfigMap name that Kubernetes rejects.
