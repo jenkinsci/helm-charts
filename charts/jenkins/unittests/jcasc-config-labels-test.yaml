@@ -1,0 +1,44 @@
+suite: JCasC ConfigMap labels
+release:
+  name: my-release
+templates:
+  - jcasc-config.yaml
+tests:
+  - it: adds extraLabels to the securityRealm and authorizationStrategy ConfigMaps
+    set:
+      extraLabels:
+        team: ci
+      controller:
+        JCasC:
+          defaultConfig: false
+    asserts:
+      - hasDocuments:
+          count: 2
+      - isSubset:
+          path: metadata.labels
+          content:
+            app.kubernetes.io/component: jenkins-controller
+            app.kubernetes.io/instance: my-release
+            app.kubernetes.io/managed-by: Helm
+            app.kubernetes.io/name: jenkins
+            my-release-jenkins-jenkins-config: "true"
+            team: ci
+  - it: adds extraLabels to every JCasC ConfigMap
+    set:
+      extraLabels:
+        team: ci
+      controller:
+        JCasC:
+          configScripts:
+            welcome-message: |
+              jenkins:
+                systemMessage: Welcome
+    asserts:
+      - hasDocuments:
+          count: 2
+      - equal:
+          path: metadata.labels.team
+          value: ci
+      - equal:
+          path: metadata.labels["my-release-jenkins-jenkins-config"]
+          value: "true"
