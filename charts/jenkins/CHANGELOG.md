@@ -12,6 +12,10 @@ Use the following links to reference issues, PRs, and commits prior to v2.6.0.
 The changelog until v1.5.7 was auto-generated based on git commits.
 Those entries include a reference to the git commit to be able to get more details.
 
+## 5.15.2
+
+Create the Google Managed Prometheus `PodMonitoring` in the Jenkins namespace. A `PodMonitoring` only selects pods in its own namespace, so when `controller.googlePodMonitor.serviceMonitorNamespace` pointed at another namespace, it found no Jenkins pods and nothing was scraped. That setting is no longer used.
+
 ## 5.15.1
 
 Use the first `controller.httpRoute.hostnames` entry that is not a wildcard for the Jenkins URL when the controller is reached only through an HTTPRoute. Before, without an Ingress host or an OpenShift Route, the URL in the JCasC location settings fell back to the internal service URL, such as `http://my-release-jenkins:8080`. The URL uses `http` unless `controller.jenkinsUrlProtocol` is set, as for an Ingress without TLS, so set it to `https` when the Gateway terminates TLS.

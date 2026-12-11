@@ -1,0 +1,41 @@
+suite: Controller Google Managed Prometheus PodMonitoring
+release:
+  name: my-release
+  namespace: my-namespace
+templates:
+  - jenkins-controller-podmonitor.yaml
+tests:
+  - it: is not rendered by default
+    asserts:
+      - hasDocuments:
+          count: 0
+  - it: is created in the release namespace
+    set:
+      controller.googlePodMonitor.enabled: true
+    asserts:
+      - isKind:
+          of: PodMonitoring
+      - equal:
+          path: metadata.namespace
+          value: my-namespace
+      - equal:
+          path: spec.selector.matchLabels
+          value:
+            app.kubernetes.io/instance: my-release
+            app.kubernetes.io/component: jenkins-controller
+  - it: is created in the namespace override next to the controller
+    set:
+      controller.googlePodMonitor.enabled: true
+      namespaceOverride: jenkins
+    asserts:
+      - equal:
+          path: metadata.namespace
+          value: jenkins
+  - it: stays next to the controller when serviceMonitorNamespace is set
+    set:
+      controller.googlePodMonitor.enabled: true
+      controller.googlePodMonitor.serviceMonitorNamespace: monitoring
+    asserts:
+      - equal:
+          path: metadata.namespace
+          value: my-namespace
