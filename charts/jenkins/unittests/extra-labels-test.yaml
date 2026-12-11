@@ -1,0 +1,36 @@
+suite: Extra labels
+release:
+  name: my-release
+templates:
+  - jenkins-controller-svc.yaml
+  - jenkins-controller-statefulset.yaml
+  - config.yaml
+  - config-init-scripts.yaml
+  - auto-reload-config.yaml
+tests:
+  - it: renders boolean and numeric extraLabels values as strings
+    template: jenkins-controller-svc.yaml
+    set:
+      extraLabels:
+        environment: true
+        tier: 2
+        team: ci
+    asserts:
+      - equal:
+          path: metadata.labels.environment
+          value: "true"
+      - equal:
+          path: metadata.labels.tier
+          value: "2"
+      - equal:
+          path: metadata.labels.team
+          value: ci
+  - it: renders boolean extraLabels values as strings on the controller pod
+    template: jenkins-controller-statefulset.yaml
+    set:
+      extraLabels:
+        environment: true
+    asserts:
+      - equal:
+          path: spec.template.metadata.labels.environment
+          value: "true"

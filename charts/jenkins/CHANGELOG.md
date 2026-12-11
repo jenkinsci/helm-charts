@@ -12,6 +12,10 @@ Use the following links to reference issues, PRs, and commits prior to v2.6.0.
 The changelog until v1.5.7 was auto-generated based on git commits.
 Those entries include a reference to the git commit to be able to get more details.
 
+## 5.15.3
+
+Render `extraLabels` values as strings. Before, a value such as `true` or `2` was written as a YAML boolean or number, and Kubernetes rejected every object that carries the common labels.
+
 ## 5.15.2
 
 Create the Google Managed Prometheus `PodMonitoring` in the Jenkins namespace. A `PodMonitoring` only selects pods in its own namespace, so when `controller.googlePodMonitor.serviceMonitorNamespace` pointed at another namespace, it found no Jenkins pods and nothing was scraped. That setting is no longer used.

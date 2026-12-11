@@ -24,8 +24,8 @@ Common labels for all Jenkins resources
 {{- if .Values.renderHelmLabels }}
 "helm.sh/chart": "{{ template "jenkins.label" .}}"
 {{- end }}
-{{- with .Values.extraLabels }}
-{{- toYaml . | nindent 0 }}
+{{- range $key, $value := .Values.extraLabels }}
+{{ $key | quote }}: {{ $value | toString | quote }}
 {{- end }}
 {{- end -}}
 
