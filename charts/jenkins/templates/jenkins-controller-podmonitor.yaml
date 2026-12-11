@@ -4,11 +4,8 @@ kind: PodMonitoring
 
 metadata:
   name: {{ template "jenkins.fullname" . }}
-{{- if .Values.controller.googlePodMonitor.serviceMonitorNamespace }}
-  namespace: {{ .Values.controller.googlePodMonitor.serviceMonitorNamespace }}
-{{- else }}
+  {{- /* a PodMonitoring only selects pods in its own namespace, so it must live next to the controller */}}
   namespace: {{ template "jenkins.namespace" . }}
-{{- end }}
   labels:
     {{ include "jenkins.labels" . | nindent 4 }}
 

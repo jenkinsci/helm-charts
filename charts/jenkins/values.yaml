@@ -909,9 +909,8 @@ controller:
 
   googlePodMonitor:
     # If enabled, It creates Google Managed Prometheus scraping config
+    # The PodMonitoring is created in the Jenkins namespace, because it only scrapes pods in its own namespace
     enabled: false
-    # Set a custom namespace where to deploy PodMonitoring resource
-    # serviceMonitorNamespace: ""
     scrapeInterval: 60s
     # This is the default endpoint used by the prometheus plugin
     scrapeEndpoint: /prometheus
