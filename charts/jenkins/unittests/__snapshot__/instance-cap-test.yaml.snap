@@ -30,6 +30,7 @@ default-cap:
             jenkinsTunnel: "my-release-jenkins-agent.my-namespace.svc.cluster.local:50000"
             skipTlsVerify: false
             usageRestricted: false
+            activeContainers: true
             maxRequestsPerHostStr: "32"
             retentionTimeout: "5"
             waitForPodSec: "600"
@@ -45,7 +46,7 @@ default-cap:
             templates:
               - name: "default"
                 namespace: "my-namespace"
-                id: dfa985ef6a8e1d8c77bef27970abfe0c9e0592edd5c7b9f71a1b55b627f240c7
+                id: c16d9f803e1f85445018492083dd6d8d885d30693dd3459a022c321ba621c752
                 containers:
                 - name: "jnlp"
                   alwaysPullImage: false
@@ -113,6 +114,7 @@ limited-cap:
             jenkinsTunnel: "my-release-jenkins-agent.my-namespace.svc.cluster.local:50000"
             skipTlsVerify: false
             usageRestricted: false
+            activeContainers: true
             maxRequestsPerHostStr: "32"
             retentionTimeout: "5"
             waitForPodSec: "600"
@@ -128,7 +130,7 @@ limited-cap:
             templates:
               - name: "default"
                 namespace: "my-namespace"
-                id: 4c5bc821375b2806f92e02caa927b35d4f582a8e61569a527cc7560e9095757e
+                id: 47c3b3bbde8e1b06f894ea17d6e36c8576c3bfe6fb2d330302a39bf084943ec9
                 containers:
                 - name: "jnlp"
                   alwaysPullImage: false
