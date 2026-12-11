@@ -1,0 +1,73 @@
+suite: Configuration as Code script ConfigMap names
+release:
+  name: my-release
+templates:
+  - jcasc-config.yaml
+tests:
+  - it: lowercases a camelCase configScripts key in the ConfigMap name
+    set:
+      controller:
+        JCasC:
+          configScripts:
+            unclassifiedCasc: |
+              unclassified: {}
+    documentSelector:
+      path: metadata.name
+      value: my-release-jenkins-jenkins-config-unclassifiedcasc
+    asserts:
+      - isKind:
+          of: ConfigMap
+      - exists:
+          path: data["unclassifiedCasc.yaml"]
+  - it: keeps a lowercase configScripts key unchanged
+    set:
+      controller:
+        JCasC:
+          configScripts:
+            welcome-message: |
+              jenkins:
+                systemMessage: Welcome
+    documentSelector:
+      path: metadata.name
+      value: my-release-jenkins-jenkins-config-welcome-message
+    asserts:
+      - exists:
+          path: data["welcome-message.yaml"]
+  - it: fails when two configScripts keys only differ in case
+    set:
+      controller:
+        JCasC:
+          configScripts:
+            foo: |
+              jenkins: {}
+            Foo: |
+              unclassified: {}
+    asserts:
+      - failedTemplate:
+          errorPattern: 'controller.JCasC.configScripts key "foo" renders the ConfigMap name config-foo, which key "Foo" already uses'
+  - it: fails when a configScripts key reuses the generated securityRealm ConfigMap name
+    set:
+      controller:
+        JCasC:
+          defaultConfig: false
+          configScripts:
+            SecurityRealm: |
+              unclassified: {}
+    asserts:
+      - failedTemplate:
+          errorPattern: 'controller.JCasC.configScripts key "SecurityRealm" renders the ConfigMap name config-securityrealm, which the securityRealm ConfigMap already uses'
+  - it: allows a SecurityRealm key that holds the securityRealm configuration
+    set:
+      controller:
+        JCasC:
+          defaultConfig: false
+          configScripts:
+            SecurityRealm: |
+              jenkins:
+                securityRealm: legacy
+    documentSelector:
+      path: metadata.name
+      value: my-release-jenkins-jenkins-config-securityrealm
+    asserts:
+      - exists:
+          path: data["SecurityRealm.yaml"]

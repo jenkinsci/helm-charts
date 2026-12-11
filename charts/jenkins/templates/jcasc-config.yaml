@@ -1,12 +1,26 @@
 {{- $root := . }}
 {{- if .Values.controller.sidecars.configAutoReload.enabled }}
+{{- /* ConfigMap names are lowercase, so reserve every name this template renders and reject keys that would reuse one */}}
+{{- $configNames := dict }}
+{{- $configScriptsYaml := toYaml .Values.controller.JCasC.configScripts }}
+{{- if and .Values.controller.JCasC.securityRealm (not (contains "securityRealm:" $configScriptsYaml)) (not .Values.controller.JCasC.defaultConfig) }}
+{{- $_ := set $configNames "securityrealm" "the securityRealm ConfigMap" }}
+{{- end }}
+{{- if and .Values.controller.JCasC.authorizationStrategy (not (contains "authorizationStrategy:" $configScriptsYaml)) (not .Values.controller.JCasC.defaultConfig) }}
+{{- $_ := set $configNames "authorizationstrategy" "the authorizationStrategy ConfigMap" }}
+{{- end }}
 {{- range $key, $val := .Values.controller.JCasC.configScripts }}
 {{- if $val }}
+{{- $configName := $key | lower }}
+{{- if hasKey $configNames $configName }}
+{{- fail (printf "controller.JCasC.configScripts key %q renders the ConfigMap name config-%s, which %s already uses" $key $configName (get $configNames $configName)) }}
+{{- end }}
+{{- $_ := set $configNames $configName (printf "key %q" $key) }}
 ---
 apiVersion: v1
 kind: ConfigMap
 metadata:
-  name: {{ template "jenkins.casc.configName" (list (printf "config-%s" $key) $ )}}
+  name: {{ template "jenkins.casc.configName" (list (printf "config-%s" $configName) $ )}}
   namespace: {{ template "jenkins.namespace" $root }}
   labels:
     {{- include "jenkins.labels" $root | nindent 4 }}
