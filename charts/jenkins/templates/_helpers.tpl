@@ -258,9 +258,7 @@ jenkins:
       {{- if .Values.agent.useJenkinsProxy }}
       useJenkinsProxy: true
       {{- end }}
-      {{- if .Values.agent.activeContainers }}
-      activeContainers: true
-      {{- end }}
+      activeContainers: {{ .Values.agent.activeContainers }}
       maxRequestsPerHostStr: {{ .Values.agent.maxRequestsPerHostStr | quote }}
       retentionTimeout: {{ .Values.agent.retentionTimeout | quote }}
       waitForPodSec: {{ .Values.agent.waitForPodSec | quote }}
@@ -386,9 +384,7 @@ jenkins:
       {{- if .Values.agent.useJenkinsProxy }}
       useJenkinsProxy: true
       {{- end }}
-      {{- if .Values.agent.activeContainers }}
-      activeContainers: true
-      {{- end }}
+      activeContainers: {{ .Values.agent.activeContainers }}
       maxRequestsPerHostStr: {{ .Values.agent.maxRequestsPerHostStr | quote }}
       retentionTimeout: {{ .Values.agent.retentionTimeout | quote }}
       waitForPodSec: {{ .Values.agent.waitForPodSec | quote }}

@@ -11,7 +11,7 @@ The following tables list the configurable parameters of the Jenkins chart and t
 | [additionalAgents](./values.yaml#L1287) | object | Configure additional | `{}` |
 | [additionalClouds](./values.yaml#L1314) | object |  | `{}` |
 | [agent.TTYEnabled](./values.yaml#L1192) | bool | Allocate pseudo tty to the side container | `false` |
-| [agent.activeContainers](./values.yaml#L1022) | bool | Switch `container` steps (on Linux nodes) to use an active listener over the Remoting channel instead of WebSocket exec via the Kubernetes API server. This flag corresponds to the "Use active containers" flag in kubernetes plugin UI | `false` |
+| [agent.activeContainers](./values.yaml#L1022) | bool | Switch `container` steps (on Linux nodes) to use an active listener over the Remoting channel instead of WebSocket exec via the Kubernetes API server. This flag corresponds to the "Use active containers" flag in kubernetes plugin UI | `true` |
 | [agent.addMasterProxyEnvVars](./values.yaml#L991) | bool | Add the environment proxy settings form jenkins controller to the agents. | `false` |
 | [agent.additionalContainers](./values.yaml#L1240) | list | Add additional containers to the agents | `[]` |
 | [agent.agentInjection](./values.yaml#L1018) | bool | Inject the agent into the pod at runtime instead of running a dedicated jnlp container. This flag corresponds to the "Inject Jenkins agent in agent container" flag of the pod template in kubernetes plugin UI | `false` |

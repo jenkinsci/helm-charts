@@ -30,6 +30,7 @@ additional clouds:
             jenkinsTunnel: "RELEASE-NAME-jenkins-agent.default.svc.cluster.local:50000"
             skipTlsVerify: false
             usageRestricted: false
+            activeContainers: true
             maxRequestsPerHostStr: "32"
             retentionTimeout: "5"
             waitForPodSec: "600"
@@ -45,7 +46,7 @@ additional clouds:
             templates:
               - name: "default"
                 namespace: "default"
-                id: d29b1fee1291029fd0e4bf4af74911d8049f1f0d9eea848a07be612bef2d6f58
+                id: c16d9f803e1f85445018492083dd6d8d885d30693dd3459a022c321ba621c752
                 containers:
                 - name: "jnlp"
                   alwaysPullImage: false
@@ -81,6 +82,7 @@ additional clouds:
             jenkinsTunnel: "RELEASE-NAME-jenkins-agent.default.svc.cluster.local:50000"
             skipTlsVerify: false
             usageRestricted: false
+            activeContainers: true
             maxRequestsPerHostStr: "32"
             retentionTimeout: "5"
             waitForPodSec: "600"
@@ -95,7 +97,7 @@ additional clouds:
             templates:
               - name: "default"
                 namespace: "default"
-                id: d29b1fee1291029fd0e4bf4af74911d8049f1f0d9eea848a07be612bef2d6f58
+                id: c16d9f803e1f85445018492083dd6d8d885d30693dd3459a022c321ba621c752
                 containers:
                 - name: "jnlp"
                   alwaysPullImage: false
@@ -163,6 +165,7 @@ additional clouds inheriting additional agents:
             jenkinsTunnel: "RELEASE-NAME-jenkins-agent.default.svc.cluster.local:50000"
             skipTlsVerify: false
             usageRestricted: false
+            activeContainers: true
             maxRequestsPerHostStr: "32"
             retentionTimeout: "5"
             waitForPodSec: "600"
@@ -178,7 +181,7 @@ additional clouds inheriting additional agents:
             templates:
               - name: "default"
                 namespace: "default"
-                id: d29b1fee1291029fd0e4bf4af74911d8049f1f0d9eea848a07be612bef2d6f58
+                id: c16d9f803e1f85445018492083dd6d8d885d30693dd3459a022c321ba621c752
                 containers:
                 - name: "jnlp"
                   alwaysPullImage: false
@@ -207,7 +210,7 @@ additional clouds inheriting additional agents:
                 inheritYamlMergeStrategy: false
               - name: "maven"
                 namespace: "maven"
-                id: f85d3b808ac3e65a7276d98f501b07bab8f702f8ef4d08ad4ca0722fd247fdb2
+                id: 763259a1c73e5d620395cf48a21e19da8a63356a1ce1d308c87a917b8ce20d15
                 containers:
                 - name: "jnlp"
                   alwaysPullImage: false
@@ -243,6 +246,7 @@ additional clouds inheriting additional agents:
             jenkinsTunnel: "RELEASE-NAME-jenkins-agent.default.svc.cluster.local:50000"
             skipTlsVerify: false
             usageRestricted: false
+            activeContainers: true
             maxRequestsPerHostStr: "32"
             retentionTimeout: "5"
             waitForPodSec: "600"
@@ -257,7 +261,7 @@ additional clouds inheriting additional agents:
             templates:
               - name: "default"
                 namespace: "default"
-                id: d29b1fee1291029fd0e4bf4af74911d8049f1f0d9eea848a07be612bef2d6f58
+                id: c16d9f803e1f85445018492083dd6d8d885d30693dd3459a022c321ba621c752
                 containers:
                 - name: "jnlp"
                   alwaysPullImage: false
@@ -286,7 +290,7 @@ additional clouds inheriting additional agents:
                 inheritYamlMergeStrategy: false
               - name: "maven"
                 namespace: "maven"
-                id: f85d3b808ac3e65a7276d98f501b07bab8f702f8ef4d08ad4ca0722fd247fdb2
+                id: 763259a1c73e5d620395cf48a21e19da8a63356a1ce1d308c87a917b8ce20d15
                 containers:
                 - name: "jnlp"
                   alwaysPullImage: false
@@ -354,6 +358,7 @@ additional clouds overriding additional agents:
             jenkinsTunnel: "RELEASE-NAME-jenkins-agent.default.svc.cluster.local:50000"
             skipTlsVerify: false
             usageRestricted: false
+            activeContainers: true
             maxRequestsPerHostStr: "32"
             retentionTimeout: "5"
             waitForPodSec: "600"
@@ -369,7 +374,7 @@ additional clouds overriding additional agents:
             templates:
               - name: "default"
                 namespace: "default"
-                id: d29b1fee1291029fd0e4bf4af74911d8049f1f0d9eea848a07be612bef2d6f58
+                id: c16d9f803e1f85445018492083dd6d8d885d30693dd3459a022c321ba621c752
                 containers:
                 - name: "jnlp"
                   alwaysPullImage: false
@@ -398,7 +403,7 @@ additional clouds overriding additional agents:
                 inheritYamlMergeStrategy: false
               - name: "maven"
                 namespace: "maven"
-                id: f85d3b808ac3e65a7276d98f501b07bab8f702f8ef4d08ad4ca0722fd247fdb2
+                id: 763259a1c73e5d620395cf48a21e19da8a63356a1ce1d308c87a917b8ce20d15
                 containers:
                 - name: "jnlp"
                   alwaysPullImage: false
@@ -434,6 +439,7 @@ additional clouds overriding additional agents:
             jenkinsTunnel: "RELEASE-NAME-jenkins-agent.default.svc.cluster.local:50000"
             skipTlsVerify: false
             usageRestricted: false
+            activeContainers: true
             maxRequestsPerHostStr: "32"
             retentionTimeout: "5"
             waitForPodSec: "600"
@@ -448,7 +454,7 @@ additional clouds overriding additional agents:
             templates:
               - name: "default"
                 namespace: "default"
-                id: d29b1fee1291029fd0e4bf4af74911d8049f1f0d9eea848a07be612bef2d6f58
+                id: c16d9f803e1f85445018492083dd6d8d885d30693dd3459a022c321ba621c752
                 containers:
                 - name: "jnlp"
                   alwaysPullImage: false
@@ -516,6 +522,7 @@ additional clouds set skipTlsVerify:
             jenkinsTunnel: "RELEASE-NAME-jenkins-agent.default.svc.cluster.local:50000"
             skipTlsVerify: false
             usageRestricted: false
+            activeContainers: true
             maxRequestsPerHostStr: "32"
             retentionTimeout: "5"
             waitForPodSec: "600"
@@ -531,7 +538,7 @@ additional clouds set skipTlsVerify:
             templates:
               - name: "default"
                 namespace: "default"
-                id: d29b1fee1291029fd0e4bf4af74911d8049f1f0d9eea848a07be612bef2d6f58
+                id: c16d9f803e1f85445018492083dd6d8d885d30693dd3459a022c321ba621c752
                 containers:
                 - name: "jnlp"
                   alwaysPullImage: false
@@ -567,6 +574,7 @@ additional clouds set skipTlsVerify:
             jenkinsTunnel: "RELEASE-NAME-jenkins-agent.default.svc.cluster.local:50000"
             skipTlsVerify: true
             usageRestricted: false
+            activeContainers: true
             maxRequestsPerHostStr: "32"
             retentionTimeout: "5"
             waitForPodSec: "600"
@@ -581,7 +589,7 @@ additional clouds set skipTlsVerify:
             templates:
               - name: "default"
                 namespace: "default"
-                id: d75a7c8ac581d5d4f5dc4084ac5fc438d325c1cb9cbd9bc0144cd84de45fdb9d
+                id: 67c692892c7aba875ba25d866ca5e9f476b455314ade25284f5c72d7e59460e0
                 containers:
                 - name: "jnlp"
                   alwaysPullImage: false
@@ -649,6 +657,7 @@ additional clouds set usageRestricted:
             jenkinsTunnel: "RELEASE-NAME-jenkins-agent.default.svc.cluster.local:50000"
             skipTlsVerify: false
             usageRestricted: false
+            activeContainers: true
             maxRequestsPerHostStr: "32"
             retentionTimeout: "5"
             waitForPodSec: "600"
@@ -664,7 +673,7 @@ additional clouds set usageRestricted:
             templates:
               - name: "default"
                 namespace: "default"
-                id: d29b1fee1291029fd0e4bf4af74911d8049f1f0d9eea848a07be612bef2d6f58
+                id: c16d9f803e1f85445018492083dd6d8d885d30693dd3459a022c321ba621c752
                 containers:
                 - name: "jnlp"
                   alwaysPullImage: false
@@ -700,6 +709,7 @@ additional clouds set usageRestricted:
             jenkinsTunnel: "RELEASE-NAME-jenkins-agent.default.svc.cluster.local:50000"
             skipTlsVerify: false
             usageRestricted: true
+            activeContainers: true
             maxRequestsPerHostStr: "32"
             retentionTimeout: "5"
             waitForPodSec: "600"
@@ -714,7 +724,7 @@ additional clouds set usageRestricted:
             templates:
               - name: "default"
                 namespace: "default"
-                id: 58ea87f67b84252711c4eab94114dfa2abaef60718770e5de25351fedde9ffd6
+                id: 9e55eae59963a64ae3a7b12c47e20b14bc984c981e3dd7bbc48e844da2e459f2
                 containers:
                 - name: "jnlp"
                   alwaysPullImage: false
@@ -782,6 +792,7 @@ adds custom labels on agent pods:
             jenkinsTunnel: "RELEASE-NAME-jenkins-agent.NAMESPACE.svc.cluster.local:50000"
             skipTlsVerify: false
             usageRestricted: false
+            activeContainers: true
             maxRequestsPerHostStr: "32"
             retentionTimeout: "5"
             waitForPodSec: "600"
@@ -801,7 +812,7 @@ adds custom labels on agent pods:
             templates:
               - name: "default"
                 namespace: "NAMESPACE"
-                id: b25468444764357fcf7de1b0667370960a660b935963c4896f5cb0dcf60b8405
+                id: e1c089623eb2a2ba986223cb963e9d93e3338ba9006f931a9d2ac6c99f8fe4fd
                 containers:
                 - name: "jnlp"
                   alwaysPullImage: false
@@ -869,6 +880,7 @@ agent namespace and templates:
             jenkinsTunnel: "RELEASE-NAME-jenkins-agent.controller-namespace.svc.cluster.local:50000"
             skipTlsVerify: false
             usageRestricted: false
+            activeContainers: true
             maxRequestsPerHostStr: "32"
             retentionTimeout: "5"
             waitForPodSec: "600"
@@ -884,7 +896,7 @@ agent namespace and templates:
             templates:
               - name: "default"
                 namespace: "jenkins-agents"
-                id: b54cc2362e54744d6393d608b5e398b093b35063f2096dcf6ee18fa88c6d74ee
+                id: 44f38d71ee937e33af6628c35500487ea3d5573bcc72e73a292b8fc97b2ae2ed
                 containers:
                 - name: "jnlp"
                   alwaysPullImage: false
@@ -913,7 +925,7 @@ agent namespace and templates:
                 inheritYamlMergeStrategy: false
               - name: "maven"
                 namespace: "maven"
-                id: 857726bf1b0d8df0b2ba83d511fc506ba46e88ed39470d08b3f8b3f9ad56b080
+                id: 55609cc8cece0ff5a40ddfa417a6c516121043d2182e01375b041f6ffe492dc8
                 containers:
                 - name: "jnlp"
                   alwaysPullImage: false
@@ -942,7 +954,7 @@ agent namespace and templates:
                 inheritYamlMergeStrategy: false
               - name: "python"
                 namespace: "jenkins-agents"
-                id: 2e0c85ddb5f1b82e733d322aa123bd2bda1401feea55579b2eaab64eb2c1fb65
+                id: 1a4462a3c136c4fd270566e1f0fdfc0dd2cce318c8efa39c713dce0aa71b6627
                 containers:
                 - name: "python"
                   alwaysPullImage: false
@@ -1027,6 +1039,7 @@ agent with liveness probe:
             jenkinsTunnel: "RELEASE-NAME-jenkins-agent.default.svc.cluster.local:50000"
             skipTlsVerify: false
             usageRestricted: false
+            activeContainers: true
             maxRequestsPerHostStr: "32"
             retentionTimeout: "5"
             waitForPodSec: "600"
@@ -1042,7 +1055,7 @@ agent with liveness probe:
             templates:
               - name: "default"
                 namespace: "default"
-                id: 14c99754e8679f157329d8f1894438270add8033690cb80868afadc419d082ca
+                id: 0c8a61e4ef6702d2f28c0f797f396742b6aa19057abeb9bfe5b2de7bc5ea564b
                 containers:
                 - name: "jnlp"
                   alwaysPullImage: false
@@ -1117,6 +1130,7 @@ agents with liveness probe:
             jenkinsTunnel: "RELEASE-NAME-jenkins-agent.default.svc.cluster.local:50000"
             skipTlsVerify: false
             usageRestricted: false
+            activeContainers: true
             maxRequestsPerHostStr: "32"
             retentionTimeout: "5"
             waitForPodSec: "600"
@@ -1132,7 +1146,7 @@ agents with liveness probe:
             templates:
               - name: "default"
                 namespace: "default"
-                id: 709c2c9330b85c0beaba1895f1fb07fdddea07e2c17613132eab786a60b855aa
+                id: a2412e231a6e8fb4e8eafd90329faf5c1ee876adc6d86bda272e66f5ea404f96
                 containers:
                 - name: "jnlp"
                   alwaysPullImage: false
@@ -1222,6 +1236,7 @@ configure hostnetworking to agent:
             jenkinsTunnel: "RELEASE-NAME-jenkins-agent.default.svc.cluster.local:50000"
             skipTlsVerify: false
             usageRestricted: false
+            activeContainers: true
             maxRequestsPerHostStr: "32"
             retentionTimeout: "5"
             waitForPodSec: "600"
@@ -1237,7 +1252,7 @@ configure hostnetworking to agent:
             templates:
               - name: "default"
                 namespace: "default"
-                id: 6e308a30e42e1a973f3ae19112d61fc7525c4982addbc4c00b99b73e0c71e17e
+                id: 17bb3830a7d47e4963bb283becd035a7a5c0c9cc3eeed99dd9e6be8cf961027f
                 containers:
                 - name: "jnlp"
                   alwaysPullImage: false
@@ -1306,6 +1321,7 @@ custom dynamic pvc workspace volume:
             jenkinsTunnel: "RELEASE-NAME-jenkins-agent.default.svc.cluster.local:50000"
             skipTlsVerify: false
             usageRestricted: false
+            activeContainers: true
             maxRequestsPerHostStr: "32"
             retentionTimeout: "5"
             waitForPodSec: "600"
@@ -1321,7 +1337,7 @@ custom dynamic pvc workspace volume:
             templates:
               - name: "default"
                 namespace: "default"
-                id: 5a59060c6ccd5f22b822b6c4f48007013156d75cea46a255d23bf0029ea3b3c4
+                id: cb34374111ff9888458d9a406684f85060dc5b674484265c3f45e8d436996d56
                 containers:
                 - name: "jnlp"
                   alwaysPullImage: false
@@ -1394,6 +1410,7 @@ custom emptyDir workspace volume:
             jenkinsTunnel: "RELEASE-NAME-jenkins-agent.default.svc.cluster.local:50000"
             skipTlsVerify: false
             usageRestricted: false
+            activeContainers: true
             maxRequestsPerHostStr: "32"
             retentionTimeout: "5"
             waitForPodSec: "600"
@@ -1409,7 +1426,7 @@ custom emptyDir workspace volume:
             templates:
               - name: "default"
                 namespace: "default"
-                id: 4aa40b22e68432a0003c5cf88cd5bd31a8a18d054cb02a57a8b975a2f1af2dd5
+                id: abffcdb7e1f10d09697778c597bd1a9680cb277510f8eb6fb1047164c089cdc5
                 containers:
                 - name: "jnlp"
                   alwaysPullImage: false
@@ -1480,6 +1497,7 @@ custom hostPath workspace volume:
             jenkinsTunnel: "RELEASE-NAME-jenkins-agent.default.svc.cluster.local:50000"
             skipTlsVerify: false
             usageRestricted: false
+            activeContainers: true
             maxRequestsPerHostStr: "32"
             retentionTimeout: "5"
             waitForPodSec: "600"
@@ -1495,7 +1513,7 @@ custom hostPath workspace volume:
             templates:
               - name: "default"
                 namespace: "default"
-                id: b34d9dc1e15ee6f46d4e39ee1844cfa924472cb6d51e6df6f2657e692602fd46
+                id: 2aa8797cf6522a6540f0d3a2ecaef4c926b60289baf0e763bb7a4a6c9e94b374
                 containers:
                 - name: "jnlp"
                   alwaysPullImage: false
@@ -1566,6 +1584,7 @@ custom jenkins label:
             jenkinsTunnel: "RELEASE-NAME-jenkins-agent.default.svc.cluster.local:50000"
             skipTlsVerify: false
             usageRestricted: false
+            activeContainers: true
             maxRequestsPerHostStr: "32"
             retentionTimeout: "5"
             waitForPodSec: "600"
@@ -1581,7 +1600,7 @@ custom jenkins label:
             templates:
               - name: "default"
                 namespace: "default"
-                id: d29b1fee1291029fd0e4bf4af74911d8049f1f0d9eea848a07be612bef2d6f58
+                id: c16d9f803e1f85445018492083dd6d8d885d30693dd3459a022c321ba621c752
                 containers:
                 - name: "jnlp"
                   alwaysPullImage: false
@@ -1649,6 +1668,7 @@ custom nfs workspace volume:
             jenkinsTunnel: "RELEASE-NAME-jenkins-agent.default.svc.cluster.local:50000"
             skipTlsVerify: false
             usageRestricted: false
+            activeContainers: true
             maxRequestsPerHostStr: "32"
             retentionTimeout: "5"
             waitForPodSec: "600"
@@ -1664,7 +1684,7 @@ custom nfs workspace volume:
             templates:
               - name: "default"
                 namespace: "default"
-                id: 7f2e320f7be4093a940ca6ca9563af48ce5efea847ffa2e65f183fa19cc9fcef
+                id: 2b49918befca56cdb5eda95a14311fe11b6a8b6a985194dc0cd09c08e3da1369
                 containers:
                 - name: "jnlp"
                   alwaysPullImage: false
@@ -1737,6 +1757,7 @@ custom other workspace volume:
             jenkinsTunnel: "RELEASE-NAME-jenkins-agent.default.svc.cluster.local:50000"
             skipTlsVerify: false
             usageRestricted: false
+            activeContainers: true
             maxRequestsPerHostStr: "32"
             retentionTimeout: "5"
             waitForPodSec: "600"
@@ -1752,7 +1773,7 @@ custom other workspace volume:
             templates:
               - name: "default"
                 namespace: "default"
-                id: 6d7e7296b1c209969e82968780ccd92b2b160b0b7836fc1e6c83dd83e20a7cf7
+                id: 02114547c43f3c2709545c82cba73f4c93f39c479711d6e7e126fd0ccdd59972
                 containers:
                 - name: "jnlp"
                   alwaysPullImage: false
@@ -1824,6 +1845,7 @@ custom pvc workspace volume:
             jenkinsTunnel: "RELEASE-NAME-jenkins-agent.default.svc.cluster.local:50000"
             skipTlsVerify: false
             usageRestricted: false
+            activeContainers: true
             maxRequestsPerHostStr: "32"
             retentionTimeout: "5"
             waitForPodSec: "600"
@@ -1839,7 +1861,7 @@ custom pvc workspace volume:
             templates:
               - name: "default"
                 namespace: "default"
-                id: 3ecca1a91fc8fcc2a3f440a68b37505d8bc2142e61fdb098faaa85ade18fb569
+                id: 19948068d8cf18e5ec7bfad2258905284b2db04fce1c8b3fd617ff728ae8209f
                 containers:
                 - name: "jnlp"
                   alwaysPullImage: false
@@ -1908,6 +1930,7 @@ customized config:
             jenkinsTunnel: "my-release-jenkins-agent.other.svc.cluster.local:50000"
             skipTlsVerify: false
             usageRestricted: false
+            activeContainers: true
             maxRequestsPerHostStr: "32"
             retentionTimeout: "5"
             waitForPodSec: "600"
@@ -1926,7 +1949,7 @@ customized config:
                 annotations:
                 - key: ci.jenkins-agent/test
                   value: "custom"
-                id: c5e5bda95784897c2bc33247c121c8251986a59d1c6bfb8bd80bb4d5a02e9ecb
+                id: d2d038bb52a5dd063a9220331b950e6037953cf31e210ec6b31329f2f7db7f7f
                 containers:
                 - name: "sideContainer"
                   alwaysPullImage: true
@@ -2043,6 +2066,7 @@ default config:
             jenkinsTunnel: "RELEASE-NAME-jenkins-agent.default.svc.cluster.local:50000"
             skipTlsVerify: false
             usageRestricted: false
+            activeContainers: true
             maxRequestsPerHostStr: "32"
             retentionTimeout: "5"
             waitForPodSec: "600"
@@ -2058,7 +2082,7 @@ default config:
             templates:
               - name: "default"
                 namespace: "default"
-                id: d29b1fee1291029fd0e4bf4af74911d8049f1f0d9eea848a07be612bef2d6f58
+                id: c16d9f803e1f85445018492083dd6d8d885d30693dd3459a022c321ba621c752
                 containers:
                 - name: "jnlp"
                   alwaysPullImage: false
@@ -2126,6 +2150,7 @@ disable agents:
             jenkinsTunnel: "RELEASE-NAME-jenkins-agent.controller-namespace.svc.cluster.local:50000"
             skipTlsVerify: false
             usageRestricted: false
+            activeContainers: true
             maxRequestsPerHostStr: "32"
             retentionTimeout: "5"
             waitForPodSec: "600"
@@ -2176,6 +2201,7 @@ disable useDefaultServiceAccount:
             jenkinsTunnel: "RELEASE-NAME-jenkins-agent.NAMESPACE.svc.cluster.local:50000"
             skipTlsVerify: false
             usageRestricted: false
+            activeContainers: true
             maxRequestsPerHostStr: "32"
             retentionTimeout: "5"
             waitForPodSec: "600"
@@ -2191,7 +2217,7 @@ disable useDefaultServiceAccount:
             templates:
               - name: "default"
                 namespace: "NAMESPACE"
-                id: 494e6ecb000d4aa34eb897392e19cefd879bc579a0589d512a2dcd667e4130b7
+                id: 685c8e01ac02aef4093ca37ec4dda88013b4402e8ffd0773053fc66e889e85cd
                 containers:
                 - name: "jnlp"
                   alwaysPullImage: false
@@ -2257,6 +2283,7 @@ empty projectNamingStrategy:
             jenkinsTunnel: "RELEASE-NAME-jenkins-agent.default.svc.cluster.local:50000"
             skipTlsVerify: false
             usageRestricted: false
+            activeContainers: true
             maxRequestsPerHostStr: "32"
             retentionTimeout: "5"
             waitForPodSec: "600"
@@ -2272,7 +2299,7 @@ empty projectNamingStrategy:
             templates:
               - name: "default"
                 namespace: "default"
-                id: d29b1fee1291029fd0e4bf4af74911d8049f1f0d9eea848a07be612bef2d6f58
+                id: c16d9f803e1f85445018492083dd6d8d885d30693dd3459a022c321ba621c752
                 containers:
                 - name: "jnlp"
                   alwaysPullImage: false
@@ -2340,6 +2367,7 @@ legacyRemotingSecurityEnabled = false:
             jenkinsTunnel: "RELEASE-NAME-jenkins-agent.default.svc.cluster.local:50000"
             skipTlsVerify: false
             usageRestricted: false
+            activeContainers: true
             maxRequestsPerHostStr: "32"
             retentionTimeout: "5"
             waitForPodSec: "600"
@@ -2355,7 +2383,7 @@ legacyRemotingSecurityEnabled = false:
             templates:
               - name: "default"
                 namespace: "default"
-                id: d29b1fee1291029fd0e4bf4af74911d8049f1f0d9eea848a07be612bef2d6f58
+                id: c16d9f803e1f85445018492083dd6d8d885d30693dd3459a022c321ba621c752
                 containers:
                 - name: "jnlp"
                   alwaysPullImage: false
@@ -2425,6 +2453,7 @@ legacyRemotingSecurityEnabled = true:
             jenkinsTunnel: "RELEASE-NAME-jenkins-agent.default.svc.cluster.local:50000"
             skipTlsVerify: false
             usageRestricted: false
+            activeContainers: true
             maxRequestsPerHostStr: "32"
             retentionTimeout: "5"
             waitForPodSec: "600"
@@ -2440,7 +2469,7 @@ legacyRemotingSecurityEnabled = true:
             templates:
               - name: "default"
                 namespace: "default"
-                id: d29b1fee1291029fd0e4bf4af74911d8049f1f0d9eea848a07be612bef2d6f58
+                id: c16d9f803e1f85445018492083dd6d8d885d30693dd3459a022c321ba621c752
                 containers:
                 - name: "jnlp"
                   alwaysPullImage: false
@@ -2511,6 +2540,7 @@ non-string projectNamingStrategy:
             jenkinsTunnel: "RELEASE-NAME-jenkins-agent.default.svc.cluster.local:50000"
             skipTlsVerify: false
             usageRestricted: false
+            activeContainers: true
             maxRequestsPerHostStr: "32"
             retentionTimeout: "5"
             waitForPodSec: "600"
@@ -2526,7 +2556,7 @@ non-string projectNamingStrategy:
             templates:
               - name: "default"
                 namespace: "default"
-                id: d29b1fee1291029fd0e4bf4af74911d8049f1f0d9eea848a07be612bef2d6f58
+                id: c16d9f803e1f85445018492083dd6d8d885d30693dd3459a022c321ba621c752
                 containers:
                 - name: "jnlp"
                   alwaysPullImage: false
@@ -2594,6 +2624,7 @@ none lts version:
             jenkinsTunnel: "RELEASE-NAME-jenkins-agent.default.svc.cluster.local:50000"
             skipTlsVerify: false
             usageRestricted: false
+            activeContainers: true
             maxRequestsPerHostStr: "32"
             retentionTimeout: "5"
             waitForPodSec: "600"
@@ -2609,7 +2640,7 @@ none lts version:
             templates:
               - name: "default"
                 namespace: "default"
-                id: d29b1fee1291029fd0e4bf4af74911d8049f1f0d9eea848a07be612bef2d6f58
+                id: c16d9f803e1f85445018492083dd6d8d885d30693dd3459a022c321ba621c752
                 containers:
                 - name: "jnlp"
                   alwaysPullImage: false
@@ -2677,6 +2708,7 @@ set agent.serviceAccount:
             jenkinsTunnel: "RELEASE-NAME-jenkins-agent.NAMESPACE.svc.cluster.local:50000"
             skipTlsVerify: false
             usageRestricted: false
+            activeContainers: true
             maxRequestsPerHostStr: "32"
             retentionTimeout: "5"
             waitForPodSec: "600"
@@ -2692,7 +2724,7 @@ set agent.serviceAccount:
             templates:
               - name: "default"
                 namespace: "NAMESPACE"
-                id: df251cce11154c9a08691d7b53ef76044924184c01562ed64ce0021bd81e32df
+                id: 99d83514033d54fc7c60648ce5cc9a9af945e4ce964734e8055f76619f057e4f
                 containers:
                 - name: "jnlp"
                   alwaysPullImage: false
@@ -2759,6 +2791,7 @@ set directConnection:
             directConnection: true
             skipTlsVerify: false
             usageRestricted: false
+            activeContainers: true
             maxRequestsPerHostStr: "32"
             retentionTimeout: "5"
             waitForPodSec: "600"
@@ -2774,7 +2807,7 @@ set directConnection:
             templates:
               - name: "default"
                 namespace: "default"
-                id: 9c2ffd253a665dcec7a65e0d87ef4b84aaddc7f1ad07906ceab7672989b472f2
+                id: f3de6a4950360cd1cfd5354b555ede2414aec515d9d130fc977f7e86f5188888
                 containers:
                 - name: "jnlp"
                   alwaysPullImage: false
@@ -2842,6 +2875,7 @@ set restrictedPssSecurityContext:
             jenkinsTunnel: "RELEASE-NAME-jenkins-agent.default.svc.cluster.local:50000"
             skipTlsVerify: false
             usageRestricted: false
+            activeContainers: true
             maxRequestsPerHostStr: "32"
             retentionTimeout: "5"
             waitForPodSec: "600"
@@ -2857,7 +2891,7 @@ set restrictedPssSecurityContext:
             templates:
               - name: "default"
                 namespace: "default"
-                id: cc2b4228476ed267fb347f082d8a3b84911c8926ee66f201500ab014d76b6820
+                id: 65f5b491edcf5fad82c95eed9e615264fcdaddec9527cdeb99aeedbf5431d001
                 containers:
                 - name: "jnlp"
                   alwaysPullImage: false
@@ -2925,6 +2959,7 @@ set secretEnvVars:
             jenkinsTunnel: "RELEASE-NAME-jenkins-agent.default.svc.cluster.local:50000"
             skipTlsVerify: false
             usageRestricted: false
+            activeContainers: true
             maxRequestsPerHostStr: "32"
             retentionTimeout: "5"
             waitForPodSec: "600"
@@ -2940,7 +2975,7 @@ set secretEnvVars:
             templates:
               - name: "default"
                 namespace: "default"
-                id: 1ccbd68c46a7042f7f824d0765240afed71501af0aacdad12ed87a78918320cf
+                id: 1148db2741a0fbde12e896bc52693c6e6cb33672f7e158000c933aae2b8e421d
                 containers:
                 - name: "jnlp"
                   alwaysPullImage: false
@@ -3017,6 +3052,7 @@ specify additional container:
             jenkinsTunnel: "RELEASE-NAME-jenkins-agent.default.svc.cluster.local:50000"
             skipTlsVerify: false
             usageRestricted: false
+            activeContainers: true
             maxRequestsPerHostStr: "32"
             retentionTimeout: "5"
             waitForPodSec: "600"
@@ -3032,7 +3068,7 @@ specify additional container:
             templates:
               - name: "default"
                 namespace: "default"
-                id: cdd6b2ac8d7ae30d343cacc0bf75f52983f55b304c83bc6e0fa35337ab2bd793
+                id: 658d28abfddfeef1c537b3ee71c380f43c432695fede371b69c6df79609a09ad
                 containers:
                 - name: "jnlp"
                   alwaysPullImage: false
@@ -3116,6 +3152,7 @@ specify additional container and clear in additional agent:
             jenkinsTunnel: "RELEASE-NAME-jenkins-agent.default.svc.cluster.local:50000"
             skipTlsVerify: false
             usageRestricted: false
+            activeContainers: true
             maxRequestsPerHostStr: "32"
             retentionTimeout: "5"
             waitForPodSec: "600"
@@ -3131,7 +3168,7 @@ specify additional container and clear in additional agent:
             templates:
               - name: "default"
                 namespace: "default"
-                id: cdd6b2ac8d7ae30d343cacc0bf75f52983f55b304c83bc6e0fa35337ab2bd793
+                id: 658d28abfddfeef1c537b3ee71c380f43c432695fede371b69c6df79609a09ad
                 containers:
                 - name: "jnlp"
                   alwaysPullImage: false
@@ -3176,7 +3213,7 @@ specify additional container and clear in additional agent:
                 inheritYamlMergeStrategy: false
               - name: "additional-agent"
                 namespace: "default"
-                id: 9e6b12dbf2a997eb9daf468faad978a34b0b0718ffdef6567cc1d04b8d73af0b
+                id: 48d328f71d82495ea83a8f68be145d7986796e2453c24a525bd1171fab33736c
                 containers:
                 - name: "jnlp"
                   alwaysPullImage: false
@@ -3244,6 +3281,7 @@ specify additional container and overwrite in additional agent:
             jenkinsTunnel: "RELEASE-NAME-jenkins-agent.default.svc.cluster.local:50000"
             skipTlsVerify: false
             usageRestricted: false
+            activeContainers: true
             maxRequestsPerHostStr: "32"
             retentionTimeout: "5"
             waitForPodSec: "600"
@@ -3259,7 +3297,7 @@ specify additional container and overwrite in additional agent:
             templates:
               - name: "default"
                 namespace: "default"
-                id: cdd6b2ac8d7ae30d343cacc0bf75f52983f55b304c83bc6e0fa35337ab2bd793
+                id: 658d28abfddfeef1c537b3ee71c380f43c432695fede371b69c6df79609a09ad
                 containers:
                 - name: "jnlp"
                   alwaysPullImage: false
@@ -3304,7 +3342,7 @@ specify additional container and overwrite in additional agent:
                 inheritYamlMergeStrategy: false
               - name: "additional-agent"
                 namespace: "default"
-                id: 5047bdd497c3e8cd7ecbeb6202ce54144be8675e371a0e8b5e5aec3c063d6118
+                id: bb167083fc9e522df20fca605845f1f2a16abc40fb349dc4ce29afbf41ff4ed3
                 containers:
                 - name: "jnlp"
                   alwaysPullImage: false
@@ -3388,6 +3426,7 @@ specify security settings with apiToken override:
             jenkinsTunnel: "RELEASE-NAME-jenkins-agent.default.svc.cluster.local:50000"
             skipTlsVerify: false
             usageRestricted: false
+            activeContainers: true
             maxRequestsPerHostStr: "32"
             retentionTimeout: "5"
             waitForPodSec: "600"
@@ -3403,7 +3442,7 @@ specify security settings with apiToken override:
             templates:
               - name: "default"
                 namespace: "default"
-                id: d29b1fee1291029fd0e4bf4af74911d8049f1f0d9eea848a07be612bef2d6f58
+                id: c16d9f803e1f85445018492083dd6d8d885d30693dd3459a022c321ba621c752
                 containers:
                 - name: "jnlp"
                   alwaysPullImage: false
@@ -3468,6 +3507,7 @@ specify security settings without apiToken override:
             jenkinsTunnel: "RELEASE-NAME-jenkins-agent.default.svc.cluster.local:50000"
             skipTlsVerify: false
             usageRestricted: false
+            activeContainers: true
             maxRequestsPerHostStr: "32"
             retentionTimeout: "5"
             waitForPodSec: "600"
@@ -3483,7 +3523,7 @@ specify security settings without apiToken override:
             templates:
               - name: "default"
                 namespace: "default"
-                id: d29b1fee1291029fd0e4bf4af74911d8049f1f0d9eea848a07be612bef2d6f58
+                id: c16d9f803e1f85445018492083dd6d8d885d30693dd3459a022c321ba621c752
                 containers:
                 - name: "jnlp"
                   alwaysPullImage: false

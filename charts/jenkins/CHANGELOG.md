@@ -14,7 +14,7 @@ Those entries include a reference to the git commit to be able to get more detai
 
 ## 5.15.0
 
-Add `agent.activeContainers` to enable active container mode (`activeContainers`) on the Kubernetes cloud so `container` steps on Linux nodes run via the Remoting channel instead of WebSocket exec through the Kubernetes API server.
+Enable active container mode (`activeContainers`) by default on the Kubernetes cloud so `container` steps on Linux nodes run via the Remoting channel instead of WebSocket exec through the Kubernetes API server. Set `agent.activeContainers` to `false` to disable it.
 
 ## 5.14.29
 
