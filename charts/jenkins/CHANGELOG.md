@@ -12,6 +12,10 @@ Use the following links to reference issues, PRs, and commits prior to v2.6.0.
 The changelog until v1.5.7 was auto-generated based on git commits.
 Those entries include a reference to the git commit to be able to get more details.
 
+## 5.15.1
+
+Use the first `controller.httpRoute.hostnames` entry that is not a wildcard for the Jenkins URL when the controller is reached only through an HTTPRoute. Before, without an Ingress host or an OpenShift Route, the URL in the JCasC location settings fell back to the internal service URL, such as `http://my-release-jenkins:8080`. The URL uses `http` unless `controller.jenkinsUrlProtocol` is set, as for an Ingress without TLS, so set it to `https` when the Gateway terminates TLS.
+
 ## 5.15.0
 
 Enable active container mode (`activeContainers`) by default on the Kubernetes cloud so `container` steps on Linux nodes run via the Remoting channel instead of WebSocket exec through the Kubernetes API server. Set `agent.activeContainers` to `false` to disable it.

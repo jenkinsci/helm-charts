@@ -58,3 +58,87 @@ tests:
       - matchRegex:
           path: data["jcasc-default-config.yaml"]
           pattern: "(?m)^    url: https://ci.example.com$"
+
+  - it: uses the first HTTPRoute hostname when only an HTTPRoute is used
+    set:
+      controller.httpRoute.enabled: true
+      controller.httpRoute.hostnames:
+        - ci.example.com
+        - ci-alias.example.com
+    asserts:
+      - matchRegex:
+          path: data["jcasc-default-config.yaml"]
+          pattern: "(?m)^    url: http://ci.example.com$"
+
+  - it: renders a templated HTTPRoute hostname
+    set:
+      controller.httpRoute.enabled: true
+      controller.httpRoute.hostnames:
+        - "{{ .Release.Name }}.example.com"
+    asserts:
+      - matchRegex:
+          path: data["jcasc-default-config.yaml"]
+          pattern: "(?m)^    url: http://my-release.example.com$"
+
+  - it: adds the URI prefix and honours jenkinsUrlProtocol for the HTTPRoute hostname
+    set:
+      controller.httpRoute.enabled: true
+      controller.httpRoute.hostnames:
+        - ci.example.com
+      controller.jenkinsUriPrefix: /jenkins
+      controller.jenkinsUrlProtocol: https
+    asserts:
+      - matchRegex:
+          path: data["jcasc-default-config.yaml"]
+          pattern: "(?m)^    url: https://ci.example.com/jenkins$"
+
+  - it: ignores the HTTPRoute hostnames when the HTTPRoute is disabled
+    set:
+      controller.httpRoute.hostnames:
+        - ci.example.com
+    asserts:
+      - matchRegex:
+          path: data["jcasc-default-config.yaml"]
+          pattern: "(?m)^    url: http://my-release-jenkins:8080$"
+
+  - it: prefers the ingress host over the HTTPRoute hostnames
+    set:
+      controller.ingress.hostName: jenkins.example.com
+      controller.httpRoute.enabled: true
+      controller.httpRoute.hostnames:
+        - ci.example.com
+    asserts:
+      - matchRegex:
+          path: data["jcasc-default-config.yaml"]
+          pattern: "(?m)^    url: http://jenkins.example.com$"
+
+  - it: skips wildcard HTTPRoute hostnames
+    set:
+      controller.httpRoute.enabled: true
+      controller.httpRoute.hostnames:
+        - "*.example.com"
+        - ci.example.com
+    asserts:
+      - matchRegex:
+          path: data["jcasc-default-config.yaml"]
+          pattern: "(?m)^    url: http://ci.example.com$"
+
+  - it: keeps the service URL when all HTTPRoute hostnames are wildcards
+    set:
+      controller.httpRoute.enabled: true
+      controller.httpRoute.hostnames:
+        - "*.example.com"
+    asserts:
+      - matchRegex:
+          path: data["jcasc-default-config.yaml"]
+          pattern: "(?m)^    url: http://my-release-jenkins:8080$"
+
+  - it: uses an HTTPRoute hostname that is not a string, as the HTTPRoute does
+    set:
+      controller.httpRoute.enabled: true
+      controller.httpRoute.hostnames:
+        - 12345
+    asserts:
+      - matchRegex:
+          path: data["jcasc-default-config.yaml"]
+          pattern: "(?m)^    url: http://12345$"
