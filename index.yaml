@@ -4,6 +4,59 @@ entries:
   - annotations:
       artifacthub.io/category: integration-delivery
       artifacthub.io/changes: |
+        - Lowercase the `controller.JCasC.configScripts` key in the generated ConfigMap name. Before, a camelCase key such as `unclassifiedCasc` gave a ConfigMap name that Kubernetes rejects.
+      artifacthub.io/images: |
+        - name: jenkins
+          image: docker.io/jenkins/jenkins:2.580.3-jdk25
+        - name: k8s-sidecar
+          image: docker.io/kiwigrid/k8s-sidecar:2.14.3
+        - name: inbound-agent
+          image: jenkins/inbound-agent:3398.v6017b_7079644-1-jdk25
+      artifacthub.io/license: Apache-2.0
+      artifacthub.io/links: |
+        - name: Chart Source
+          url: https://github.com/jenkinsci/helm-charts/tree/main/charts/jenkins
+        - name: Jenkins
+          url: https://www.jenkins.io/
+        - name: support
+          url: https://github.com/jenkinsci/helm-charts/issues
+    apiVersion: v2
+    appVersion: 2.580.3
+    created: "2026-12-11T21:41:24.451775132Z"
+    description: 'Jenkins - Build great things at any scale! As the leading open source
+      automation server, Jenkins provides over 2000 plugins to support building, deploying
+      and automating any project. '
+    digest: ab70d1e02f1d14e02aae069b84ac5b26b4c723776af15d74ab0c23ce426f3482
+    home: https://www.jenkins.io/
+    icon: https://get.jenkins.io/art/jenkins-logo/logo.svg
+    keywords:
+    - jenkins
+    - ci
+    - devops
+    maintainers:
+    - email: maor.friedman@redhat.com
+      name: maorfr
+    - email: mail@torstenwalter.de
+      name: torstenwalter
+    - email: garridomota@gmail.com
+      name: mogaal
+    - email: wmcdona89@gmail.com
+      name: wmcdona89
+    - email: timjacomb1@gmail.com
+      name: timja
+    name: jenkins
+    sources:
+    - https://github.com/jenkinsci/jenkins
+    - https://github.com/jenkinsci/docker-agent
+    - https://github.com/maorfr/kube-tasks
+    - https://github.com/jenkinsci/configuration-as-code-plugin
+    type: application
+    urls:
+    - https://github.com/jenkinsci/helm-charts/releases/download/jenkins-5.15.4/jenkins-5.15.4.tgz
+    version: 5.15.4
+  - annotations:
+      artifacthub.io/category: integration-delivery
+      artifacthub.io/changes: |
         - Add `extraLabels` to the `securityrealm` and `authorizationstrategy` JCasC ConfigMaps, which are created when `controller.JCasC.defaultConfig` is `false`. These two ConfigMaps now get the same labels as the other resources of the chart, so their `helm.sh/chart` label also follows `nameOverride`.
       artifacthub.io/images: |
         - name: jenkins
@@ -39397,4 +39450,4 @@ entries:
     urls:
     - https://charts.jenkins.io/jenkins-0.1.0.tgz
     version: 0.1.0
-generated: "2026-12-11T21:15:53.642000056Z"
+generated: "2026-12-11T21:41:24.452798956Z"
