@@ -16,6 +16,10 @@ Those entries include a reference to the git commit to be able to get more detai
 
 Enable active container mode (`activeContainers`) by default on the Kubernetes cloud so `container` steps on Linux nodes run via the Remoting channel instead of WebSocket exec through the Kubernetes API server. Set `agent.activeContainers` to `false` to disable it.
 
+## 5.14.30
+
+Skip `controller.JCasC.configScripts` entries set to `null` or `""` when `controller.sidecars.configAutoReload.enabled` is `false`, as the chart already does when auto-reload is enabled. Before, a `null` entry, for example one that removes a script defined in another values file, failed with `wrong type for value; expected string; got interface {}`, and an `""` entry was written as an empty JCasC file.
+
 ## 5.14.29
 
 Accept a numeric `controller.admin.password` or `controller.admin.username`. Before, `--set controller.admin.password=1234` failed with `wrong type for value; expected string; got int64`.
