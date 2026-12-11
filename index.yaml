@@ -4,6 +4,59 @@ entries:
   - annotations:
       artifacthub.io/category: integration-delivery
       artifacthub.io/changes: |
+        - Use the first `controller.httpRoute.hostnames` entry that is not a wildcard for the Jenkins URL when the controller is reached only through an HTTPRoute. Before, without an Ingress host or an OpenShift Route, the URL in the JCasC location settings fell back to the internal service URL, such as `http://my-release-jenkins:8080`. The URL uses `http` unless `controller.jenkinsUrlProtocol` is set, as for an Ingress without TLS, so set it to `https` when the Gateway terminates TLS.
+      artifacthub.io/images: |
+        - name: jenkins
+          image: docker.io/jenkins/jenkins:2.580.3-jdk25
+        - name: k8s-sidecar
+          image: docker.io/kiwigrid/k8s-sidecar:2.14.3
+        - name: inbound-agent
+          image: jenkins/inbound-agent:3398.v6017b_7079644-1-jdk25
+      artifacthub.io/license: Apache-2.0
+      artifacthub.io/links: |
+        - name: Chart Source
+          url: https://github.com/jenkinsci/helm-charts/tree/main/charts/jenkins
+        - name: Jenkins
+          url: https://www.jenkins.io/
+        - name: support
+          url: https://github.com/jenkinsci/helm-charts/issues
+    apiVersion: v2
+    appVersion: 2.580.3
+    created: "2026-12-11T19:24:10.471337258Z"
+    description: 'Jenkins - Build great things at any scale! As the leading open source
+      automation server, Jenkins provides over 2000 plugins to support building, deploying
+      and automating any project. '
+    digest: a1b3885e3a71db4bd0262e3ea0348df735bcf903387ce6401f704a1c33d85247
+    home: https://www.jenkins.io/
+    icon: https://get.jenkins.io/art/jenkins-logo/logo.svg
+    keywords:
+    - jenkins
+    - ci
+    - devops
+    maintainers:
+    - email: maor.friedman@redhat.com
+      name: maorfr
+    - email: mail@torstenwalter.de
+      name: torstenwalter
+    - email: garridomota@gmail.com
+      name: mogaal
+    - email: wmcdona89@gmail.com
+      name: wmcdona89
+    - email: timjacomb1@gmail.com
+      name: timja
+    name: jenkins
+    sources:
+    - https://github.com/jenkinsci/jenkins
+    - https://github.com/jenkinsci/docker-agent
+    - https://github.com/maorfr/kube-tasks
+    - https://github.com/jenkinsci/configuration-as-code-plugin
+    type: application
+    urls:
+    - https://github.com/jenkinsci/helm-charts/releases/download/jenkins-5.15.1/jenkins-5.15.1.tgz
+    version: 5.15.1
+  - annotations:
+      artifacthub.io/category: integration-delivery
+      artifacthub.io/changes: |
         - Enable active container mode (`activeContainers`) by default on the Kubernetes cloud so `container` steps on Linux nodes run via the Remoting channel instead of WebSocket exec through the Kubernetes API server. Set `agent.activeContainers` to `false` to disable it.
       artifacthub.io/images: |
         - name: jenkins
@@ -39238,4 +39291,4 @@ entries:
     urls:
     - https://charts.jenkins.io/jenkins-0.1.0.tgz
     version: 0.1.0
-generated: "2026-12-11T18:54:25.690897661Z"
+generated: "2026-12-11T19:24:10.473091422Z"
