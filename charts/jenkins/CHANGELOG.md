@@ -12,6 +12,10 @@ Use the following links to reference issues, PRs, and commits prior to v2.6.0.
 The changelog until v1.5.7 was auto-generated based on git commits.
 Those entries include a reference to the git commit to be able to get more details.
 
+## 5.15.7
+
+Remove the unused `controller.sidecars.configAutoReload.sshTcpPort` value. The auto-reload sidecar reloads the configuration over HTTP, and no template has read this value since the reload stopped using SSH, so setting it had no effect.
+
 ## 5.15.6
 
 Update `configuration-as-code` to version `2159.v4a_925a_cdd76d`
