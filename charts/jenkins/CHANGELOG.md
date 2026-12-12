@@ -12,6 +12,10 @@ Use the following links to reference issues, PRs, and commits prior to v2.6.0.
 The changelog until v1.5.7 was auto-generated based on git commits.
 Those entries include a reference to the git commit to be able to get more details.
 
+## 5.15.9
+
+Install `controller.installPlugins` and `controller.additionalPlugins` next to the plugins bundled with `controller.image` when `controller.overwritePluginsFromImage` is `false`. Before, the init container tried to write into the image's read-only plugin folder and failed with `Read-only file system`, so the controller never started.
+
 ## 5.15.8
 
 Fail with a clear message when `controller.httpsKeyStore.enable` is set without `jenkinsKeyStoreBase64Encoded` or `jenkinsHttpsJksSecretName`. Before, the chart failed with `invalid value; expected string`.
