@@ -638,12 +638,6 @@ controller:
       #   - name: REQ_TIMEOUT
       #     value: "30"
 
-      # SSH port value can be set to any unused TCP port. The default, 1044, is a non-standard SSH port that has been chosen at random.
-      # This is only used to reload JCasC config from the sidecar container running in the Jenkins controller pod.
-      # This TCP port will not be open in the pod (unless you specifically configure this), so Jenkins will not be
-      # accessible via SSH from outside the pod. Note if you use non-root pod privileges (runAsUser & fsGroup),
-      # this must be > 1024:
-      sshTcpPort: 1044
       # folder in the pod that should hold the collected dashboards:
       folder: "/var/jenkins_home/casc_configs"
 
