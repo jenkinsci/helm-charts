@@ -35,16 +35,33 @@ data:
     echo "download plugins"
     # Install missing plugins
     cp /var/jenkins_config/plugins.txt {{ .Values.controller.jenkinsHome }};
+{{- if .Values.controller.overwritePluginsFromImage }}
     rm -rf {{ .Values.controller.jenkinsRef }}/plugins/*.lock
+{{- else }}
+    echo "copy plugins from the image to shared volume"
+    # The image's plugin folder is read-only, so install the plugins next to a copy of the bundled ones
+    if [ -d "{{ .Values.controller.jenkinsRef }}/plugins" ]; then
+      cp -rf {{ .Values.controller.jenkinsRef }}/plugins/. /var/jenkins_plugins/;
+    fi
+    rm -rf /var/jenkins_plugins/*.lock
+{{- end }}
     version () { echo "$@" | awk -F. '{ printf("%d%03d%03d%03d\n", $1,$2,$3,$4); }'; }
     if [ -f "{{ .Values.controller.jenkinsWar }}" ] && [ -n "$(command -v jenkins-plugin-cli)" 2>/dev/null ] && [ $(version $(jenkins-plugin-cli --version)) -ge $(version "2.1.1") ]; then
-      jenkins-plugin-cli --verbose --war "{{ .Values.controller.jenkinsWar }}" --plugin-file "{{ .Values.controller.jenkinsHome }}/plugins.txt" --latest {{ .Values.controller.installLatestPlugins }}{{- if .Values.controller.installLatestSpecifiedPlugins }} --latest-specified{{- end }};
+      jenkins-plugin-cli --verbose --war "{{ .Values.controller.jenkinsWar }}" --plugin-file "{{ .Values.controller.jenkinsHome }}/plugins.txt"{{- if not .Values.controller.overwritePluginsFromImage }} --plugin-download-directory /var/jenkins_plugins{{- end }} --latest {{ .Values.controller.installLatestPlugins }}{{- if .Values.controller.installLatestSpecifiedPlugins }} --latest-specified{{- end }};
     else
+{{- if .Values.controller.overwritePluginsFromImage }}
       /usr/local/bin/install-plugins.sh `echo $(cat {{ .Values.controller.jenkinsHome }}/plugins.txt)`;
+{{- else }}
+      # install-plugins.sh installs into $REF/plugins, so point it at the shared volume
+      mkdir -p /tmp/jenkins-ref && ln -sfn /var/jenkins_plugins /tmp/jenkins-ref/plugins;
+      REF=/tmp/jenkins-ref /usr/local/bin/install-plugins.sh `echo $(cat {{ .Values.controller.jenkinsHome }}/plugins.txt)`;
+{{- end }}
     fi
+{{- if .Values.controller.overwritePluginsFromImage }}
     echo "copy plugins to shared volume"
     # Copy plugins to shared volume
     cp -f {{ .Values.controller.jenkinsRef }}/plugins/* /var/jenkins_plugins/;
+{{- end }}
 {{- end }}
   {{- if not .Values.controller.sidecars.configAutoReload.enabled }}
     echo "copy configuration as code files"
