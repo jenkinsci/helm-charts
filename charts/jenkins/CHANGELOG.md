@@ -12,6 +12,10 @@ Use the following links to reference issues, PRs, and commits prior to v2.6.0.
 The changelog until v1.5.7 was auto-generated based on git commits.
 Those entries include a reference to the git commit to be able to get more details.
 
+## 5.15.6
+
+Update `configuration-as-code` to version `2159.v4a_925a_cdd76d`
+
 ## 5.15.5
 
 Pass `agent.addMasterProxyEnvVars` on to the clouds in `additionalClouds`. Before, only the default cloud rendered it, so agents on additional clouds never got the controller proxy environment variables.
