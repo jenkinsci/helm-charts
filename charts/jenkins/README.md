@@ -119,6 +119,32 @@ This is fine for getting started quickly, but it needs to be adjusted for any se
 So you should adjust this to suite your needs.
 That could be using LDAP / OIDC / .. as authorization strategy and use globalMatrix as authorization strategy to configure more fine-grained permissions.
 
+### Admin password with Kustomize, Argo CD and other GitOps tools
+
+When `controller.admin.password` is empty, the chart looks up the admin Secret in the cluster and reuses its password.
+If there is no Secret yet, it generates a random one.
+The lookup only works during `helm install` and `helm upgrade`.
+Tools that render the chart with `helm template`, such as `kustomize build --enable-helm` or Argo CD, cannot see the cluster, so every render generates a new random password.
+Each sync then replaces the password in the Secret, and the value you read from it may no longer be the one Jenkins uses.
+
+To keep the password stable, set it yourself.
+One option is to store it in a Secret that the chart does not create, and point the chart at it:
+
+```yaml
+controller:
+  admin:
+    existingSecret: jenkins-admin
+    userKey: jenkins-admin-user
+    passwordKey: jenkins-admin-password
+```
+
+Create the `jenkins-admin` Secret with both keys before Jenkins starts.
+Use a name other than the Secret the chart creates (by default the release's full name, for example `jenkins`).
+With `existingSecret` set the chart stops rendering its own Secret, so `helm upgrade` deletes it, and so does Argo CD when pruning is enabled.
+
+The other option is to set `controller.admin.password`, which the chart then writes into its Secret on every render.
+The password is then stored in your values, so use this only when those are kept secret.
+
 ### Consider using a custom image
 
 This chart allows the user to specify plugins which should be installed. However, for production use cases one should consider to build a custom Jenkins image which has all required plugins pre-installed.
