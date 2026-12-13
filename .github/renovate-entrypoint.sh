@@ -2,7 +2,7 @@
 set -euox pipefail
 
 # renovate: datasource=github-tags depName=mikefarah/yq
-export YQ_VERSION=v4.54.3
+export YQ_VERSION=v4.55.1
 
 # renovate: datasource=github-tags depName=helm/helm
 export HELM_VERSION=v4.3.3
