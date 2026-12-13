@@ -11,7 +11,7 @@ export HELM_VERSION=v4.3.3
 export HELM_UNITTEST_VERSION=v1.3.0
 
 # renovate: datasource=github-releases depName=jenkins-x-plugins/jx-release-version
-export JENKINS_JX_VERSION=v2.10.8
+export JENKINS_JX_VERSION=v2.10.9
 
 # renovate: datasource=github-releases depName=norwoodj/helm-docs
 export HELM_DOCS_VERSION=1.15.1
