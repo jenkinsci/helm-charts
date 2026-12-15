@@ -29,7 +29,7 @@ default values:
     template:
       metadata:
         annotations:
-          checksum/config: a0b56fe431df702910be3d311084ef5b7b36b408bb032bb0877f1dca9a2bd4e8
+          checksum/config: ee63d74c7e1467f43fe543510875690536c5443abbeb895ecccedb3c4b49b3f5
         labels:
           app.kubernetes.io/component: jenkins-controller
           app.kubernetes.io/instance: my-release
@@ -263,7 +263,7 @@ default values:
             name: tmp-volume
 render pod annotations:
   1: |
-    checksum/config: a0b56fe431df702910be3d311084ef5b7b36b408bb032bb0877f1dca9a2bd4e8
+    checksum/config: ee63d74c7e1467f43fe543510875690536c5443abbeb895ecccedb3c4b49b3f5
     fixed-annotation: some-fixed-annotation
     templated-annotations: my-release
 test scheme for config-reload:
@@ -277,7 +277,7 @@ test scheme for config-reload:
     template:
       metadata:
         annotations:
-          checksum/config: a0b56fe431df702910be3d311084ef5b7b36b408bb032bb0877f1dca9a2bd4e8
+          checksum/config: ee63d74c7e1467f43fe543510875690536c5443abbeb895ecccedb3c4b49b3f5
         labels:
           app.kubernetes.io/component: jenkins-controller
           app.kubernetes.io/instance: my-release
