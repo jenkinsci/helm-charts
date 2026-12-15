@@ -12,6 +12,10 @@ Use the following links to reference issues, PRs, and commits prior to v2.6.0.
 The changelog until v1.5.7 was auto-generated based on git commits.
 Those entries include a reference to the git commit to be able to get more details.
 
+## 5.15.11
+
+Update `kubernetes` to version `4565.v6759d0070e3d`
+
 ## 5.15.10
 
 Document why the admin password changes on every render with Kustomize or Argo CD, and how to keep it stable with `controller.admin.existingSecret` or `controller.admin.password`.

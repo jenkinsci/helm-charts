@@ -1,7 +1,7 @@
 additional plugins config:
   1: |
     |-
-      kubernetes:4560.vc25b_83890c34
+      kubernetes:4565.v6759d0070e3d
       workflow-aggregator:608.v67378e9d3db_1
       git:5.11.1
       configuration-as-code:2160.v83dd55ee0c65
@@ -9,7 +9,7 @@ additional plugins config:
 default config without helm labels:
   1: |
     |-
-      kubernetes:4560.vc25b_83890c34
+      kubernetes:4565.v6759d0070e3d
       workflow-aggregator:608.v67378e9d3db_1
       git:5.11.1
       configuration-as-code:2160.v83dd55ee0c65
