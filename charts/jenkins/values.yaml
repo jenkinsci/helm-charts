@@ -422,7 +422,7 @@ controller:
   # Plugins will be installed during Jenkins controller start
   # -- List of Jenkins plugins to install. If you don't want to install plugins, set it to `false`
   installPlugins:
-    - kubernetes:4565.v6759d0070e3d
+    - kubernetes:4568.v451eb_61b_83ea_
     - workflow-aggregator:608.v67378e9d3db_1
     - git:5.11.1
     - configuration-as-code:2160.v83dd55ee0c65
