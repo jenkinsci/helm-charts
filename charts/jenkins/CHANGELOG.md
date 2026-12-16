@@ -12,6 +12,10 @@ Use the following links to reference issues, PRs, and commits prior to v2.6.0.
 The changelog until v1.5.7 was auto-generated based on git commits.
 Those entries include a reference to the git commit to be able to get more details.
 
+## 5.15.12
+
+Update `kubernetes` to version `4568.v451eb_61b_83ea_`
+
 ## 5.15.11
 
 Update `kubernetes` to version `4565.v6759d0070e3d`
