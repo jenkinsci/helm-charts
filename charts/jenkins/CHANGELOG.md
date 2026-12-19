@@ -12,6 +12,12 @@ Use the following links to reference issues, PRs, and commits prior to v2.6.0.
 The changelog until v1.5.7 was auto-generated based on git commits.
 Those entries include a reference to the git commit to be able to get more details.
 
+## 5.15.19
+
+Stop rendering the `securityRealm` and `authorizationStrategy` ConfigMaps when `controller.JCasC.defaultConfig` is `false` and those values are not set.
+Both values now default to unset, and the default config falls back to the same local realm and `loggedInUsersCanDoAnything` strategy as before.
+An empty string still leaves them out of the default config.
+
 ## 5.15.18
 
 Update `docker.io/kiwigrid/k8s-sidecar` to version `2.18.0`

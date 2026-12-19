@@ -203,18 +203,48 @@ so an empty value cannot replace a whole inherited section or list ([] still cle
 {{- end -}}
 
 {{/*
+Returns the securityRealm the default config uses when controller.JCasC.securityRealm is unset
+*/}}
+{{- define "jenkins.casc.defaultSecurityRealm" -}}
+local:
+  allowsSignup: false
+  enableCaptcha: false
+  users:
+  - id: "${chart-admin-username}"
+    name: "Jenkins Admin"
+    password: "${chart-admin-password}"
+{{- end -}}
+
+{{/*
+Returns the authorizationStrategy the default config uses when controller.JCasC.authorizationStrategy is unset
+*/}}
+{{- define "jenkins.casc.defaultAuthorizationStrategy" -}}
+loggedInUsersCanDoAnything:
+  allowAnonymousRead: false
+{{- end -}}
+
+{{/*
 Returns configuration as code default config
 */}}
 {{- define "jenkins.casc.defaults" -}}
 jenkins:
   {{- $configScripts := toYaml .Values.controller.JCasC.configScripts }}
-  {{- if and (.Values.controller.JCasC.authorizationStrategy) (not (contains "authorizationStrategy:" $configScripts)) }}
-  authorizationStrategy:
-    {{- tpl .Values.controller.JCasC.authorizationStrategy . | nindent 4 }}
+  {{- /* an unset (null) value falls back to the chart default, while an empty string leaves the section out */}}
+  {{- $authorizationStrategy := .Values.controller.JCasC.authorizationStrategy }}
+  {{- if kindIs "invalid" $authorizationStrategy }}
+  {{- $authorizationStrategy = include "jenkins.casc.defaultAuthorizationStrategy" . }}
   {{- end }}
-  {{- if and (.Values.controller.JCasC.securityRealm) (not (contains "securityRealm:" $configScripts)) }}
+  {{- if and $authorizationStrategy (not (contains "authorizationStrategy:" $configScripts)) }}
+  authorizationStrategy:
+    {{- tpl $authorizationStrategy . | nindent 4 }}
+  {{- end }}
+  {{- $securityRealm := .Values.controller.JCasC.securityRealm }}
+  {{- if kindIs "invalid" $securityRealm }}
+  {{- $securityRealm = include "jenkins.casc.defaultSecurityRealm" . }}
+  {{- end }}
+  {{- if and $securityRealm (not (contains "securityRealm:" $configScripts)) }}
   securityRealm:
-    {{- tpl .Values.controller.JCasC.securityRealm . | nindent 4 }}
+    {{- tpl $securityRealm . | nindent 4 }}
   {{- end }}
   disableRememberMe: {{ .Values.controller.disableRememberMe }}
   {{- if .Values.controller.legacyRemotingSecurityEnabled }}
