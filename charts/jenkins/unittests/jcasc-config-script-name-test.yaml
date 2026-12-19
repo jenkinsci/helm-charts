@@ -50,6 +50,7 @@ tests:
       controller:
         JCasC:
           defaultConfig: false
+          securityRealm: legacy
           configScripts:
             SecurityRealm: |
               unclassified: {}

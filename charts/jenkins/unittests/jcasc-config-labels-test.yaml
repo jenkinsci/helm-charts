@@ -11,6 +11,8 @@ tests:
       controller:
         JCasC:
           defaultConfig: false
+          securityRealm: legacy
+          authorizationStrategy: unsecured
     asserts:
       - hasDocuments:
           count: 2

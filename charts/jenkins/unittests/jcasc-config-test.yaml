@@ -466,7 +466,23 @@ tests:
       controller.JCasC.defaultConfig: false
     asserts:
       - hasDocuments:
-          count: 2
+          count: 0
+  - it: default config uses the chart securityRealm and authorizationStrategy when they are unset
+    asserts:
+      - matchRegex:
+          path: data["jcasc-default-config.yaml"]
+          pattern: 'authorizationStrategy:\n    loggedInUsersCanDoAnything:\n      allowAnonymousRead: false\n'
+      - matchRegex:
+          path: data["jcasc-default-config.yaml"]
+          pattern: 'securityRealm:\n    local:\n      allowsSignup: false\n'
+  - it: default config leaves out securityRealm and authorizationStrategy set to empty strings
+    set:
+      controller.JCasC.securityRealm: ""
+      controller.JCasC.authorizationStrategy: ""
+    asserts:
+      - notMatchRegex:
+          path: data["jcasc-default-config.yaml"]
+          pattern: 'securityRealm:|authorizationStrategy:'
   - it: custom jenkins label
     set:
       controller:

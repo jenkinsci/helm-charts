@@ -113,6 +113,9 @@ controller:
         allowAnonymousRead: false
 ```
 
+These are the defaults the chart uses when `controller.JCasC.defaultConfig` is `true` and the values are unset.
+When `controller.JCasC.defaultConfig` is `false`, the chart renders a `securityRealm` or `authorizationStrategy` only if you set it.
+
 With the configuration above there is only a single user.
 This is fine for getting started quickly, but it needs to be adjusted for any serious environment.
 
