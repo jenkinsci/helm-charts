@@ -35,16 +35,67 @@ data:
     echo "download plugins"
     # Install missing plugins
     cp /var/jenkins_config/plugins.txt {{ .Values.controller.jenkinsHome }};
+{{- if .Values.controller.overwritePluginsFromImage }}
     rm -rf {{ .Values.controller.jenkinsRef }}/plugins/*.lock
+{{- else }}
+    echo "copy plugins from the image to shared volume"
+    # The image's plugin folder is read-only, so install the plugins next to a copy of the bundled ones
+    if [ -d "{{ .Values.controller.jenkinsRef }}/plugins" ]; then
+      cp -rf {{ .Values.controller.jenkinsRef }}/plugins/. /var/jenkins_plugins/;
+    fi
+    rm -rf /var/jenkins_plugins/*.lock
+{{- end }}
     version () { echo "$@" | awk -F. '{ printf("%d%03d%03d%03d\n", $1,$2,$3,$4); }'; }
     if [ -f "{{ .Values.controller.jenkinsWar }}" ] && [ -n "$(command -v jenkins-plugin-cli)" 2>/dev/null ] && [ $(version $(jenkins-plugin-cli --version)) -ge $(version "2.1.1") ]; then
-      jenkins-plugin-cli --verbose --war "{{ .Values.controller.jenkinsWar }}" --plugin-file "{{ .Values.controller.jenkinsHome }}/plugins.txt" --latest {{ .Values.controller.installLatestPlugins }}{{- if .Values.controller.installLatestSpecifiedPlugins }} --latest-specified{{- end }};
+      jenkins-plugin-cli --verbose --war "{{ .Values.controller.jenkinsWar }}" --plugin-file "{{ .Values.controller.jenkinsHome }}/plugins.txt"{{- if not .Values.controller.overwritePluginsFromImage }} --plugin-download-directory /var/jenkins_plugins{{- end }} --latest {{ .Values.controller.installLatestPlugins }}{{- if .Values.controller.installLatestSpecifiedPlugins }} --latest-specified{{- end }};
     else
+{{- if .Values.controller.overwritePluginsFromImage }}
       /usr/local/bin/install-plugins.sh `echo $(cat {{ .Values.controller.jenkinsHome }}/plugins.txt)`;
+{{- else }}
+      # install-plugins.sh installs into $REF/plugins, so point it at the shared volume
+      mkdir -p /tmp/jenkins-ref && ln -sfn /var/jenkins_plugins /tmp/jenkins-ref/plugins;
+      REF=/tmp/jenkins-ref /usr/local/bin/install-plugins.sh `echo $(cat {{ .Values.controller.jenkinsHome }}/plugins.txt)`;
+{{- end }}
     fi
+{{- if .Values.controller.overwritePluginsFromImage }}
     echo "copy plugins to shared volume"
     # Copy plugins to shared volume
     cp -f {{ .Values.controller.jenkinsRef }}/plugins/* /var/jenkins_plugins/;
+{{- else }}
+    # The installer upgrades plugins it finds older than it wants, so put the image's versions back,
+    # except where an installed plugin depends on a newer version than the image has
+    if [ -d "{{ .Values.controller.jenkinsRef }}/plugins" ]; then
+      echo "keep plugin versions from the image"
+      # Drop the installer's backups of the plugins it replaced
+      rm -f /var/jenkins_plugins/*.bak
+      manifest () { unzip -p "$1" META-INF/MANIFEST.MF 2>/dev/null | tr -d '\r' | awk '/^ / { printf "%s", substr($0, 2); next } NR > 1 { print "" } { printf "%s", $0 } END { print "" }'; }
+      field () { manifest "$1" | sed -n "s/^$2: //p"; }
+      # List every plugin:version that an installed or bundled plugin depends on
+      for plugin in /var/jenkins_plugins/*.[jh]pi {{ .Values.controller.jenkinsRef }}/plugins/*.[jh]pi; do
+        if [ -f "$plugin" ]; then field "$plugin" Plugin-Dependencies | tr ',' '\n' | sed 's/;.*//'; fi
+      done > /tmp/plugin-dependencies
+      for bundled in {{ .Values.controller.jenkinsRef }}/plugins/*; do
+        [ -e "$bundled" ] || continue
+        installed="/var/jenkins_plugins/$(basename "$bundled")"
+        case "$bundled" in
+          *.jpi|*.hpi)
+            if [ -f "$installed" ]; then
+              name=$(field "$bundled" Short-Name)
+              bundledVersion=$(field "$bundled" Plugin-Version)
+              installedVersion=$(field "$installed" Plugin-Version)
+              required=$(sed -n "s/^$name://p" /tmp/plugin-dependencies | sort -V | tail -n 1)
+              if [ "$installedVersion" != "$bundledVersion" ] && [ -n "$required" ] && [ "$(printf '%s\n%s\n' "$bundledVersion" "$required" | sort -V | tail -n 1)" != "$bundledVersion" ]; then
+                echo "keeping $name $installedVersion because a plugin needs $required and the image has $bundledVersion"
+                continue
+              fi
+            fi
+            ;;
+        esac
+        cp -rf "$bundled" /var/jenkins_plugins/;
+      done
+    fi
+    rm -rf /var/jenkins_plugins/*.lock
+{{- end }}
 {{- end }}
   {{- if not .Values.controller.sidecars.configAutoReload.enabled }}
     echo "copy configuration as code files"
