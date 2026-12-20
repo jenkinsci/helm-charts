@@ -4,6 +4,59 @@ entries:
   - annotations:
       artifacthub.io/category: integration-delivery
       artifacthub.io/changes: |
+        - Install `controller.installPlugins` and `controller.additionalPlugins` next to the plugins bundled with `controller.image` when `controller.overwritePluginsFromImage` is `false`. Before, the init container tried to write into the image's read-only plugin folder and failed with `Read-only file system`, so the controller never started. The image's plugin versions win over the versions the installer picks, unless an installed plugin needs a newer version than the image bundles; then the newer version is kept and the init container logs it.
+      artifacthub.io/images: |
+        - name: jenkins
+          image: docker.io/jenkins/jenkins:2.580.3-jdk25
+        - name: k8s-sidecar
+          image: docker.io/kiwigrid/k8s-sidecar:2.18.0
+        - name: inbound-agent
+          image: jenkins/inbound-agent:3398.v6017b_7079644-1-jdk25
+      artifacthub.io/license: Apache-2.0
+      artifacthub.io/links: |
+        - name: Chart Source
+          url: https://github.com/jenkinsci/helm-charts/tree/main/charts/jenkins
+        - name: Jenkins
+          url: https://www.jenkins.io/
+        - name: support
+          url: https://github.com/jenkinsci/helm-charts/issues
+    apiVersion: v2
+    appVersion: 2.580.3
+    created: "2026-12-20T10:17:46.592698883Z"
+    description: 'Jenkins - Build great things at any scale! As the leading open source
+      automation server, Jenkins provides over 2000 plugins to support building, deploying
+      and automating any project. '
+    digest: 4de87517d4a04b4fe54471968da9dc83cab59d10e6a640f2a1028139a25d818f
+    home: https://www.jenkins.io/
+    icon: https://get.jenkins.io/art/jenkins-logo/logo.svg
+    keywords:
+    - jenkins
+    - ci
+    - devops
+    maintainers:
+    - email: maor.friedman@redhat.com
+      name: maorfr
+    - email: mail@torstenwalter.de
+      name: torstenwalter
+    - email: garridomota@gmail.com
+      name: mogaal
+    - email: wmcdona89@gmail.com
+      name: wmcdona89
+    - email: timjacomb1@gmail.com
+      name: timja
+    name: jenkins
+    sources:
+    - https://github.com/jenkinsci/jenkins
+    - https://github.com/jenkinsci/docker-agent
+    - https://github.com/maorfr/kube-tasks
+    - https://github.com/jenkinsci/configuration-as-code-plugin
+    type: application
+    urls:
+    - https://github.com/jenkinsci/helm-charts/releases/download/jenkins-5.15.20/jenkins-5.15.20.tgz
+    version: 5.15.20
+  - annotations:
+      artifacthub.io/category: integration-delivery
+      artifacthub.io/changes: |
         - Stop rendering the `securityRealm` and `authorizationStrategy` ConfigMaps when `controller.JCasC.defaultConfig` is `false` and those values are not set.
         - Both values now default to unset, and the default config falls back to the same local realm and `loggedInUsersCanDoAnything` strategy as before.
         - An empty string still leaves them out of the default config.
@@ -40247,4 +40300,4 @@ entries:
     urls:
     - https://charts.jenkins.io/jenkins-0.1.0.tgz
     version: 0.1.0
-generated: "2026-12-19T22:28:12.063701871Z"
+generated: "2026-12-20T10:17:46.594372522Z"
