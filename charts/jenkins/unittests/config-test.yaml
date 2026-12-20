@@ -131,3 +131,65 @@ tests:
             # Copy plugins to shared volume
             cp -f /usr/share/jenkins/ref/plugins/* /var/jenkins_plugins/;
             echo "finished initialization"
+  - it: keep plugins from the image
+    set:
+      controller.overwritePluginsFromImage: false
+    asserts:
+      - equal:
+          path: data["apply_config.sh"]
+          value: |-
+            set -e
+            echo "disable Setup Wizard"
+            # Prevent Setup Wizard when JCasC is enabled
+            echo $JENKINS_VERSION > /var/jenkins_home/jenkins.install.UpgradeWizard.state
+            echo $JENKINS_VERSION > /var/jenkins_home/jenkins.install.InstallUtil.lastExecVersion
+            echo "download plugins"
+            # Install missing plugins
+            cp /var/jenkins_config/plugins.txt /var/jenkins_home;
+            echo "copy plugins from the image to shared volume"
+            # The image's plugin folder is read-only, so install the plugins next to a copy of the bundled ones
+            if [ -d "/usr/share/jenkins/ref/plugins" ]; then
+              cp -rf /usr/share/jenkins/ref/plugins/. /var/jenkins_plugins/;
+            fi
+            rm -rf /var/jenkins_plugins/*.lock
+            version () { echo "$@" | awk -F. '{ printf("%d%03d%03d%03d\n", $1,$2,$3,$4); }'; }
+            if [ -f "/usr/share/jenkins/jenkins.war" ] && [ -n "$(command -v jenkins-plugin-cli)" 2>/dev/null ] && [ $(version $(jenkins-plugin-cli --version)) -ge $(version "2.1.1") ]; then
+              jenkins-plugin-cli --verbose --war "/usr/share/jenkins/jenkins.war" --plugin-file "/var/jenkins_home/plugins.txt" --plugin-download-directory /var/jenkins_plugins --latest true;
+            else
+              echo "controller.overwritePluginsFromImage false needs jenkins-plugin-cli 2.1.1 or newer and /usr/share/jenkins/jenkins.war in the controller image" >&2;
+              exit 1;
+            fi
+            # The installer upgrades plugins it finds older than it wants, so put the image's versions back,
+            # except where an installed plugin depends on a newer version than the image has
+            if [ -d "/usr/share/jenkins/ref/plugins" ]; then
+              echo "keep plugin versions from the image"
+              # Drop the installer's backups of the plugins it replaced
+              rm -f /var/jenkins_plugins/*.bak
+              manifest () { unzip -p "$1" META-INF/MANIFEST.MF 2>/dev/null | tr -d '\r' | awk '/^ / { printf "%s", substr($0, 2); next } NR > 1 { print "" } { printf "%s", $0 } END { print "" }'; }
+              field () { manifest "$1" | sed -n "s/^$2: //p"; }
+              # List every plugin:version that an installed or bundled plugin depends on
+              for plugin in /var/jenkins_plugins/*.[jh]pi /usr/share/jenkins/ref/plugins/*.[jh]pi; do
+                if [ -f "$plugin" ]; then field "$plugin" Plugin-Dependencies | tr ',' '\n' | sed 's/;.*//'; fi
+              done > /tmp/plugin-dependencies
+              for bundled in /usr/share/jenkins/ref/plugins/*; do
+                [ -e "$bundled" ] || continue
+                installed="/var/jenkins_plugins/$(basename "$bundled")"
+                case "$bundled" in
+                  *.jpi|*.hpi)
+                    if [ -f "$installed" ]; then
+                      name=$(field "$bundled" Short-Name)
+                      bundledVersion=$(field "$bundled" Plugin-Version)
+                      installedVersion=$(field "$installed" Plugin-Version)
+                      required=$(sed -n "s/^$name://p" /tmp/plugin-dependencies | sort -V | tail -n 1)
+                      if [ "$installedVersion" != "$bundledVersion" ] && [ -n "$required" ] && [ "$(printf '%s\n%s\n' "$bundledVersion" "$required" | sort -V | tail -n 1)" != "$bundledVersion" ]; then
+                        echo "keeping $name $installedVersion because a plugin needs $required and the image has $bundledVersion"
+                        continue
+                      fi
+                    fi
+                    ;;
+                esac
+                cp -rf "$bundled" /var/jenkins_plugins/;
+              done
+            fi
+            rm -rf /var/jenkins_plugins/*.lock
+            echo "finished initialization"

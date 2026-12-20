@@ -12,6 +12,10 @@ Use the following links to reference issues, PRs, and commits prior to v2.6.0.
 The changelog until v1.5.7 was auto-generated based on git commits.
 Those entries include a reference to the git commit to be able to get more details.
 
+## 5.15.20
+
+Install `controller.installPlugins` and `controller.additionalPlugins` next to the plugins bundled with `controller.image` when `controller.overwritePluginsFromImage` is `false`. Before, the init container tried to write into the image's read-only plugin folder and failed with `Read-only file system`, so the controller never started. The image's plugin versions win over the versions the installer picks, unless an installed plugin needs a newer version than the image bundles; then the newer version is kept and the init container logs it.
+
 ## 5.15.19
 
 Stop rendering the `securityRealm` and `authorizationStrategy` ConfigMaps when `controller.JCasC.defaultConfig` is `false` and those values are not set.
