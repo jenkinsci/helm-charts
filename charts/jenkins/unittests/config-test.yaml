@@ -193,3 +193,18 @@ tests:
             fi
             rm -rf /var/jenkins_plugins/*.lock
             echo "finished initialization"
+  - it: overwrite configuration keeps runtime state files
+    set:
+      controller.JCasC.overwriteConfiguration: true
+    asserts:
+      - matchRegex:
+          path: data["apply_config.sh"]
+          pattern: >-
+            find /var/jenkins_home -maxdepth 1 -type f -name '\*plugins\*\.xml'
+            ! -name 'org\.jenkinsci\.plugins\.workflow\.flow\.FlowExecutionList\.xml'
+            ! -name 'org\.jenkinsci\.plugins\.resourcedisposer\.AsyncResourceDisposer\.xml'
+            ! -name 'org\.jenkinsci\.plugins\.cloudstats\.CloudStatistics\.xml'
+            -exec rm -f
+      - notMatchRegex:
+          path: data["apply_config.sh"]
+          pattern: 'rm -f /var/jenkins_home/\*plugins\*\.xml'

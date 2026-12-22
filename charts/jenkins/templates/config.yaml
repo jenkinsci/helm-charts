@@ -28,7 +28,7 @@ data:
 {{- if .Values.controller.JCasC.overwriteConfiguration }}
     echo "deleting all XML config files"
     rm -f {{ .Values.controller.jenkinsHome }}/config.xml
-    rm -f {{ .Values.controller.jenkinsHome }}/*plugins*.xml
+    find {{ .Values.controller.jenkinsHome }} -maxdepth 1 -type f -name '*plugins*.xml' ! -name 'org.jenkinsci.plugins.workflow.flow.FlowExecutionList.xml' ! -name 'org.jenkinsci.plugins.resourcedisposer.AsyncResourceDisposer.xml' ! -name 'org.jenkinsci.plugins.cloudstats.CloudStatistics.xml' -exec rm -f {} \;
     find {{ .Values.controller.jenkinsHome }} -maxdepth 1 -type f -iname '*configuration*.xml' -exec rm -f {} \;
 {{- end }}
 {{- if .Values.controller.installPlugins }}
