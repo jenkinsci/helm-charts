@@ -168,8 +168,10 @@ Once you built the image and pushed it to your registry you can specify it in yo
 
 ```yaml
 controller:
-  image: "registry/my-jenkins"
-  tag: "v1.2.3"
+  image:
+    registry: "registry"
+    repository: "my-jenkins"
+    tag: "v1.2.3"
   installPlugins: false
 ```
 
@@ -179,8 +181,10 @@ In case you are using a private registry you can use 'imagePullSecretName' to sp
 
 ```yaml
 controller:
-  image: "registry/my-jenkins"
-  tag: "v1.2.3"
+  image:
+    registry: "registry"
+    repository: "my-jenkins"
+    tag: "v1.2.3"
   imagePullSecretName: registry-secret
   installPlugins: false
 ```
