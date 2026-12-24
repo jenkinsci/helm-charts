@@ -12,6 +12,10 @@ Use the following links to reference issues, PRs, and commits prior to v2.6.0.
 The changelog until v1.5.7 was auto-generated based on git commits.
 Those entries include a reference to the git commit to be able to get more details.
 
+## 5.15.25
+
+Update `docker.io/kiwigrid/k8s-sidecar` to version `2.18.1`
+
 ## 5.15.24
 
 Update `configuration-as-code` to version `2165.vcf993974c8eb_`
