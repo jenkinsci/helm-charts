@@ -425,7 +425,7 @@ controller:
     - kubernetes:4568.v451eb_61b_83ea_
     - workflow-aggregator:608.v67378e9d3db_1
     - git:5.11.1
-    - configuration-as-code:2160.v83dd55ee0c65
+    - configuration-as-code:2165.vcf993974c8eb_
 
   # If set to false, Jenkins will download the minimum required version of all dependencies.
   # -- Download the minimum required version or latest version of all dependencies
@@ -593,7 +593,7 @@ controller:
         # -- Repository of the image that triggers the reload
         repository: kiwigrid/k8s-sidecar
         # -- Tag for the image that triggers the reload
-        tag: 2.18.0
+        tag: 2.18.1
       imagePullPolicy: IfNotPresent
       # -- Port for sidecar health probes
       healthPort: 8060
