@@ -29,7 +29,7 @@ default values:
     template:
       metadata:
         annotations:
-          checksum/config: 1371d96e96c32e7db560ca3c52bbc99d3d3e73cdfad6b386ad11f04444f315da
+          checksum/config: d51b5259e8806f7c2c83387fc2f7b884682346254d7a42e68492befed6c3c438
         labels:
           app.kubernetes.io/component: jenkins-controller
           app.kubernetes.io/instance: my-release
@@ -139,7 +139,7 @@ default values:
                 value: POST
               - name: REQ_RETRY_CONNECT
                 value: "10"
-            image: docker.io/kiwigrid/k8s-sidecar:2.18.0
+            image: docker.io/kiwigrid/k8s-sidecar:2.18.1
             imagePullPolicy: IfNotPresent
             name: config-reload
             resources: {}
@@ -175,7 +175,7 @@ default values:
                 value: my-namespace
               - name: METHOD
                 value: LIST
-            image: docker.io/kiwigrid/k8s-sidecar:2.18.0
+            image: docker.io/kiwigrid/k8s-sidecar:2.18.1
             imagePullPolicy: IfNotPresent
             name: config-reload-init
             resources: {}
@@ -263,7 +263,7 @@ default values:
             name: tmp-volume
 render pod annotations:
   1: |
-    checksum/config: 1371d96e96c32e7db560ca3c52bbc99d3d3e73cdfad6b386ad11f04444f315da
+    checksum/config: d51b5259e8806f7c2c83387fc2f7b884682346254d7a42e68492befed6c3c438
     fixed-annotation: some-fixed-annotation
     templated-annotations: my-release
 test scheme for config-reload:
@@ -277,7 +277,7 @@ test scheme for config-reload:
     template:
       metadata:
         annotations:
-          checksum/config: 1371d96e96c32e7db560ca3c52bbc99d3d3e73cdfad6b386ad11f04444f315da
+          checksum/config: d51b5259e8806f7c2c83387fc2f7b884682346254d7a42e68492befed6c3c438
         labels:
           app.kubernetes.io/component: jenkins-controller
           app.kubernetes.io/instance: my-release
@@ -387,7 +387,7 @@ test scheme for config-reload:
                 value: POST
               - name: REQ_RETRY_CONNECT
                 value: "10"
-            image: docker.io/kiwigrid/k8s-sidecar:2.18.0
+            image: docker.io/kiwigrid/k8s-sidecar:2.18.1
             imagePullPolicy: IfNotPresent
             name: config-reload
             resources: {}
@@ -423,7 +423,7 @@ test scheme for config-reload:
                 value: my-namespace
               - name: METHOD
                 value: LIST
-            image: docker.io/kiwigrid/k8s-sidecar:2.18.0
+            image: docker.io/kiwigrid/k8s-sidecar:2.18.1
             imagePullPolicy: IfNotPresent
             name: config-reload-init
             resources: {}
