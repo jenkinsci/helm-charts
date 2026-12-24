@@ -17,7 +17,7 @@
     },
     {
       matchPackageNames: ["jenkins/jenkins"],
-      versioning: "regex:^(?<major>\\d+?)\\.(?<minor>\\d+?)\\.(?<patch>\\d+?)(-(?<compatibility>\\w+))?$",
+      versioning: "regex:^(?<major>\\d+?)\\.(?<minor>\\d+?)\\.(?<patch>\\d+?)(?:-(?<build>\\d+))?(-(?<compatibility>\\w+))?$",
     },
     {
       matchFileNames: ["charts/jenkins/**"],
