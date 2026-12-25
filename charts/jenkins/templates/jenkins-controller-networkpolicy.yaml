@@ -15,7 +15,9 @@ spec:
     # Allow web access to the UI
     - ports:
       - port: {{ .Values.controller.targetPort }}
-    {{- if .Values.controller.agentListenerEnabled }}
+    {{- /* Leave out the rule when no agent source is set, as an empty from allows every source */}}
+    {{- $externalAgents := or .Values.networkPolicy.externalAgents.ipCIDR .Values.networkPolicy.externalAgents.except }}
+    {{- if and .Values.controller.agentListenerEnabled (or .Values.networkPolicy.internalAgents.allowed $externalAgents) }}
     # Allow inbound connections from agents
     - from:
       {{- if .Values.networkPolicy.internalAgents.allowed }}
@@ -42,7 +44,7 @@ spec:
             {{- end }}
         {{- end }}
       {{- end }}
-      {{- if or .Values.networkPolicy.externalAgents.ipCIDR .Values.networkPolicy.externalAgents.except }}
+      {{- if $externalAgents }}
       - ipBlock:
           cidr: {{ required "ipCIDR is required if you wish to allow external agents to connect to Jenkins Controller." .Values.networkPolicy.externalAgents.ipCIDR }}
           {{- if .Values.networkPolicy.externalAgents.except }}
