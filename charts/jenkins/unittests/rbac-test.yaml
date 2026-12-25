@@ -274,3 +274,99 @@ tests:
             - kind: ServiceAccount
               name: my-release-jenkins
               namespace: my-namespace
+
+  - it: no additional agent namespaces when set to null
+    set:
+      rbac.agentNamespaces: null
+    asserts:
+      - hasDocuments:
+          count: 4
+
+  - it: additional agent namespaces
+    set:
+      agent.namespace: team-a
+      teamName: c
+      rbac.agentNamespaces:
+        - team-b
+        - team-{{ .Values.teamName }}
+    asserts:
+      - hasDocuments:
+          count: 8
+      - equal:
+          path: metadata.namespace
+          value: team-a
+        documentIndex: 0
+      - equal:
+          path: metadata.namespace
+          value: team-a
+        documentIndex: 1
+      - isKind:
+          of: Role
+        documentIndex: 2
+      - equal:
+          path: metadata.name
+          value: my-release-jenkins-schedule-agents
+        documentIndex: 2
+      - equal:
+          path: metadata.namespace
+          value: team-b
+        documentIndex: 2
+      - contains:
+          path: rules
+          content:
+            apiGroups: [""]
+            resources: ["pods", "pods/exec", "persistentvolumeclaims"]
+            verbs: ["create", "delete", "deletecollection", "patch", "update"]
+        documentIndex: 2
+      - isKind:
+          of: RoleBinding
+        documentIndex: 3
+      - equal:
+          path: metadata.namespace
+          value: team-b
+        documentIndex: 3
+      - equal:
+          path: roleRef
+          value:
+            apiGroup: rbac.authorization.k8s.io
+            kind: Role
+            name: my-release-jenkins-schedule-agents
+        documentIndex: 3
+      - equal:
+          path: subjects
+          value:
+            - kind: ServiceAccount
+              name: my-release-jenkins
+              namespace: my-namespace
+        documentIndex: 3
+      - equal:
+          path: metadata.namespace
+          value: team-c
+        documentIndex: 4
+      - equal:
+          path: metadata.namespace
+          value: team-c
+        documentIndex: 5
+      - equal:
+          path: metadata.name
+          value: my-release-jenkins-casc-reload
+        documentIndex: 6
+
+  - it: does not repeat namespaces
+    set:
+      rbac.agentNamespaces:
+        - my-namespace
+        - team-b
+        - team-b
+    asserts:
+      - hasDocuments:
+          count: 6
+
+  - it: no roles in additional agent namespaces without rbac
+    set:
+      rbac.create: false
+      rbac.agentNamespaces:
+        - team-b
+    asserts:
+      - hasDocuments:
+          count: 0
