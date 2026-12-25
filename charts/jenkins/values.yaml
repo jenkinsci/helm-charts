@@ -1403,6 +1403,10 @@ networkPolicy:
 rbac:
   # -- Whether RBAC resources are created
   create: true
+  # -- Additional namespaces, besides `agent.namespace`, in which the Jenkins service account may launch agents. The namespaces must already exist
+  agentNamespaces: []
+  # - team-a
+  # - team-b
   # -- Whether the Jenkins service account should be able to read Kubernetes secrets
   readSecrets: false
   # -- Whether the Jenkins service account should be able to use the OpenShift "nonroot" Security Context Constraints
