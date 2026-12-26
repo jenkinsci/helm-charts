@@ -778,6 +778,54 @@ tests:
       - matchRegex:
           path: data["jcasc-default-config.yaml"]
           pattern: '(?s)- name: "inherited-container".*runAsUser: 1000.*runAsGroup: 1000'
+  - it: override the full Jenkins label without changing Kubernetes pod labels
+    release:
+      name: ci
+    set:
+      agent:
+        jenkinsLabelOverride: "linux build"
+        customJenkinsLabels: [legacy]
+        podLabels:
+          team: infra
+    asserts:
+      - matchRegex:
+          path: data["jcasc-default-config.yaml"]
+          pattern: 'label: "linux build"'
+      - matchRegex:
+          path: data["jcasc-default-config.yaml"]
+          pattern: 'key: "jenkins/ci-jenkins-agent"'
+      - matchRegex:
+          path: data["jcasc-default-config.yaml"]
+          pattern: 'key: "team"\s+value: "infra"'
+  - it: allow an additional agent to override its Jenkins label independently
+    release:
+      name: ci
+    set:
+      agent:
+        customJenkinsLabels: [linux]
+      additionalAgents:
+        maven:
+          podName: maven
+          jenkinsLabelOverride: maven
+    asserts:
+      - matchRegex:
+          path: data["jcasc-default-config.yaml"]
+          pattern: '(?s)label: "ci-jenkins-agent linux".*name: "maven".*label: "maven"'
+  - it: allow an additional agent to clear an inherited Jenkins label override
+    release:
+      name: ci
+    set:
+      agent:
+        jenkinsLabelOverride: build
+      additionalAgents:
+        python:
+          podName: python
+          jenkinsLabelOverride: ""
+          customJenkinsLabels: [python]
+    asserts:
+      - matchRegex:
+          path: data["jcasc-default-config.yaml"]
+          pattern: '(?s)label: "build".*name: "python".*label: "ci-jenkins-agent python"'
   - it: preserve zero user and group IDs for additional agents
     set:
       agent:
