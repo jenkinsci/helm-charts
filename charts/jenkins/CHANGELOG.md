@@ -12,6 +12,10 @@ Use the following links to reference issues, PRs, and commits prior to v2.6.0.
 The changelog until v1.5.7 was auto-generated based on git commits.
 Those entries include a reference to the git commit to be able to get more details.
 
+## 5.16.0
+
+Add `agent.jenkinsLabelOverride` to replace the generated Jenkins label and `customJenkinsLabels` for the default agent or individual additional agents.
+
 ## 5.15.26
 
 Update `docker.io/kiwigrid/k8s-sidecar` to version `2.19.0`
