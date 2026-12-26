@@ -12,6 +12,10 @@ Use the following links to reference issues, PRs, and commits prior to v2.6.0.
 The changelog until v1.5.7 was auto-generated based on git commits.
 Those entries include a reference to the git commit to be able to get more details.
 
+## 5.15.27
+
+Fix [#1057](https://github.com/jenkinsci/helm-charts/issues/1057): Name the offending value when an agent image is not a map. Setting `agent.image`, `additionalAgents.<name>.image` or `agent.additionalContainers[].image` to the plain string that the chart took before 5.0.0 failed with `can't evaluate field repository in type interface {}` and a line of `_helpers.tpl`, leaving the value to be guessed. The chart now fails with the value's path and the keys to use instead. Rendering is unchanged for images that are maps.
+
 ## 5.15.26
 
 Update `docker.io/kiwigrid/k8s-sidecar` to version `2.19.0`
