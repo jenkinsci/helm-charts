@@ -39,7 +39,7 @@ annotations:
     - name: jenkins
       image: docker.io/jenkins/jenkins:2.580.3-jdk25
     - name: k8s-sidecar
-      image: docker.io/kiwigrid/k8s-sidecar:2.18.1
+      image: docker.io/kiwigrid/k8s-sidecar:2.19.0
     - name: inbound-agent
       image: jenkins/inbound-agent:3398.v6017b_7079644-2-jdk25
   artifacthub.io/category: "integration-delivery"

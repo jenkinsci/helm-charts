@@ -16,6 +16,10 @@ Those entries include a reference to the git commit to be able to get more detai
 
 Add `agent.jenkinsLabelOverride` to replace the generated Jenkins label and `customJenkinsLabels` for the default agent or individual additional agents.
 
+## 5.15.26
+
+Update `docker.io/kiwigrid/k8s-sidecar` to version `2.19.0`
+
 ## 5.15.25
 
 Update `docker.io/kiwigrid/k8s-sidecar` to version `2.18.1`
