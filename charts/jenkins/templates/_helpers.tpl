@@ -345,6 +345,12 @@ jenkins:
       {{- /* save .Values.agent */}}
       {{- $agent := .Values.agent }}
       {{- range $name, $additionalAgent := .Values.additionalAgents }}
+        {{- /* check the agent's own image before the merge, so the message names this agent and not agent.image */}}
+        {{- if kindIs "map" $additionalAgent }}
+        {{- if hasKey $additionalAgent "image" }}
+        {{- include "jenkins.validateImage" (dict "image" $additionalAgent.image "path" (printf "additionalAgents.%s.image" $name)) }}
+        {{- end }}
+        {{- end }}
         {{- /* remember values explicitly set to false, 0, "" or [] on this agent; merge would replace them with the values of .Values.agent */}}
         {{- $explicitEmptyValues := dict }}
         {{- range $key, $value := $additionalAgent }}
@@ -538,6 +544,7 @@ suffix passed in at call as index 0
 Returns kubernetes pod template configuration as code
 */}}
 {{- define "jenkins.casc.podTemplate" -}}
+{{- include "jenkins.validateImage" (dict "image" .Values.agent.image "path" "agent.image") -}}
 - name: "{{ .Values.agent.podName }}"
   namespace: "{{ template "jenkins.agent.namespace" . }}"
 {{- if .Values.agent.annotations }}
@@ -613,6 +620,7 @@ Returns kubernetes pod template configuration as code
     ttyEnabled: {{ .Values.agent.TTYEnabled }}
     workingDir: {{ .Values.agent.workingDir }}
 {{- range $additionalContainers := .Values.agent.additionalContainers }}
+  {{- include "jenkins.validateImage" (dict "image" $additionalContainers.image "path" (printf "agent.additionalContainers[%s].image" ($additionalContainers.sideContainerName | toString))) }}
   - name: "{{ $additionalContainers.sideContainerName }}"
     {{- /* default would also replace false, so inherit the agent's value only when the container does not set one */}}
     alwaysPullImage: {{ ternary $.Values.agent.alwaysPullImage $additionalContainers.alwaysPullImage (kindIs "invalid" $additionalContainers.alwaysPullImage) }}
@@ -957,5 +965,21 @@ values.
 {{- toJson . | quote -}}
 {{- else -}}
 {{- fail (printf "a label value must be a string, a number or a boolean, not a %s: %v" (kindOf .) .) -}}
+{{- end -}}
+{{- end -}}
+
+{{- /*
+Fail with the value's own path when an image is not the registry/repository/tag
+map the chart expects, which is what happens when a value such as agent.image is
+set to the plain string that older versions of the chart took. Without this the
+chart fails with "can't evaluate field repository in type interface {}" and a
+line of _helpers.tpl, leaving the offending value to be guessed.
+Takes a dict with `image`, the value, and `path`, its path in the values.
+*/}}
+{{- define "jenkins.validateImage" -}}
+{{- if kindIs "invalid" .image -}}
+{{- fail (printf "`%s` must be a map with `repository` and `tag` keys, but it is not set. Set `%s.repository` and `%s.tag`." .path .path .path) -}}
+{{- else if not (kindIs "map" .image) -}}
+{{- fail (printf "`%s` must be a map with `repository` and `tag` keys, not a %s. Set `%s.repository` and `%s.tag` instead. Got: %v" .path (kindOf .image) .path .path .image) -}}
 {{- end -}}
 {{- end -}}
