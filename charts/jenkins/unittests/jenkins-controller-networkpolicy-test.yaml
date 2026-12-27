@@ -92,6 +92,41 @@ tests:
                 app.kubernetes.io/component: jenkins-controller
                 app.kubernetes.io/instance: my-release
         documentIndex: 0
+  - it: keeps the agent port closed when no agent source is allowed
+    set:
+      networkPolicy:
+        enabled: true
+        internalAgents:
+          allowed: false
+    asserts:
+      - equal:
+          path: spec.ingress
+          value:
+            - ports:
+                - port: 8080
+        documentIndex: 0
+  - it: allows only external agents when internal agents are not allowed
+    set:
+      networkPolicy:
+        enabled: true
+        internalAgents:
+          allowed: false
+        externalAgents:
+          ipCIDR: 172.17.0.0/16
+          except:
+            - 172.17.1.0/24
+    asserts:
+      - equal:
+          path: spec.ingress[1]
+          value:
+            from:
+              - ipBlock:
+                  cidr: 172.17.0.0/16
+                  except:
+                    - 172.17.1.0/24
+            ports:
+              - port: 50000
+        documentIndex: 0
   - it: renders pod and namespace label values as strings
     set:
       networkPolicy:
