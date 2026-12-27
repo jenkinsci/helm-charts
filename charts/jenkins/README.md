@@ -712,6 +712,30 @@ If you want to further adjust alerting rules you can do so by configuring `contr
 
 If you have implemented Prometheus without using the operator, you can leave `controller.prometheus.enabled` set to `false`.
 
+The ServiceMonitor uses HTTPS when `controller.httpsKeyStore.enable` configures the Jenkins listener.
+TLS termination at an Ingress leaves the scrape protocol unchanged. If you set `controller.overrideArgs`,
+the chart cannot infer the listener protocol from the keystore setting.
+
+Set `controller.prometheus.tlsConfig` to enable HTTPS explicitly and configure certificate verification.
+For example, if Prometheus connects to Pod IPs and the Jenkins certificate covers `ci.example.com`,
+reference the Jenkins keystore Secret, specify the expected server name and provide a CA bundle
+in the ServiceMonitor namespace.
+
+```yaml
+controller:
+  httpsKeyStore:
+    enable: true
+    jenkinsHttpsJksSecretName: jenkins-tls
+  prometheus:
+    enabled: true
+    tlsConfig:
+      serverName: ci.example.com
+      ca:
+        configMap:
+          name: jenkins-ca
+          key: ca.crt
+```
+
 ### Running Behind a Forward Proxy
 
 The controller pod uses an Init Container to install plugins etc. If you are behind a corporate proxy it may be useful to set `controller.initContainerEnv` to add environment variables such as `http_proxy`, so that these can be downloaded.

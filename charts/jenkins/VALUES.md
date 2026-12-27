@@ -241,10 +241,11 @@ The following tables list the configurable parameters of the Jenkins chart and t
 | [controller.prometheus.metricRelabelings](./values.yaml#L906) | list |  | `[]` |
 | [controller.prometheus.prometheusRuleNamespace](./values.yaml#L898) | string | Set a custom namespace where to deploy PrometheusRule resource | `""` |
 | [controller.prometheus.relabelings](./values.yaml#L904) | list |  | `[]` |
-| [controller.prometheus.scrapeEndpoint](./values.yaml#L889) | string | The endpoint prometheus should get metrics from | `"/prometheus"` |
+| [controller.prometheus.scrapeEndpoint](./values.yaml#L888) | string | The endpoint prometheus should get metrics from | `"/prometheus"` |
 | [controller.prometheus.scrapeInterval](./values.yaml#L885) | string | How often prometheus should scrape metrics | `"60s"` |
 | [controller.prometheus.serviceMonitorAdditionalLabels](./values.yaml#L881) | object | Additional labels to add to the service monitor object | `{}` |
 | [controller.prometheus.serviceMonitorNamespace](./values.yaml#L883) | string | Set a custom namespace where to deploy ServiceMonitor resource | `nil` |
+| [controller.prometheus.tlsConfig](./values.yaml#L890) | object | ServiceMonitor TLS settings, such as serverName and a CA reference. A non-empty map enables HTTPS scraping. | `{}` |
 | [controller.publishNotReadyAddresses](./values.yaml#L256) | string |  | `nil` |
 | [controller.replicas](./values.yaml#L59) | int | Number of replicas. Max 1. Can be set to 0 for maintenance scenarios. | `1` |
 | [controller.resources](./values.yaml#L127) | object | Resource allocation (Requests and Limits) | `{"limits":{"cpu":"2000m","memory":"4096Mi"},"requests":{"cpu":"50m","memory":"256Mi"}}` |
