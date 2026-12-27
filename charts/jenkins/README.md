@@ -653,6 +653,12 @@ additionalAgents:
     TTYEnabled: true
 ```
 
+By default, the chart joins the release name and `agent.componentName` with a hyphen and appends `customJenkinsLabels`.
+To set the exact labels Jenkins uses for scheduling, set `agent.jenkinsLabelOverride` or `additionalAgents.<name>.jenkinsLabelOverride`.
+In the example above, replace `customJenkinsLabels: maven` under `additionalAgents.maven` with `jenkinsLabelOverride: "maven linux"` to give that agent only the labels `maven` and `linux`.
+Set the override to `""` on an additional agent to clear an inherited override.
+Kubernetes pod labels are unchanged.
+
 ### Ingress Configuration
 
 This chart provides ingress resources configurable via the `controller.ingress` block.

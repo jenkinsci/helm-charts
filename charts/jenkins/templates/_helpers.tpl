@@ -550,7 +550,12 @@ Returns kubernetes pod template configuration as code
   {{- if .Values.agent.agentInjection }}
   agentInjection: true
   {{- end }}
-  id: {{ sha256sum (toYaml .Values.agent) }}
+  {{- /* Preserve existing pod template IDs when no label override is set. */}}
+  {{- $agentForId := .Values.agent }}
+  {{- if not .Values.agent.jenkinsLabelOverride }}
+    {{- $agentForId = omit $agentForId "jenkinsLabelOverride" }}
+  {{- end }}
+  id: {{ sha256sum (toYaml $agentForId) }}
   containers:
   - name: "{{ .Values.agent.sideContainerName }}"
     alwaysPullImage: {{ .Values.agent.alwaysPullImage }}
@@ -703,7 +708,11 @@ Returns kubernetes pod template configuration as code
   imagePullSecrets:
   - name: {{ .Values.agent.imagePullSecretName }}
   {{- end }}
+  {{- with .Values.agent.jenkinsLabelOverride }}
+  label: {{ . | quote }}
+  {{- else }}
   label: "{{ .Release.Name }}-{{ .Values.agent.componentName }} {{ .Values.agent.customJenkinsLabels  | join " " }}"
+  {{- end }}
 {{- if .Values.agent.nodeSelector }}
   nodeSelector:
   {{- $local := dict "first" true }}

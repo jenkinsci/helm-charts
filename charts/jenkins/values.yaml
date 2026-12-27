@@ -1045,6 +1045,8 @@ agent:
   nodeUsageMode: "NORMAL"
   # -- Append Jenkins labels to the agent
   customJenkinsLabels: []
+  # -- Override the entire Jenkins agent label, including the generated label and customJenkinsLabels. Leave empty to use both.
+  jenkinsLabelOverride: ""
   # -- Name of the secret to be used to pull the image
   imagePullSecretName:
   componentName: "jenkins-agent"
