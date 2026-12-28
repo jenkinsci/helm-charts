@@ -1,14 +1,19 @@
 {{ if .Values.rbac.create }}
 {{- $serviceName := include "jenkins.fullname" . -}}
+{{- $agentNamespaces := list (include "jenkins.agent.namespace" .) }}
+{{- range .Values.rbac.agentNamespaces }}
+{{- $agentNamespaces = append $agentNamespaces (tpl . $) }}
+{{- end }}
+{{- range $agentNamespace := $agentNamespaces | compact | uniq }}
 
 # This role is used to allow Jenkins scheduling of agents via Kubernetes plugin.
 apiVersion: rbac.authorization.k8s.io/v1
 kind: Role
 metadata:
   name: {{ $serviceName }}-schedule-agents
-  namespace: {{ template "jenkins.agent.namespace" . }}
+  namespace: {{ $agentNamespace }}
   labels:
-    {{- include "jenkins.labels" . | nindent 4 }}
+    {{- include "jenkins.labels" $ | nindent 4 }}
 rules:
 - apiGroups: [""]
   resources: ["pods", "pods/exec", "pods/log", "persistentvolumeclaims", "events"]
@@ -25,19 +30,20 @@ apiVersion: rbac.authorization.k8s.io/v1
 kind: RoleBinding
 metadata:
   name: {{ $serviceName }}-schedule-agents
-  namespace: {{ template "jenkins.agent.namespace" . }}
+  namespace: {{ $agentNamespace }}
   labels:
-    {{- include "jenkins.labels" . | nindent 4 }}
+    {{- include "jenkins.labels" $ | nindent 4 }}
 roleRef:
   apiGroup: rbac.authorization.k8s.io
   kind: Role
   name: {{ $serviceName }}-schedule-agents
 subjects:
 - kind: ServiceAccount
-  name: {{ template "jenkins.serviceAccountName" .}}
-  namespace: {{ template "jenkins.namespace" . }}
+  name: {{ template "jenkins.serviceAccountName" $ }}
+  namespace: {{ template "jenkins.namespace" $ }}
 
 ---
+{{- end }}
 
 {{- if .Values.rbac.readSecrets }}
 # This is needed if you want to use https://jenkinsci.github.io/kubernetes-credentials-provider-plugin/

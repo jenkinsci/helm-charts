@@ -98,3 +98,7 @@ serviceAccountAgent:
   create: true
   annotations:
     description: "Used by release {{ .Release.Name }} for role-based access control"
+
+rbac:
+  agentNamespaces:
+    - default

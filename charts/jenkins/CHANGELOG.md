@@ -12,6 +12,10 @@ Use the following links to reference issues, PRs, and commits prior to v2.6.0.
 The changelog until v1.5.7 was auto-generated based on git commits.
 Those entries include a reference to the git commit to be able to get more details.
 
+## 5.17.0
+
+Add `rbac.agentNamespaces` to let the Jenkins service account launch agents in more namespaces than `agent.namespace`.
+
 ## 5.16.3
 
 Update `configuration-as-code` to version `2166.v72b_0b_61a_8482`

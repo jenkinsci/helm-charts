@@ -582,6 +582,34 @@ controller:
 
 RBAC is enabled by default. If you want to disable it you will need to set `rbac.create` to `false`.
 
+#### Running Agents in Multiple Namespaces
+
+The chart allows Jenkins to launch agents in `agent.namespace`, which defaults to the namespace of the controller.
+If other agents or pod templates use a different namespace, list it in `rbac.agentNamespaces`, so that the chart creates the same role and role binding there:
+
+```yaml
+agent:
+  namespace: team-a
+  garbageCollection:
+    enabled: true
+    namespaces: |-
+      team-b
+additionalAgents:
+  team-b:
+    podName: team-b
+    customJenkinsLabels: team-b
+    namespace: team-b
+rbac:
+  agentNamespaces:
+    - team-b
+```
+
+- The namespaces must exist before you install or upgrade the chart.
+- The roles are only created in the cluster the chart is installed in. For `additionalClouds` in another cluster, create the service account, role and role binding in that cluster.
+- Garbage collection only looks at `agent.namespace` by default. List the other namespaces in `agent.garbageCollection.namespaces` as well.
+- The agent service account (`serviceAccountAgent.create`) and the agent network policy (`networkPolicy.enabled`) are only created in `agent.namespace`. Create them in the other namespaces yourself if you use them, for example with `extraObjects`.
+- All these agents are launched by the same Jenkins service account, so separate namespaces alone don't stop a job from using another team's agents.
+
 ### Adding Custom Pod Templates
 
 It is possible to add custom pod templates for the default configured kubernetes cloud.
