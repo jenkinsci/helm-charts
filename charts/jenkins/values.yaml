@@ -425,7 +425,7 @@ controller:
     - kubernetes:4568.v451eb_61b_83ea_
     - workflow-aggregator:608.v67378e9d3db_1
     - git:5.11.1
-    - configuration-as-code:2165.vcf993974c8eb_
+    - configuration-as-code:2166.v72b_0b_61a_8482
 
   # If set to false, Jenkins will download the minimum required version of all dependencies.
   # -- Download the minimum required version or latest version of all dependencies
