@@ -16,6 +16,14 @@ Those entries include a reference to the git commit to be able to get more detai
 
 Add `rbac.agentNamespaces` to let the Jenkins service account launch agents in more namespaces than `agent.namespace`.
 
+## 5.16.3
+
+Update `configuration-as-code` to version `2166.v72b_0b_61a_8482`
+
+## 5.16.2
+
+Keep the agent listener port closed in the controller NetworkPolicy when `networkPolicy.internalAgents.allowed` is `false` and `networkPolicy.externalAgents.ipCIDR` is not set. The rule was rendered with an empty `from`, which allows connections from every source.
+
 ## 5.16.1
 
 Update `docker.io/kiwigrid/k8s-sidecar` to version `2.20.0`
