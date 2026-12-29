@@ -12,6 +12,10 @@ Use the following links to reference issues, PRs, and commits prior to v2.6.0.
 The changelog until v1.5.7 was auto-generated based on git commits.
 Those entries include a reference to the git commit to be able to get more details.
 
+## 5.17.2
+
+Fix [#1965](https://github.com/jenkinsci/helm-charts/issues/1965): Keep the digits of an unquoted numeric `controller.admin.password` or `controller.admin.username`. A number such as `12345678` in a values file was stored as `1.2345678e+07`. Installations with such a value get the configured credential on upgrade. Numbers too large to be written exactly now fail and have to be quoted.
+
 ## 5.17.1
 
 Update `docker.io/kiwigrid/k8s-sidecar` to version `2.20.1`

@@ -89,6 +89,24 @@ If release name contains chart name it will be used as a full name.
 {{- end -}}
 {{- end -}}
 
+{{- /*
+Render an admin credential as a string. Numbers use their JSON form, because
+toString would write a number such as 12345678 from a values file as
+1.2345678e+07. A number that cannot be written exactly that way fails; the
+message leaves the value out to keep credentials out of logs.
+Takes a dict with `value` and `path`, its path in the values.
+*/}}
+{{- define "jenkins.adminCredential" -}}
+{{- if kindIs "float64" .value -}}
+{{- if or (ge .value 9007199254740992.0) (le .value -9007199254740992.0) -}}
+{{- fail (printf "%s cannot be written exactly as a number, quote it in the values" .path) -}}
+{{- end -}}
+{{- toJson .value -}}
+{{- else -}}
+{{- toString .value -}}
+{{- end -}}
+{{- end -}}
+
 {{/*
 Returns the admin password
 https://github.com/helm/charts/issues/5167#issuecomment-619137759
@@ -97,7 +115,7 @@ https://github.com/helm/charts/issues/5167#issuecomment-619137759
   {{- $password := .Values.controller.admin.password -}}
   {{- /* a numeric password such as 0 is falsy, so check for an unset or empty value instead */}}
   {{- if and (not (kindIs "invalid" $password)) (ne (toString $password) "") -}}
-    {{- $password | toString | b64enc | quote }}
+    {{- include "jenkins.adminCredential" (dict "value" $password "path" "controller.admin.password") | b64enc | quote }}
   {{- else -}}
     {{- $secret := (lookup "v1" "Secret" (include "jenkins.namespace" .) (include "jenkins.fullname" .)).data -}}
     {{- if $secret -}}
