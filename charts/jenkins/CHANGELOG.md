@@ -14,7 +14,7 @@ Those entries include a reference to the git commit to be able to get more detai
 
 ## 5.17.2
 
-Fix [#1966](https://github.com/jenkinsci/helm-charts/issues/1966): Correct the README examples for `networkPolicy`, `controller.serviceLabels` and `additionalAgents`, and link to `VALUES.md` instead of the removed `VALUES_SUMMARY.md`.
+Fix [#1966](https://github.com/jenkinsci/helm-charts/issues/1966): Correct the documentation examples for `networkPolicy`, `controller.serviceLabels` and `additionalAgents`, and link to `VALUES.md` instead of the removed `VALUES_SUMMARY.md`.
 
 ## 5.17.1
 
