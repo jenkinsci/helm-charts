@@ -593,7 +593,7 @@ controller:
         # -- Repository of the image that triggers the reload
         repository: kiwigrid/k8s-sidecar
         # -- Tag for the image that triggers the reload
-        tag: 2.20.0
+        tag: 2.20.1
       imagePullPolicy: IfNotPresent
       # -- Port for sidecar health probes
       healthPort: 8060
@@ -1405,6 +1405,10 @@ networkPolicy:
 rbac:
   # -- Whether RBAC resources are created
   create: true
+  # -- Additional namespaces, besides `agent.namespace`, in which the Jenkins service account may launch agents. The namespaces must already exist
+  agentNamespaces: []
+  # - team-a
+  # - team-b
   # -- Whether the Jenkins service account should be able to read Kubernetes secrets
   readSecrets: false
   # -- Whether the Jenkins service account should be able to use the OpenShift "nonroot" Security Context Constraints
