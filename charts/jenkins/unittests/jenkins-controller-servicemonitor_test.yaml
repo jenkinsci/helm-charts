@@ -42,6 +42,57 @@ tests:
               matchLabels:
                 "app.kubernetes.io/instance": "my-release"
                 "app.kubernetes.io/component": "jenkins-controller"
+  - it: scrapes the named Service port over HTTPS when Jenkins serves HTTPS on targetPort
+    set:
+      controller.prometheus.enabled: true
+      controller.httpsKeyStore.enable: true
+      controller.httpsKeyStore.jenkinsHttpsJksSecretName: jenkins-tls
+      controller.targetPort: 8443
+      controller.jenkinsUriPrefix: /jenkins
+    asserts:
+      - equal:
+          path: spec.endpoints[0]
+          value:
+            interval: 60s
+            port: http
+            scheme: https
+            path: /jenkins/prometheus
+  - it: passes the server name and CA reference to an explicitly configured TLS endpoint
+    set:
+      controller.prometheus.enabled: true
+      controller.prometheus.tlsConfig: &tlsConfig
+        serverName: ci.example.com
+        ca:
+          configMap:
+            name: jenkins-ca
+            key: ca.crt
+      controller.overrideArgs: ["--httpPort=-1", "--httpsPort=8080"]
+    asserts:
+      - equal:
+          path: spec.endpoints[0].scheme
+          value: https
+      - equal:
+          path: spec.endpoints[0].tlsConfig
+          value: *tlsConfig
+  - it: does not infer HTTPS from the external Jenkins URL
+    set:
+      controller.prometheus.enabled: true
+      controller.jenkinsUrlProtocol: https
+      controller.ingress.enabled: true
+      controller.ingress.tls:
+        - secretName: ingress-tls
+    asserts:
+      - isNull:
+          path: spec.endpoints[0].scheme
+  - it: does not assume the keystore controls the listener when arguments are overridden
+    set:
+      controller.prometheus.enabled: true
+      controller.httpsKeyStore.enable: true
+      controller.httpsKeyStore.jenkinsHttpsJksSecretName: jenkins-tls
+      controller.overrideArgs: ["--httpPort=8080"]
+    asserts:
+      - isNull:
+          path: spec.endpoints[0].scheme
   - it: custom values
     set:
       controller:

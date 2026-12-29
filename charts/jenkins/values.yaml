@@ -883,11 +883,11 @@ controller:
     serviceMonitorNamespace:
     # -- How often prometheus should scrape metrics
     scrapeInterval: 60s
-
     # Defaults to the default endpoint used by the prometheus plugin
     # -- The endpoint prometheus should get metrics from
     scrapeEndpoint: /prometheus
-
+    # -- ServiceMonitor TLS settings, such as serverName and a CA reference. A non-empty map enables HTTPS scraping.
+    tlsConfig: {}
     # See here: https://prometheus.io/docs/prometheus/latest/configuration/alerting_rules/
     # The `groups` root object is added by default, add the rule entries
     # -- Array of prometheus alerting rules
