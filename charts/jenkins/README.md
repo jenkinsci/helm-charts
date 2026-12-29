@@ -175,7 +175,7 @@ controller:
   installPlugins: false
 ```
 
-Notice: `installPlugins` is set to false to disable plugin download. In this case, the image `registry/my-jenkins:v1.2.3` must have the plugins specified as default value for [the `controller.installPlugins` directive](https://github.com/jenkinsci/helm-charts/blob/main/charts/jenkins/VALUES_SUMMARY.md#jenkins-plugins) to ensure that the configuration side-car system works as expected.
+Notice: `installPlugins` is set to false to disable plugin download. In this case, the image `registry/my-jenkins:v1.2.3` must have the plugins specified as default value for [the `controller.installPlugins` directive](https://github.com/jenkinsci/helm-charts/blob/main/charts/jenkins/VALUES.md) to ensure that the configuration side-car system works as expected.
 
 In case you are using a private registry you can use 'imagePullSecretName' to specify the name of the secret to use when pulling the image:
 
@@ -226,10 +226,10 @@ If you are not using the provided ingress you can specify `controller.jenkinsUrl
 ### Configuration as Code
 
 Jenkins Configuration as Code (JCasC) is now a standard component in the Jenkins project.
-To allow JCasC's configuration from the helm values, the plugin [`configuration-as-code`](https://plugins.jenkins.io/configuration-as-code/) must be installed in the Jenkins Controller's Docker image (which is the case by default as specified by the [default value of the directive `controller.installPlugins`](https://github.com/jenkinsci/helm-charts/blob/main/charts/jenkins/VALUES_SUMMARY.md#jenkins-plugins)).
+To allow JCasC's configuration from the helm values, the plugin [`configuration-as-code`](https://plugins.jenkins.io/configuration-as-code/) must be installed in the Jenkins Controller's Docker image (which is the case by default as specified by the [default value of the directive `controller.installPlugins`](https://github.com/jenkinsci/helm-charts/blob/main/charts/jenkins/VALUES.md)).
 
 JCasc configuration is passed through Helm values under the key `controller.JCasC`.
-The section ["Jenkins Configuration as Code (JCasC)" of the page "VALUES_SUMMARY.md"](https://github.com/jenkinsci/helm-charts/blob/main/charts/jenkins/VALUES_SUMMARY.md#jenkins-configuration-as-code-jcasc) lists all the possible directives.
+The `controller.JCasC.*` entries in [VALUES.md](https://github.com/jenkinsci/helm-charts/blob/main/charts/jenkins/VALUES.md) list all the possible directives.
 
 In particular, you may specify custom JCasC scripts by adding sub-key under the `controller.JCasC.configScripts` for each configuration area where each corresponds to a plugin or section of the UI.
 
@@ -306,7 +306,7 @@ Further JCasC examples can be found in the [configuration-as-code repository](ht
 Jenkins Config as Code scripts can become quite large, and maintaining all of your scripts within one yaml file can be difficult. The Config as Code plugin itself suggests updating the `CASC_JENKINS_CONFIG` environment variable to be a comma separated list of paths for the plugin to traverse, picking up the yaml files as needed.  
 However, under the Jenkins helm chart, this `CASC_JENKINS_CONFIG` value is maintained through the templates. A better solution is to split your `controller.JCasC.configScripts` into separate values files, and provide each file during the helm install.
 
-For example, you can have a values file (e.g values_main.yaml) that defines the values described in the `VALUES_SUMMARY.md` for your Jenkins configuration:
+For example, you can have a values file (e.g values_main.yaml) that defines the values described in the `VALUES.md` for your Jenkins configuration:
 
 ```yaml
 jenkins:
@@ -424,7 +424,7 @@ To make use of the NetworkPolicy resources created by default, install [a networ
 
 [Install](#install-chart) helm chart with network policy enabled by setting `networkPolicy.enabled` to `true`.
 
-You can use `controller.networkPolicy.internalAgents` and `controller.networkPolicy.externalAgents` stanzas for fine-grained controls over where internal/external agents can connect from.
+You can use `networkPolicy.internalAgents` and `networkPolicy.externalAgents` stanzas for fine-grained controls over where internal/external agents can connect from.
 Internal ones are allowed based on pod labels and (optionally) namespaces, and external ones are allowed based on IP ranges.
 
 ### Script approval list
@@ -446,8 +446,9 @@ controller:
 For example:
 
 ```yaml
-ServiceLabels:
-  expose: true
+controller:
+  serviceLabels:
+    expose: "true"
 ```
 
 ### Persistence
@@ -668,14 +669,16 @@ additionalAgents:
     customJenkinsLabels: maven
     # An example of overriding the jnlp container
     # sideContainerName: jnlp
-    image: jenkins/jnlp-agent-maven
-    tag: latest
+    image:
+      repository: jenkins/jnlp-agent-maven
+      tag: latest
   python:
     podName: python
     customJenkinsLabels: python
     sideContainerName: python
-    image: python
-    tag: "3"
+    image:
+      repository: python
+      tag: "3"
     command: "/bin/sh -c"
     args: "cat"
     TTYEnabled: true
