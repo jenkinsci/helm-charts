@@ -12,6 +12,10 @@ Use the following links to reference issues, PRs, and commits prior to v2.6.0.
 The changelog until v1.5.7 was auto-generated based on git commits.
 Those entries include a reference to the git commit to be able to get more details.
 
+## 5.18.1
+
+Document that `controller.JCasC.security.apiToken.usageStatisticsEnabled` is a setting of Jenkins' `ApiTokenPropertyConfiguration` and records API token use, not the anonymous usage statistics Jenkins reports, which cannot be set through JCasC ([#1490](https://github.com/jenkinsci/helm-charts/issues/1490)).
+
 ## 5.18.0
 
 Use HTTPS for ServiceMonitor scrapes when the chart configures the Jenkins HTTPS listener.

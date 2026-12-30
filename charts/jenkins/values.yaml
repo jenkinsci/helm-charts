@@ -541,6 +541,11 @@ controller:
     #      systemMessage: Welcome to our CI\CD server. This Jenkins is configured and managed 'as code'.
 
     # Allows adding to the top-level security JCasC section. For legacy purposes, by default, the chart includes apiToken configurations
+    # `apiToken` is the JCasC name of Jenkins' ApiTokenPropertyConfiguration and concerns API tokens
+    # only. The `usageStatisticsEnabled` key below records when each API token was last used. It does
+    # not control the anonymous usage statistics Jenkins reports to the Jenkins project, shown as
+    # "Usage Statistics" under Manage Jenkins. Those cannot be set through JCasC; to switch them off,
+    # add `-Dhudson.model.UsageStatistics.disabled=true` to `controller.javaOpts`.
     # -- Jenkins Config as Code security-section
     security:
       apiToken:
