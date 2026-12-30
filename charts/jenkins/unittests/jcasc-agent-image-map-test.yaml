@@ -1,0 +1,80 @@
+suite: Configuration as Code agent images that are not maps
+templates:
+  - jcasc-config.yaml
+tests:
+  - it: renders the agent image from the registry, repository and tag keys
+    set:
+      agent:
+        image:
+          registry: my.registry.example.com
+          repository: jenkins/inbound-agent
+          tag: "3206.vb_15dcf73f6a_9-3"
+    asserts:
+      - matchRegex:
+          path: data["jcasc-default-config.yaml"]
+          pattern: 'image: "my\.registry\.example\.com/jenkins/inbound-agent:3206\.vb_15dcf73f6a_9-3"'
+
+  - it: fails naming agent.image when it is set to a string
+    set:
+      agent:
+        image: jenkins/inbound-agent
+    asserts:
+      - failedTemplate:
+          errorPattern: '`agent\.image` must be a map with `repository` and `tag` keys, not a string\. Set `agent\.image\.repository` and `agent\.image\.tag` instead\. Got: jenkins/inbound-agent'
+
+  - it: fails naming the additional agent when its image is set to a string
+    set:
+      additionalAgents:
+        maven:
+          podName: maven
+          customJenkinsLabels: maven
+          image: jenkins/jnlp-agent-maven:latest
+    asserts:
+      - failedTemplate:
+          errorPattern: '`additionalAgents\.maven\.image` must be a map with `repository` and `tag` keys, not a string\. Set `additionalAgents\.maven\.image\.repository` and `additionalAgents\.maven\.image\.tag` instead\. Got: jenkins/jnlp-agent-maven:latest'
+
+  - it: fails naming the additional container when its image is set to a string
+    set:
+      agent:
+        additionalContainers:
+          - sideContainerName: dind
+            image: docker:dind
+            command: /bin/sh -c
+            args: cat
+    asserts:
+      - failedTemplate:
+          errorPattern: '`agent\.additionalContainers\[dind\]\.image` must be a map with `repository` and `tag` keys, not a string\. Set `agent\.additionalContainers\[dind\]\.image\.repository` and `agent\.additionalContainers\[dind\]\.image\.tag` instead\. Got: docker:dind'
+
+  - it: fails naming the additional container when it has no image at all
+    set:
+      agent:
+        additionalContainers:
+          - sideContainerName: dind
+            command: /bin/sh -c
+            args: cat
+    asserts:
+      - failedTemplate:
+          errorPattern: '`agent\.additionalContainers\[dind\]\.image` must be a map with `repository` and `tag` keys, but it is not set\. Set `agent\.additionalContainers\[dind\]\.image\.repository` and `agent\.additionalContainers\[dind\]\.image\.tag`\.'
+
+  - it: keeps rendering an additional agent and an additional container whose images are maps
+    set:
+      agent:
+        additionalContainers:
+          - sideContainerName: dind
+            image:
+              repository: docker
+              tag: dind
+      additionalAgents:
+        maven:
+          podName: maven
+          customJenkinsLabels: maven
+          image:
+            repository: jenkins/jnlp-agent-maven
+            tag: latest
+    asserts:
+      - matchRegex:
+          path: data["jcasc-default-config.yaml"]
+          pattern: 'image: "docker:dind"'
+      - matchRegex:
+          path: data["jcasc-default-config.yaml"]
+          pattern: 'image: "jenkins/jnlp-agent-maven:latest"'
