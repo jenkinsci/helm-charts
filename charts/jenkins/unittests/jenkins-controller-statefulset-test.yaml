@@ -1014,6 +1014,39 @@ tests:
             name: "CASC_JENKINS_CONFIG"
             value: "/var/jenkins_home/casc_configs"
 
+  - it: reads the JCasC files copied to a custom Jenkins home when auto-reload is disabled
+    set:
+      controller.jenkinsHome: /var/ci
+      controller.sidecars.configAutoReload.enabled: false
+      controller.JCasC.configUrls:
+        - https://example.com/extra.yaml
+    asserts:
+      - template: config.yaml
+        matchRegex:
+          path: data["apply_config.sh"]
+          pattern: cp -v /var/jenkins_config/\*\.yaml /var/ci/casc_configs
+      - template: jenkins-controller-statefulset.yaml
+        contains:
+          path: spec.template.spec.containers[0].env
+          content:
+            name: CASC_JENKINS_CONFIG
+            value: /var/ci/casc_configs,https://example.com/extra.yaml
+  - it: uses the configured sidecar folder with auto-reload enabled
+    template: jenkins-controller-statefulset.yaml
+    set:
+      controller.jenkinsHome: /var/ci
+      controller.sidecars.configAutoReload.folder: /etc/jenkins/configs
+    asserts:
+      - contains:
+          path: spec.template.spec.containers[0].env
+          content:
+            name: CASC_JENKINS_CONFIG
+            value: /etc/jenkins/configs
+      - contains:
+          path: spec.template.spec.containers[1].env
+          content:
+            name: FOLDER
+            value: /etc/jenkins/configs
   - it: test checksum for config-init-script
     template: jenkins-controller-statefulset.yaml
     set:
