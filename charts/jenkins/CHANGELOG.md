@@ -12,6 +12,10 @@ Use the following links to reference issues, PRs, and commits prior to v2.6.0.
 The changelog until v1.5.7 was auto-generated based on git commits.
 Those entries include a reference to the git commit to be able to get more details.
 
+## 5.19.3
+
+Use the controller's HTTPS port for JCasC auto-reload when the built-in keystore is enabled and the reload scheme is `https`.
+
 ## 5.19.2
 
 Default missing paths to `/` for generated `Prefix` and `Exact` Ingress rules, including the resource root host.

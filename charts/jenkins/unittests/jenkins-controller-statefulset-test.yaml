@@ -689,6 +689,52 @@ tests:
     asserts:
       - matchSnapshot:
           path: spec
+  - it: sends HTTPS reloads to the controller HTTPS listener
+    template: jenkins-controller-statefulset.yaml
+    set:
+      controller.httpsKeyStore.enable: true
+      controller.httpsKeyStore.jenkinsHttpsJksSecretName: existing-keystore
+      controller.sidecars.configAutoReload.scheme: https
+      controller.servicePort: 443
+      controller.targetPort: 8443
+      controller.jenkinsUriPrefix: /ci
+    asserts:
+      - contains:
+          path: spec.template.spec.containers[0].args
+          content: --httpsPort=8443
+      - contains:
+          path: spec.template.spec.containers[1].env
+          content:
+            name: REQ_URL
+            value: https://localhost:8443/ci/reload-configuration-as-code/?casc-reload-token=$(POD_NAME)
+  - it: keeps the HTTP listener for default reloads with the keystore enabled
+    template: jenkins-controller-statefulset.yaml
+    set:
+      controller.httpsKeyStore.enable: true
+      controller.httpsKeyStore.jenkinsHttpsJksSecretName: existing-keystore
+      controller.httpsKeyStore.httpPort: 8181
+      controller.targetPort: 8443
+    asserts:
+      - contains:
+          path: spec.template.spec.containers[1].env
+          content:
+            name: REQ_URL
+            value: http://localhost:8181/reload-configuration-as-code/?casc-reload-token=$(POD_NAME)
+  - it: preserves the configured reload port when custom arguments replace the listeners
+    template: jenkins-controller-statefulset.yaml
+    set:
+      controller.httpsKeyStore.enable: true
+      controller.httpsKeyStore.jenkinsHttpsJksSecretName: existing-keystore
+      controller.httpsKeyStore.httpPort: 9443
+      controller.overrideArgs:
+        - --httpsPort=9443
+      controller.sidecars.configAutoReload.scheme: https
+    asserts:
+      - contains:
+          path: spec.template.spec.containers[1].env
+          content:
+            name: REQ_URL
+            value: https://localhost:9443/reload-configuration-as-code/?casc-reload-token=$(POD_NAME)
   - it: test skip tls verify for config-reload
     template: jenkins-controller-statefulset.yaml
     set:

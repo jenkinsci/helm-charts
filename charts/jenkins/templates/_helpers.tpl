@@ -898,8 +898,14 @@ Create the HTTP port for interacting with the controller
       value: "{{ $root.Values.controller.sidecars.configAutoReload.sleepTime }}"
     {{- end }}
     {{- if eq $containerType "sidecar" }}
+    {{- $scheme := default "http" $root.Values.controller.sidecars.configAutoReload.scheme | toString }}
+    {{- $port := include "controller.httpPort" $root }}
+    {{- $keystoreHTTPS := and $root.Values.controller.httpsKeyStore.enable (not $root.Values.controller.overrideArgs) }}
+    {{- if and $keystoreHTTPS (eq (lower $scheme) "https") }}
+    {{- $port = $root.Values.controller.targetPort }}
+    {{- end }}
     - name: REQ_URL
-      value: "{{- default "http" $root.Values.controller.sidecars.configAutoReload.scheme }}://localhost:{{- include "controller.httpPort" $root -}}{{- $root.Values.controller.jenkinsUriPrefix -}}/reload-configuration-as-code/?casc-reload-token=$(POD_NAME)"
+      value: "{{ $scheme }}://localhost:{{ $port }}{{ $root.Values.controller.jenkinsUriPrefix }}/reload-configuration-as-code/?casc-reload-token=$(POD_NAME)"
     - name: REQ_METHOD
       value: "POST"
     - name: REQ_RETRY_CONNECT
