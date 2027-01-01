@@ -19,6 +19,15 @@ spec:
   endpoints:
   - interval: {{ .Values.controller.prometheus.scrapeInterval }}
     port: http
+    {{- /* The Service port is always named http, even when targetPort serves HTTPS. */}}
+    {{- $keystoreHTTPS := and .Values.controller.httpsKeyStore.enable (not .Values.controller.overrideArgs) }}
+    {{- if or $keystoreHTTPS .Values.controller.prometheus.tlsConfig }}
+    scheme: https
+    {{- end }}
+    {{- with .Values.controller.prometheus.tlsConfig }}
+    tlsConfig:
+      {{- toYaml . | nindent 6 }}
+    {{- end }}
     path: {{ .Values.controller.jenkinsUriPrefix }}{{ .Values.controller.prometheus.scrapeEndpoint }}
     {{- with .Values.controller.prometheus.relabelings }}
     relabelings:

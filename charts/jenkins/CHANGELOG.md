@@ -12,9 +12,31 @@ Use the following links to reference issues, PRs, and commits prior to v2.6.0.
 The changelog until v1.5.7 was auto-generated based on git commits.
 Those entries include a reference to the git commit to be able to get more details.
 
-## 5.17.2
+## 5.19.3
 
 Document container-level environment variables in custom agent pod templates.
+
+## 5.19.2
+
+Default missing paths to `/` for generated `Prefix` and `Exact` Ingress rules, including the resource root host.
+
+## 5.19.1
+
+Update `git` to version `5.12.0`
+
+## 5.19.0
+
+Reduce the role that lets Jenkins launch agents to the permissions that the Kubernetes plugin uses.
+If your pipelines or other plugins use the Jenkins service account for more than launching agents, for example to update pods or delete persistent volume claims, give it those permissions in a separate role.
+
+## 5.18.1
+
+Fix [#1057](https://github.com/jenkinsci/helm-charts/issues/1057): Name the offending value when an agent image is not a map. Setting `agent.image`, `additionalAgents.<name>.image` or `agent.additionalContainers[].image` to the plain string that the chart took before 5.0.0 failed with `can't evaluate field repository in type interface {}` and a line of `_helpers.tpl`, leaving the value to be guessed. The chart now fails with the value's path and the keys to use instead. Rendering is unchanged for images that are maps.
+
+## 5.18.0
+
+Use HTTPS for ServiceMonitor scrapes when the chart configures the Jenkins HTTPS listener.
+Add `controller.prometheus.tlsConfig` to configure certificate verification.
 
 ## 5.17.1
 

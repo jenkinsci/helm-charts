@@ -187,7 +187,7 @@ The following tables list the configurable parameters of the Jenkins chart and t
 | [controller.initializeOnce](./values.yaml#L443) | bool | Initialize only on first installation. Ensures plugins do not get updated inadvertently. Requires `persistence.enabled` to be set to `true` | `false` |
 | [controller.installLatestPlugins](./values.yaml#L432) | bool | Download the minimum required version or latest version of all dependencies | `true` |
 | [controller.installLatestSpecifiedPlugins](./values.yaml#L435) | bool | Set to true to download the latest version of any plugin that is requested to have the latest version | `false` |
-| [controller.installPlugins](./values.yaml#L424) | list | List of Jenkins plugins to install. If you don't want to install plugins, set it to `false` | `["kubernetes:4568.v451eb_61b_83ea_","workflow-aggregator:608.v67378e9d3db_1","git:5.11.1","configuration-as-code:2166.v72b_0b_61a_8482"]` |
+| [controller.installPlugins](./values.yaml#L424) | list | List of Jenkins plugins to install. If you don't want to install plugins, set it to `false` | `["kubernetes:4568.v451eb_61b_83ea_","workflow-aggregator:608.v67378e9d3db_1","git:5.12.0","configuration-as-code:2166.v72b_0b_61a_8482"]` |
 | [controller.javaOpts](./values.yaml#L174) | string | Append to `JAVA_OPTS` env var. Put JVM options and system properties (`-D...`) here. Line breaks are replaced with spaces | `nil` |
 | [controller.jenkinsAdminEmail](./values.yaml#L108) | string | Email address for the administrator of the Jenkins instance | `nil` |
 | [controller.jenkinsHome](./values.yaml#L113) | string | Custom Jenkins home path | `"/var/jenkins_home"` |
@@ -241,10 +241,11 @@ The following tables list the configurable parameters of the Jenkins chart and t
 | [controller.prometheus.metricRelabelings](./values.yaml#L906) | list |  | `[]` |
 | [controller.prometheus.prometheusRuleNamespace](./values.yaml#L898) | string | Set a custom namespace where to deploy PrometheusRule resource | `""` |
 | [controller.prometheus.relabelings](./values.yaml#L904) | list |  | `[]` |
-| [controller.prometheus.scrapeEndpoint](./values.yaml#L889) | string | The endpoint prometheus should get metrics from | `"/prometheus"` |
+| [controller.prometheus.scrapeEndpoint](./values.yaml#L888) | string | The endpoint prometheus should get metrics from | `"/prometheus"` |
 | [controller.prometheus.scrapeInterval](./values.yaml#L885) | string | How often prometheus should scrape metrics | `"60s"` |
 | [controller.prometheus.serviceMonitorAdditionalLabels](./values.yaml#L881) | object | Additional labels to add to the service monitor object | `{}` |
 | [controller.prometheus.serviceMonitorNamespace](./values.yaml#L883) | string | Set a custom namespace where to deploy ServiceMonitor resource | `nil` |
+| [controller.prometheus.tlsConfig](./values.yaml#L890) | object | ServiceMonitor TLS settings, such as serverName and a CA reference. A non-empty map enables HTTPS scraping. | `{}` |
 | [controller.publishNotReadyAddresses](./values.yaml#L256) | string |  | `nil` |
 | [controller.replicas](./values.yaml#L59) | int | Number of replicas. Max 1. Can be set to 0 for maintenance scenarios. | `1` |
 | [controller.resources](./values.yaml#L127) | object | Resource allocation (Requests and Limits) | `{"limits":{"cpu":"2000m","memory":"4096Mi"},"requests":{"cpu":"50m","memory":"256Mi"}}` |

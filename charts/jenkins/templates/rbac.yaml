@@ -16,11 +16,21 @@ metadata:
     {{- include "jenkins.labels" $ | nindent 4 }}
 rules:
 - apiGroups: [""]
-  resources: ["pods", "pods/exec", "pods/log", "persistentvolumeclaims", "events"]
-  verbs: ["get", "list", "watch"]
+  resources: ["pods"]
+  verbs: ["create", "delete", "get", "list", "patch", "watch"]
 - apiGroups: [""]
-  resources: ["pods", "pods/exec", "persistentvolumeclaims"]
-  verbs: ["create", "delete", "deletecollection", "patch", "update"]
+  resources: ["pods/exec"]
+  verbs: ["create", "get"]
+- apiGroups: [""]
+  resources: ["pods/log"]
+  verbs: ["get"]
+- apiGroups: [""]
+  resources: ["events"]
+  verbs: ["list"]
+# Only used by dynamicPVC volumes. The claims are owned by the agent pod and deleted with it.
+- apiGroups: [""]
+  resources: ["persistentvolumeclaims"]
+  verbs: ["create"]
 
 ---
 
