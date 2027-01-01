@@ -41,18 +41,20 @@ tests:
           path: rules
           value:
             - apiGroups: [""]
-              resources:
-                [
-                  "pods",
-                  "pods/exec",
-                  "pods/log",
-                  "persistentvolumeclaims",
-                  "events",
-                ]
-              verbs: ["get", "list", "watch"]
+              resources: ["pods"]
+              verbs: ["create", "delete", "get", "list", "patch", "watch"]
             - apiGroups: [""]
-              resources: ["pods", "pods/exec", "persistentvolumeclaims"]
-              verbs: ["create", "delete", "deletecollection", "patch", "update"]
+              resources: ["pods/exec"]
+              verbs: ["create", "get"]
+            - apiGroups: [""]
+              resources: ["pods/log"]
+              verbs: ["get"]
+            - apiGroups: [""]
+              resources: ["events"]
+              verbs: ["list"]
+            - apiGroups: [""]
+              resources: ["persistentvolumeclaims"]
+              verbs: ["create"]
 
   - it: RoleBinding schedule-agents
     documentIndex: 1
@@ -315,8 +317,8 @@ tests:
           path: rules
           content:
             apiGroups: [""]
-            resources: ["pods", "pods/exec", "persistentvolumeclaims"]
-            verbs: ["create", "delete", "deletecollection", "patch", "update"]
+            resources: ["pods"]
+            verbs: ["create", "delete", "get", "list", "patch", "watch"]
         documentIndex: 2
       - isKind:
           of: RoleBinding

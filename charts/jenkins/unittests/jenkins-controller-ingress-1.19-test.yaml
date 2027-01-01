@@ -146,3 +146,41 @@ tests:
                         port:
                           number: 8080
                     pathType: ImplementationSpecific
+  - it: defaults generated Prefix paths to the root on both hosts
+    set:
+      controller.ingress:
+        enabled: true
+        pathType: Prefix
+        hostName: jenkins.example.com
+        resourceRootUrl: assets.example.com
+    asserts:
+      - equal:
+          path: spec.rules[0].http.paths[0].path
+          value: /
+      - equal:
+          path: spec.rules[1].http.paths[0].path
+          value: /
+  - it: keeps an explicit Exact path separate from the resource root
+    set:
+      controller.ingress:
+        enabled: true
+        pathType: Exact
+        path: /jenkins
+        resourceRootUrl: assets.example.com
+    asserts:
+      - equal:
+          path: spec.rules[0].http.paths[0].path
+          value: /jenkins
+      - equal:
+          path: spec.rules[1].http.paths[0].path
+          value: /
+  - it: leaves ImplementationSpecific paths up to the ingress controller
+    set:
+      controller.ingress:
+        enabled: true
+        resourceRootUrl: assets.example.com
+    asserts:
+      - notExists:
+          path: spec.rules[0].http.paths[0].path
+      - notExists:
+          path: spec.rules[1].http.paths[0].path
