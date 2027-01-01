@@ -1,6 +1,8 @@
 {{- $kubeTargetVersion := default .Capabilities.KubeVersion.GitVersion .Values.kubeTargetVersionOverride }}
 {{- if .Values.controller.ingress.enabled }}
-{{- if semverCompare ">=1.19-0" $kubeTargetVersion -}}
+{{- $ingressV1 := semverCompare ">=1.19-0" $kubeTargetVersion }}
+{{- $requiresPath := and $ingressV1 (has .Values.controller.ingress.pathType (list "Prefix" "Exact")) }}
+{{- if $ingressV1 -}}
 apiVersion: networking.k8s.io/v1
 {{- else if semverCompare ">=1.14-0" $kubeTargetVersion -}}
 apiVersion: networking.k8s.io/v1beta1
@@ -29,7 +31,7 @@ spec:
       paths:
 {{- if empty (.Values.controller.ingress.paths) }}
       - backend:
-{{- if semverCompare ">=1.19-0" $kubeTargetVersion }}
+{{- if $ingressV1 }}
           service:
             name: {{ template "jenkins.fullname" . }}
             port:
@@ -41,6 +43,8 @@ spec:
 {{- end }}
 {{- if .Values.controller.ingress.path }}
         path: {{ .Values.controller.ingress.path }}
+{{- else if $requiresPath }}
+        path: /
 {{- end -}}
 {{- else }}
 {{ tpl (toYaml .Values.controller.ingress.paths | indent 6) . }}
@@ -52,12 +56,15 @@ spec:
   - http:
       paths:
       - backend:
-{{- if semverCompare ">=1.19-0" $kubeTargetVersion }}
+{{- if $ingressV1 }}
           service:
             name: {{ template "jenkins.fullname" . }}
             port:
               number: {{ .Values.controller.servicePort }}
         pathType: {{ .Values.controller.ingress.pathType }}
+{{- if $requiresPath }}
+        path: /
+{{- end }}
 {{- else }}
           serviceName: {{ template "jenkins.fullname" . }}
           servicePort: {{ .Values.controller.servicePort }}
