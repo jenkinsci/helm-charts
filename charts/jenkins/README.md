@@ -636,6 +636,10 @@ agent:
             image: python:3
             command: "/bin/sh -c"
             args: "cat"
+            envVars:
+              - envVar:
+                  key: PYTHONUNBUFFERED
+                  value: "1"
             ttyEnabled: true
             privileged: true
             resourceRequestCpu: "400m"
@@ -644,7 +648,14 @@ agent:
             resourceLimitMemory: "1024Mi"
 ```
 
-Best reference is `https://<jenkins_url>/configuration-as-code/reference#Cloud-kubernetes`.
+Each entry under `agent.podTemplates` uses the Jenkins Kubernetes plugin's
+Configuration as Code format. For a variable scoped to one container, add
+`envVars` under that container with an `envVar` entry containing `key` and
+`value`. Kubernetes' `env` and `name` fields are unsupported in this format.
+Quote values such as `"1"` to keep them as strings.
+
+See `https://<jenkins_url>/configuration-as-code/reference#Cloud-kubernetes`
+for the fields supported by your installed plugin version.
 
 ### Adding Pod Templates Using additionalAgents
 
