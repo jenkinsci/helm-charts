@@ -237,8 +237,12 @@ spec:
             {{- end }}
             {{- end }}
 
+            {{- $cascFolder := printf "%s/casc_configs" .Values.controller.jenkinsHome }}
+            {{- if .Values.controller.sidecars.configAutoReload.enabled }}
+            {{- $cascFolder = .Values.controller.sidecars.configAutoReload.folder | default (printf "%s/casc_configs" .Values.controller.jenkinsRef) }}
+            {{- end }}
             - name: CASC_JENKINS_CONFIG
-              value: {{ .Values.controller.sidecars.configAutoReload.folder | default (printf "%s/casc_configs" (.Values.controller.jenkinsRef)) }}{{- if .Values.controller.JCasC.configUrls }},{{ join "," .Values.controller.JCasC.configUrls }}{{- end }}
+              value: {{ $cascFolder }}{{- if .Values.controller.JCasC.configUrls }},{{ join "," .Values.controller.JCasC.configUrls }}{{- end }}
           ports:
             {{- if .Values.controller.httpsKeyStore.enable }}
             - containerPort: {{.Values.controller.httpsKeyStore.httpPort}}
@@ -300,7 +304,7 @@ spec:
             {{- end }}
             {{- if .Values.controller.sidecars.configAutoReload.enabled }}
             - name: sc-config-volume
-              mountPath: {{ .Values.controller.sidecars.configAutoReload.folder | default (printf "%s/casc_configs" (.Values.controller.jenkinsRef)) }}
+              mountPath: {{ $cascFolder }}
             {{- end }}
             {{- if or .Values.controller.additionalSecrets .Values.controller.existingSecret .Values.controller.additionalExistingSecrets .Values.controller.admin.createSecret .Values.controller.admin.existingSecret }}
             - name: jenkins-secrets
