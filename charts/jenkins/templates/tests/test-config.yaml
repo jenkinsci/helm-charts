@@ -9,6 +9,6 @@ metadata:
 data:
   run.sh: |-
     @test "Testing Jenkins UI is accessible" {
-      curl --retry 48 --retry-delay 10 {{ template "jenkins.fullname" . }}:{{ .Values.controller.servicePort }}{{ default "" .Values.controller.jenkinsUriPrefix }}/login
+      curl --retry 48 --retry-delay 10 {{ if .Values.controller.httpsKeyStore.enable }}https{{ else }}http{{ end }}://{{ template "jenkins.fullname" . }}:{{ .Values.controller.servicePort }}{{ default "" .Values.controller.jenkinsUriPrefix }}/login
     }
 {{- end }}

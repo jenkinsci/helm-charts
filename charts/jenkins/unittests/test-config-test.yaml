@@ -1,0 +1,33 @@
+suite: Jenkins UI test hook
+release:
+  name: demo
+templates:
+  - tests/test-config.yaml
+tests:
+  - it: uses HTTP for the internal Service even when the external URL is HTTPS
+    set:
+      controller.jenkinsUrl: https://jenkins.example.org
+    asserts:
+      - matchRegex:
+          path: data["run.sh"]
+          pattern: 'http://demo-jenkins:8080/login'
+  - it: uses HTTPS with the Service port and URI prefix when the keystore is enabled
+    set:
+      controller.httpsKeyStore.enable: true
+      controller.httpsKeyStore.jenkinsHttpsJksSecretName: existing-jks
+      controller.servicePort: 8443
+      controller.targetPort: 9443
+      controller.jenkinsUriPrefix: /ci
+    asserts:
+      - matchRegex:
+          path: data["run.sh"]
+          pattern: 'https://demo-jenkins:8443/ci/login'
+      - notMatchRegex:
+          path: data["run.sh"]
+          pattern: '(-k|--insecure)'
+  - it: does not create a hook ConfigMap when tests are disabled
+    set:
+      controller.testEnabled: false
+    asserts:
+      - hasDocuments:
+          count: 0
